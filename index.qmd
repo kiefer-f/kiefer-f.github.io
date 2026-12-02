@@ -1,0 +1,343 @@
+---
+pagetitle: "Kiefer Fallin · ePortfolio"
+description: "Using Earth observation and data analysis to better understand large-scale ecosystem dynamics and their impacts on the climate."
+page-layout: custom
+body-classes: home
+toc: false
+listing:
+  # Two card groups, chosen by each project's front matter `period`: masters | earlier
+  # In-progress projects are hidden for now (owner decision 2026-12-02): delete the `exclude` lines to show them.
+  - id: project-cards
+    contents: projects/*/index.qmd
+    include:
+      period: masters
+    exclude:
+      status: in-progress
+    template: projects/_card.ejs
+    sort: "date desc"
+  - id: earlier-cards
+    contents: projects/*/index.qmd
+    include:
+      period: earlier
+    exclude:
+      status: in-progress
+    template: projects/_card.ejs
+    sort: "date desc"
+---
+
+```{=html}
+<section class="hero" aria-labelledby="hero-name">
+  <!-- Background (assets/js/site.js): own aerial photo of a river valley in Southeast Alaska that
+       turns into raster cells and a classified green grid as the page scrolls. -->
+  <canvas class="hero-canopy" aria-hidden="true" data-src-wide="assets/img/hero-wide.jpg" data-src-tall="assets/img/hero-tall.jpg"></canvas>
+  <span class="hero-progress" aria-hidden="true"><i></i></span>
+  <div class="wrap">
+    <img class="hero-portrait" src="assets/img/profile.jpg" alt="Portrait of Kiefer Fallin" width="160" height="160">
+    <div>
+      <h1 id="hero-name">Kiefer Fallin</h1>
+      <ul class="hero-tags">
+        <li>MSc Copernicus Master in Digital Earth</li>
+        <li>Erasmus Mundus scholarship recipient</li>
+        <li>GeoData Science</li>
+        <li>AI for Earth Observation</li>
+      </ul>
+      <div class="hero-actions">
+        <a class="btn-mono btn-accent" href="#projects">See my work →</a>
+        <a class="btn-mono btn-ghost" href="#contact">Contact</a>
+      </div>
+    </div>
+  </div>
+</section>
+```
+
+::: {.home-section #about}
+::: {.wrap}
+## [01]{.sec-num}About me {#about-title}
+
+::: {.about-text}
+My broader goal is not only to use remote sensing and data science to gain a deeper understanding of ecosystem dynamics over large spatial scales, but to turn the novel insights elucidated through these methods into meaningful action. The latest step in my pursuit of this goal has brought me to the Copernicus Master in Digital Earth, where I am pursuing my Master's degree. As a fully funded Erasmus Mundus scholar, I am specializing in GeoData Science (AI for Earth Observation track) to develop the technical expertise to bridge my ecological and environmental science background with rapidly evolving computational capabilities.
+
+My journey through the broad world of environmental science has seen many faces of what this field can constitute. I've been the guy in the field, doing vegetation and stream surveys; I've evaluated the environment through the rigidity of regulatory frameworks like the Endangered Species Act and Clean Water Act; I've zoomed out and seen the world through the lenses of geospatial data, imagery, and statistical analysis alike. I have a firm conviction that this mosaic of experiences has given me a unique, bottom-up perspective—that is, an understanding of environmental science that starts with the processes and complexities on the ground, but that does not confine itself to that view alone.
+
+We find ourselves amidst an increasingly dynamic and uncertain environmental reality. My intention is to become someone who can navigate the inherently interdisciplinary nature of this field to help make sense of that uncertainty. With my grounding in ecological science, technical experience in GIS, remote sensing, and data analysis, and an enduring curiosity for what lies at the frontier of these disciplines, I intend to keep pushing that intersection forward.
+
+My path through environmental science has rarely been linear, and I suspect it never will be—that has made it all the more enjoyable.
+:::
+:::
+:::
+
+::: {.home-section .alt #projects}
+::: {.wrap}
+## [02]{.sec-num}Projects {#projects-title}
+
+::: {.lead-text}
+Coursework and team projects from the master's. Each project page covers the question, my role, the methods and data, and a reflection.
+:::
+
+::: {#project-cards}
+:::
+
+### Before the master's {.cards-heading}
+
+::: {.cards-lead}
+Selected professional, research, and coursework projects. Note that professional work is limited by disclosure restrictions and therefore only covers my general role and methods.
+:::
+
+::: {#earlier-cards}
+:::
+:::
+:::
+
+::: {.home-section #experience}
+::: {.wrap}
+## [03]{.sec-num}Experience {#experience-title}
+
+::: {.lead-text}
+Most recent first. Scroll back through time; the map follows.
+:::
+
+```{=html}
+<div class="xp" data-axis-start="2020-01" data-axis-end="2029-01">
+  <div class="xp-sticky">
+    <figure class="xp-map">
+      <svg viewBox="0 0 1234.2 570" preserveAspectRatio="xMidYMid meet" data-lon0="-168" data-lat-top="74" data-kx="6.4279" data-ky="10" role="img" aria-label="Map of the places in this section, from Alaska and Hawaii to Salzburg and Vannes">
+        <image href="assets/img/experience-map.svg" x="0" y="0" width="1234.2" height="570"/>
+        <g class="xp-land"></g>
+        <g class="xp-route"></g>
+        <g class="xp-markers"></g>
+      </svg>
+      <figcaption class="mono">Base map: Natural Earth (public domain)</figcaption>
+    </figure>
+    <p class="xp-now mono" aria-hidden="true"></p>
+    <div class="xp-mini" aria-hidden="true"></div>
+  </div>
+
+  <ol class="xp-chapters">
+    <!-- Newest first. data-view = [west lon, south lat, east lon, north lat] the map zooms to.
+         TODO: link the lab, Salzburg, and Vannes chapters to their projects once those exist. -->
+    <li id="xp-vannes" class="xp-ch compact" data-lane="Education" data-start="2027-09" data-end="2028-09"
+        data-places='[[-2.76, 47.66, "Vannes, France"]]' data-view='[-12, 41, 20, 54]'>
+      <p class="xp-when mono">2027 – 2028 · Planned</p>
+      <div class="xp-body">
+        <div class="xp-card">
+          <span class="mono">Education · Vannes, France</span>
+          <h3>Copernicus Master in Digital Earth, Year 2</h3>
+          <p class="tl-org">Université Bretagne Sud</p>
+          <p>GeoData Science / AI for Earth Observation track: machine learning and deep learning for EO, big data, and the master's thesis. MSc expected September 2028.</p>
+        </div>
+      </div>
+    </li>
+
+    <li id="xp-salzburg" class="xp-ch compact" data-lane="Education" data-start="2026-10" data-end="2027-07" data-now
+        data-places='[[13.04, 47.81, "Salzburg, Austria"]]' data-view='[-8, 41, 24, 54]'>
+      <p class="xp-when mono">2026 – 2027 · Now</p>
+      <div class="xp-body">
+        <div class="xp-card">
+          <span class="mono">Education · Salzburg, Austria</span>
+          <h3>Copernicus Master in Digital Earth, Year 1</h3>
+          <p class="tl-org">University of Salzburg</p>
+          <p>Remote sensing, object-based image analysis, spatio-temporal analytics, Python for Earth observation, and machine learning.</p>
+        </div>
+      </div>
+    </li>
+
+    <li id="xp-erg" class="xp-ch" data-lane="Work" data-start="2024-08" data-end="2026-08"
+        data-places='[[-105.22, 39.76, "Golden, CO"], [-157.8, 21.3, "Hawaii (project travel)"]]' data-view='[-163, 16, -95, 46]'>
+      <p class="xp-when mono">Aug 2024 – Aug 2026</p>
+      <div class="xp-body">
+        <div class="xp-collage">
+          <button class="tl-photo c1 is-p" type="button" data-depth="0.4" data-full="assets/img/exp/kiefer_colorado_stream_erg.jpg" data-caption="Stream monitoring, Colorado."><img src="assets/img/exp/kiefer_colorado_stream_erg-sm.jpg" alt="Kiefer in waders and a field vest standing in a stream beneath a bridge" loading="lazy"></button>
+          <button class="tl-photo c2 is-p" type="button" data-depth="0.9" data-full="assets/img/exp/snowy_colorado_stream_erg.jpg" data-caption="Stream in winter, Colorado."><img src="assets/img/exp/snowy_colorado_stream_erg-sm.jpg" alt="A dark stream winding between snow-covered banks and conifers" loading="lazy"></button>
+          <button class="tl-photo c3 is-l" type="button" data-depth="1.3" data-full="assets/img/exp/hawaii_beach_erg.jpg" data-caption="Coastline below green mountains, Hawaii."><img src="assets/img/exp/hawaii_beach_erg-sm.jpg" alt="A sandy beach with outrigger canoes below steep green mountains" loading="lazy"></button>
+          <button class="tl-photo c4 is-p" type="button" data-depth="0.6" data-full="assets/img/exp/colorado_stream_erg.jpg" data-caption="Mountain stream, Colorado."><img src="assets/img/exp/colorado_stream_erg-sm.jpg" alt="A rocky mountain stream below a slope of standing dead trees" loading="lazy"></button>
+          <button class="tl-photo c5 is-p" type="button" data-depth="1.1" data-full="assets/img/exp/hawaii_stream_erg.jpg" data-caption="Stream through tropical forest, Hawaii."><img src="assets/img/exp/hawaii_stream_erg-sm.jpg" alt="A boulder-lined stream running through dense tropical forest" loading="lazy"></button>
+        </div>
+        <div class="xp-card">
+          <span class="mono">Work · Golden, CO</span>
+          <h3>Environmental Scientist</h3>
+          <p class="tl-org">ERG (Eastern Research Group)</p>
+          <p>Built geospatial workflows, wetland mapping models, water-quality data pipelines, and web mapping tools for public-sector clients. Field monitoring of streams in Colorado and of streams and coastal waters on project trips to Hawaii.</p>
+        </div>
+      </div>
+    </li>
+
+    <li id="xp-usfs" class="xp-ch" data-lane="Work" data-start="2023-06" data-end="2023-08"
+        data-places='[[-132.96, 56.81, "Petersburg, AK"]]' data-view='[-152, 51, -120, 63]'>
+      <p class="xp-when mono">Summer 2023</p>
+      <div class="xp-body">
+        <div class="xp-collage">
+          <button class="tl-photo c1 is-l" type="button" data-depth="0.5" data-full="assets/img/exp/float_plane_lake_alaska_usfs.jpg" data-caption="Float plane on a mountain lake, Southeast Alaska."><img src="assets/img/exp/float_plane_lake_alaska_usfs-sm.jpg" alt="A float plane on a calm lake surrounded by forested mountains" loading="lazy"></button>
+          <button class="tl-photo c2 is-p" type="button" data-depth="1.0" data-full="assets/img/exp/plane_view_alaska_usfs.jpg" data-caption="A braided river valley from the air, Southeast Alaska."><img src="assets/img/exp/plane_view_alaska_usfs-sm.jpg" alt="View from a small plane's window of a braided river winding through a forested valley" loading="lazy"></button>
+          <button class="tl-photo c3 is-l" type="button" data-depth="1.3" data-full="assets/img/exp/kiefer_alaska_usfs.jpg" data-caption="Southeast Alaska."><img src="assets/img/exp/kiefer_alaska_usfs-sm.jpg" alt="Kiefer standing on a rocky lakeshore below snow-capped mountains" loading="lazy"></button>
+          <button class="tl-photo c4 is-p" type="button" data-depth="0.7" data-full="assets/img/exp/glacier_alaska_usfs.jpg" data-caption="Glacier between rocky ridges, Southeast Alaska."><img src="assets/img/exp/glacier_alaska_usfs-sm.jpg" alt="A wide glacier flowing between dark rocky ridges under a grey sky" loading="lazy"></button>
+        </div>
+        <div class="xp-card">
+          <span class="mono">Work · Petersburg, AK</span>
+          <h3>Student Trainee, Botany/Forest Ecology</h3>
+          <p class="tl-org">U.S. Forest Service, Tongass National Forest</p>
+          <p>Collected forest field data to support remote-sensing calibration and land-cover mapping, and monitored rare plant populations.</p>
+        </div>
+      </div>
+    </li>
+
+    <li id="xp-lab" class="xp-ch compact" data-lane="Research" data-start="2022-08" data-end="2024-07"
+        data-places='[[-156.79, 71.29, "Utqiagvik, AK (study area)"]]' data-view='[-168, 61, -138, 74]'>
+      <p class="xp-when mono">Aug 2022 – Jul 2024</p>
+      <div class="xp-body">
+        <div class="xp-card">
+          <span class="mono">Research · University of Virginia</span>
+          <h3>Undergraduate Research Assistant</h3>
+          <p class="tl-org">Department of Environmental Sciences</p>
+          <p>Evaluated satellite land surface temperature products and modeled the drivers of ground-temperature variability in Utqiagvik, Alaska.</p>
+        </div>
+      </div>
+    </li>
+
+    <li id="xp-blm" class="xp-ch" data-lane="Work" data-start="2022-06" data-end="2022-08"
+        data-places='[[-106.70, 44.35, "Buffalo, WY"]]' data-view='[-118, 38, -94, 51]'>
+      <p class="xp-when mono">Summer 2022</p>
+      <div class="xp-body">
+        <div class="xp-collage n3">
+          <button class="tl-photo c1 is-l" type="button" data-depth="0.5" data-full="assets/img/exp/mountain_alpine_wyoming_blm.jpg" data-caption="Alpine lake below rocky peaks, Wyoming."><img src="assets/img/exp/mountain_alpine_wyoming_blm-sm.jpg" alt="A still alpine lake reflecting rocky peaks and a blue sky" loading="lazy"></button>
+          <button class="tl-photo c2 is-p" type="button" data-depth="1.1" data-full="assets/img/exp/rangeland_wyoming_blm.jpg" data-caption="Windmill and stock pond on open rangeland, Wyoming."><img src="assets/img/exp/rangeland_wyoming_blm-sm.jpg" alt="A windmill and small stock pond on open grassland under a blue sky" loading="lazy"></button>
+          <button class="tl-photo c4 is-p" type="button" data-depth="0.8" data-full="assets/img/exp/mountain_wyoming_blm.jpg" data-caption="Wildflowers below forested cliffs, Wyoming."><img src="assets/img/exp/mountain_wyoming_blm-sm.jpg" alt="A yellow wildflower and purple lupines in a meadow below forested cliffs" loading="lazy"></button>
+        </div>
+        <div class="xp-card">
+          <span class="mono">Work · Buffalo, WY</span>
+          <h3>Environmental Protection Specialist (Intern)</h3>
+          <p class="tl-org">Bureau of Land Management</p>
+          <p>Assessed soils and vegetation at reclaimed oil and gas sites, and used satellite imagery to plan field surveys.</p>
+        </div>
+      </div>
+    </li>
+
+    <li id="xp-uva" class="xp-ch" data-lane="Education" data-start="2020-08" data-end="2024-05"
+        data-places='[[-78.48, 38.03, "Charlottesville, VA"]]' data-view='[-92, 31, -68, 45]'>
+      <p class="xp-when mono">Aug 2020 – May 2024</p>
+      <div class="xp-body">
+        <div class="xp-collage n2">
+          <button class="tl-photo c1 is-p" type="button" data-depth="0.6" data-full="assets/img/exp/uva_graduation.jpg" data-caption="Graduation day at the University of Virginia, 2024."><img src="assets/img/exp/uva_graduation-sm.jpg" alt="Kiefer in a graduation gown on the steps of a columned building at the University of Virginia" loading="lazy"></button>
+          <button class="tl-photo c2 is-p" type="button" data-depth="1.2" data-full="assets/img/exp/uva_dog_rotunda.jpg" data-caption="The Lawn and the Rotunda, University of Virginia."><img src="assets/img/exp/uva_dog_rotunda-sm.jpg" alt="A brown Labrador on the grass of the Lawn, with the Rotunda in the background" loading="lazy"></button>
+        </div>
+        <div class="xp-card">
+          <span class="mono">Education · Charlottesville, VA</span>
+          <h3>B.A., Environmental Sciences and Environmental Thought &amp; Practice</h3>
+          <p class="tl-org">University of Virginia</p>
+          <p>Double major with a concentration in Environmental and Biological Conservation. Graduated with Distinction.</p>
+        </div>
+      </div>
+    </li>
+  </ol>
+</div>
+```
+:::
+:::
+
+::: {.home-section .alt #skills}
+::: {.wrap}
+## [04]{.sec-num}Skills {#skills-title}
+
+::: {.skill-grid}
+::: {.skill-tile .t1}
+[01]{.idx}
+
+### Remote sensing
+
+- ESA SNAP
+- ENVI
+- eCognition
+- Google Earth Engine
+- LiDAR and DEM processing
+- Land surface temperature products
+- Land-cover analysis
+:::
+
+::: {.skill-tile .t2}
+[02]{.idx}
+
+### Geospatial
+
+- ArcGIS Pro (ArcPy)
+- QGIS
+- PostGIS
+- Esri Experience Builder
+- ArcGIS Survey123
+:::
+
+::: {.skill-tile .t3}
+[03]{.idx}
+
+### Programming and data
+
+- R
+- Python
+- SQL (PostgreSQL)
+- Git/GitHub
+- Jupyter
+- Power BI
+:::
+
+::: {.skill-tile .t4}
+[04]{.idx}
+
+### Modeling and statistics
+
+- Random forest classification
+- Principal component analysis
+- Linear mixed-effects models
+- Agent-based modeling (GAMA)
+:::
+
+::: {.skill-tile .t5}
+[05]{.idx}
+
+### Field methods
+
+- Water, sediment, and benthic macroinvertebrate sampling
+- Soil and vegetation assessment
+- Forest and surface-water ecology
+- GPS/georeferencing
+:::
+:::
+:::
+:::
+
+::: {.contact-strip #contact}
+::: {.wrap}
+## [05]{.sec-num}Contact {#contact-title}
+
+::: {.contact-grid}
+::: {.contact-side}
+Send me a message with the form, and I'll reply by email.
+
+::: {.hero-actions}
+[LinkedIn](https://www.linkedin.com/in/kieferfallin){.btn-mono .btn-ghost .no-external-icon} [GitHub](https://github.com/kiefer-f){.btn-mono .btn-ghost .no-external-icon}
+:::
+
+::: {.contact-note}
+CV available on request.
+:::
+:::
+
+<!-- Contact form (DESIGN.md §10): FormSubmit forwards messages to the site's contact address (a Proton address,
+     not the personal one). `action` uses FormSubmit's random form ID, so no address is in the HTML.
+     FormSubmit activates per website: the first message from the live site triggers a new activation email.
+     No CV download on purpose: CVs are tailored per role (owner decision 2026-12-02). -->
+```{=html}
+<form class="contact-form" action="https://formsubmit.co/92a89d97a89484c0891bdd1ae8aedac8" method="POST">
+  <input type="hidden" name="_subject" value="New message from your portfolio site">
+  <input type="hidden" name="_template" value="box">
+  <input type="hidden" name="_next" value="https://kiefer-f.github.io/?sent=1#contact">
+  <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+  <div class="cf-row">
+    <label class="cf-field"><span>Name</span><input type="text" name="name" required autocomplete="name"></label>
+    <label class="cf-field"><span>Email</span><input type="email" name="email" required autocomplete="email"></label>
+  </div>
+  <label class="cf-field"><span>Message</span><textarea name="message" rows="5" required></textarea></label>
+  <button class="btn-mono btn-accent" type="submit">Send message →</button>
+  <p class="cf-sent" role="status" hidden>Thank you, your message is on its way. I'll get back to you by email.</p>
+</form>
+```
+:::
+:::
+:::

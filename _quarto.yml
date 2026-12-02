@@ -1,0 +1,61 @@
+project:
+  type: website
+  output-dir: _site
+  # Render only .qmd pages. Keeps design/DESIGN.md, README.md and the raw source
+  # folders (resume/, assignment_instructions/, images/, logos/) out of the site.
+  render:
+    - "**/*.qmd"
+  resources:
+    - assets/
+
+# Strip <!-- comments --> from the output: they hold private working notes (DESIGN.md §12)
+filters:
+  - _filters/strip-comments.lua
+
+execute:
+  freeze: auto        # code runs locally once; results in _freeze/ are reused by GitHub Actions
+
+lang: en-US
+
+website:
+  title: "Kiefer Fallin"
+  description: "ePortfolio: Earth observation and data analysis for large-scale ecosystem dynamics and their impacts on the climate. Copernicus Master in Digital Earth (EMJM)."
+  site-url: https://kiefer-f.github.io
+  repo-url: https://github.com/kiefer-f/kiefer-f.github.io
+  image: assets/img/profile.jpg
+  favicon: assets/img/favicon.svg
+  search: false
+  back-to-top-navigation: true
+  open-graph: true
+  draft-mode: gone     # drafts are never published (DESIGN.md §13)
+
+  page-footer:
+    background: "#17301F"
+    foreground: "#FFFFFF"
+    left: |
+      © 2026 Kiefer Fallin · Text and figures [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) unless noted · Built with [Quarto](https://quarto.org)
+    center: |
+      <div class="funding"><div class="funding-logos"><img src="/assets/logos/eu-cofunded.jpg" alt="Co-funded by the European Union" class="funding-logo"><img src="/assets/logos/plus.png" alt="Paris Lodron University of Salzburg" class="funding-logo funding-logo-plus"><img src="/assets/logos/ubs.png" alt="Université Bretagne Sud" class="funding-logo"></div><p>Co-funded by the European Union. Erasmus Mundus Joint Master (EMJM) “Copernicus Master in Digital Earth”: <a href="https://www.master-cde.eu">www.master-cde.eu</a></p><p class="partners">Partner universities: <a href="https://www.plus.ac.at/geoinformatik/?lang=en">Paris Lodron University of Salzburg</a> · <a href="https://www.univ-ubs.fr/en/">Université Bretagne Sud</a> · <a href="https://www.geoinformatics.upol.cz/en/">Palacký University Olomouc</a></p><p class="disclaimer">Views and opinions expressed on this site are those of the author only and do not necessarily reflect those of the European Union or the European Education and Culture Executive Agency (EACEA). Neither the European Union nor the granting authority can be held responsible for them.</p></div>
+
+format:
+  html:
+    theme:
+      - default
+      - styles.scss
+    template-partials:
+      - _partials/title-block.html
+    include-before-body:
+      - _includes/rail.html
+    include-after-body:
+      - text: <script src="/assets/js/site.js?v=4" defer></script>   # bump ?v= after editing site.js, so browsers drop the cached copy
+    toc: true
+    toc-depth: 2
+    link-external-icon: true
+    link-external-newwindow: false
+    smooth-scroll: true
+    fig-cap-location: bottom
+    code-fold: true
+    code-tools: false
+    citations-hover: true
+    html-math-method: plain           # no formulas on the site: skips MathJax + polyfill from outside CDNs (security audit 2026-12-02)
+    anchor-sections: false

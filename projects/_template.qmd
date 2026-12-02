@@ -1,0 +1,94 @@
+---
+# ─────────────────────────────────────────────────────────────────────────────
+# PROJECT TEMPLATE. Files starting with "_" are never published.
+# To start a project:
+#   1. make a folder:  projects/<short-slug>/
+#   2. copy this file into it as index.qmd
+#   3. put images/data for the page in the same folder
+# Every field and section maps to a rubric criterion (see DESIGN.md §6, §15).
+# ─────────────────────────────────────────────────────────────────────────────
+title: "Short declarative title"
+description: "One or two sentences (≤ 45 words): the question, and the data or method used."  # card + lead
+date: 2027-01-31
+course: "Course name · WS 2026/27"      # eyebrow label on the card and page
+categories: [Course name, Remote sensing]   # filter pills on /projects
+skills: []                        # 3-5 skill tags shown on the home page card
+image: thumbnail.png                    # card media: 16:10, 1200×750, ≤ 300 KB, in this folder
+image-alt: "Describe the image for screen readers"
+# video: loop.mp4                       # optional card video: ≤ 10 s, muted, ≤ 4 MB; image is the poster
+status: in-progress                     # in-progress | complete
+period: masters                         # home-page card group: masters (CDE work) | earlier (before the master's)
+featured: false                         # reserved; currently every published project shows on the home page
+draft: true                             # previews locally, not published. Set false when ready.
+---
+
+![Caption: what the figure shows and the one thing to notice. Contains modified Copernicus Sentinel data [year].](thumbnail.png){fig-alt="Alt text: describe the content for someone who can't see it."}
+
+<!-- DESCRIPTIVE TEXT: the rubric wants title, author, date, and why it matters on every artifact. -->
+::: {.meta-strip}
+Context
+: Course name (Lecturer), University of Salzburg, WS 2026/27
+
+Team
+: Kiefer Fallin, with [teammates, only with their OK]
+
+My role
+: What *you* did, e.g. data pipeline, model design, poster layout
+
+Tools / data
+: e.g. Python (rasterio, xarray), Sentinel-2 L2A, GAMA
+
+Status
+: In progress · Complete (month year)
+:::
+
+## Question
+
+One or two sentences. What were you trying to find out or build, and why does it matter ecologically?
+
+## What I did
+
+Short and action-forward: lead with verbs and concrete methods and data. Cite data sources.
+
+```{r}
+#| label: fig-example
+#| fig-cap: "Caption: what the figure shows and the one thing to notice."
+#| fig-alt: "Alt text: describe the content for someone who can't see it."
+#| eval: false
+# R or Python chunks render directly. With freeze: auto, run `quarto render` locally
+# and commit the _freeze/ folder so GitHub Actions doesn't need R/Python installed.
+```
+
+<!-- Poster PDF: a thumbnail image + [Download poster (PDF)](poster.pdf) -->
+<!-- Interactive maps: leaflet (R) or folium (Python) widgets embed as-is. -->
+<!-- Code repo:  [Code on GitHub](https://github.com/kiefer-f/repo) -->
+
+## Result
+
+The main figure, map, or output, plus 2–3 sentences on what it shows.
+
+<!-- REFLECTIVE COMMENTARY: the rubric's highest bar. Needs growth, critique with a
+     practical alternative, and short- AND long-term goals. Be specific and honest. -->
+::: {.reflection}
+### What I learned
+A specific skill or insight, not "I learned a lot about remote sensing."
+
+### What didn't work, and what I'd do instead
+A real limitation, and the concrete alternative you'd try (another method, more validation data, a different scale).
+
+### Next
+- **Short term:** what you'll practice or apply next semester.
+- **Long term:** how this connects to your direction (disturbance, carbon, wetlands and forests).
+:::
+
+## References
+
+<!-- CITATIONS: cite data, papers, and any images or text that aren't yours.
+     Option: add `bibliography: refs.bib` to the front matter and cite with [@key]. -->
+
+- Data provider, *Dataset name*, version, URL, accessed date.
+
+::: {.back-links}
+[← All projects](../../index.qmd#projects){.text-link}
+<!-- prev/next: [← Previous project](../slug/index.qmd){.text-link} [Next project →](../slug/index.qmd){.text-link} -->
+:::

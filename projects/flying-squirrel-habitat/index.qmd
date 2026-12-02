@@ -1,0 +1,75 @@
+---
+title: "Habitat suitability analysis of the endangered Carolina northern flying squirrel"
+description: "A GIS weighted-overlay model of habitat suitability for an endangered squirrel across Virginia, North Carolina, and Tennessee, compared with today’s protected areas."
+date: 2024-04-30                  # only orders the cards; not shown (hide-date)
+hide-date: true
+course: "Advanced GIS · University of Virginia"
+categories: [Advanced GIS, Habitat suitability, Conservation, Poster]
+skills: ["ArcGIS Pro", "ModelBuilder", "Weighted overlay", "Raster analysis", "Cartography"]   # tags on the home page card
+period: earlier
+image: thumbnail.jpg
+image-alt: "Map of habitat suitability across Virginia, North Carolina, and Tennessee in blue-green to yellow, with the brightest cells along the North Carolina–Tennessee border."
+status: complete
+lightbox: true
+draft: false
+---
+
+<!-- The poster's squirrel photo is not mine (cited on the poster), so tools/export_slide.ps1 leaves it out.
+     Project partner agreed to my posting this; don't name him unless he asks to be named. -->
+
+![Suitability scores from 0 to 100 across the three states. The inset zooms in on the southern Appalachians, where nearly all the high scores sit.](fig-suitability.jpg){fig-alt="Raster map of Virginia, North Carolina, and Tennessee shaded from dark blue (low suitability) to yellow (high). An inset enlarges the mountains along the North Carolina–Tennessee border, where the yellow cells cluster."}
+
+## Question
+
+The Carolina northern flying squirrel (*Glaucomys sabrinus coloratus*) is an endangered subspecies that lives in the high-elevation spruce-fir forests of the southern Appalachians. It faces major threats through habitat loss and fragmentation, hence the question: where across Virginia, North Carolina, and Tennessee is habitat still suitable, and how much of it already lies in protected areas?
+
+## Workflow
+
+After an in-depth literature review on the habitat requirements of the subspecies, I tried to distill them down into components that were most important and could be represented consistently for the entire study area with existing data products. I came up with elevation, forest type, percent canopy cover, and canopy height. The layers were then reclassified into a 0–5 suitability score (red spruce forest, for example, scores 5). I combined them in a weighted overlay (forest type 0.4, elevation 0.3, canopy height 0.2, canopy cover 0.1) and rescaled the result to 0–100. The workflow was built with ArcGIS Pro ModelBuilder to allow for rapid modification to model weights. Cells above a score of 80 were considered "suitable" for downstream analysis.
+
+![The habitat suitability model in ArcGIS Pro ModelBuilder. Each input is reclassified, weighted, summed, and rescaled.](fig-model.png){fig-alt="Flowchart: four input rasters (elevation, forest type, canopy cover, canopy height) each pass through a reclassify step into a weighted sum, then a raster calculator step that produces the habitat suitability raster."}
+
+::: {layout-ncol=2}
+![Elevation (DEM).](fig-input-dem.jpg){fig-alt="Grayscale elevation map of the study region, with the Appalachian ridges in light tones."}
+
+![Forest type, scored 0–5.](fig-input-forest-type.jpg){fig-alt="Map of forest type scored for suitability, mostly pale blue with darker blue patches along the high mountains."}
+
+![Percent canopy cover.](fig-input-canopy-cover.jpg){fig-alt="Green map of percent tree canopy cover, densest across the mountains."}
+
+![Canopy height.](fig-input-canopy-height.jpg){fig-alt="Purple map of forest canopy height across the study region."}
+:::
+
+## Results
+
+About 300,000 of the roughly 35 million hectares evaluated (0.88 %) came out as suitable. Most of it is clustered along the western border of North Carolina, in the southern Appalachians; Virginia and Tennessee have far less. About 58 % of the suitable habitat is already protected, mostly in national parks (IUCN category II) and then wilderness areas (Ib).
+
+::: {layout-ncol=2}
+![Suitable habitat (orange) and protected areas (blue).](fig-protected.jpg){fig-alt="Map of the Appalachian border region with suitable habitat in orange, much of it overlapping blue protected areas."}
+
+![Hectares of suitable habitat in each IUCN category.](fig-iucn.png){fig-alt="Bar chart of suitable habitat by IUCN category: category II is highest at about 65 thousand hectares, then Ib and V at about 17 thousand each; the others are near zero."}
+:::
+
+### The poster
+
+![The full poster. Select it to enlarge.](poster.jpg){fig-alt="The full research poster with abstract, methods, input maps, the suitability map, the protected-area overlap map, and the IUCN bar chart."}
+
+[Open the full-size poster (JPG)](poster.jpg){.text-link}
+
+## Key takeaways
+
+This was a relatively simple habitat suitability analysis. Since creating this one, my knowledge of data product availabilities and automated workflows that could strengthen input data has developed significantly. The project was still crucial in learning how to go from a hypothetical geospatial question to a finished product. The simplicity of the model, at the very least, made it clear how the input data and respective weights shaped the results.
+
+However, without occurrence data to understand where this subspecies has actually been observed, there was nothing really to evaluate it against, besides comparisons with existing vectorized maps. This is often the case with such sensitive species—getting your hands on specific population data can prove to be a much more difficult task than assembling a sophisticated model at times. With access to population data and more sophisticated presence-based models like MaxEnt, this project could be significantly improved.
+
+## References
+
+- U.S. Geological Survey (2012). *100-meter elevation of the conterminous United States.* Via Stanford EarthWorks.
+- USDA Forest Service FIA and GTAC (2008). *Forest type mapping.*
+- Ruefenacht et al. (2015). *NLCD tree canopy cover.*
+- Potapov et al. (2020). Global forest canopy height from GEDI and Landsat. *Remote Sensing of Environment*, 112165.
+- UNEP-WCMC and IUCN (2024). *Protected Planet: The World Database on Protected Areas (WDPA)*, April 2024.
+- Base maps: Esri and its data providers, as credited on each map.
+
+::: {.back-links}
+[← All projects](../../index.qmd#projects){.text-link}
+:::

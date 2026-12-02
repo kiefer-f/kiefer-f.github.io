@@ -1,0 +1,7 @@
+---
+title: "Page not found"
+eyebrow: "404"
+toc: false
+---
+
+That page doesn't exist, or it has moved. Try the [home page](/index.html) or the [projects](/index.html#projects).

@@ -1,0 +1,54 @@
+---
+title: "A land use for every parcel"
+description: "An automated ArcPy workflow that cleaned county tax-parcel maps, filled their gaps with road rights-of-way, and built quality-control layers to catch likely errors in land-use assignment."
+date: 2026-06-01                  # only orders the cards; not shown (hide-date)
+hide-date: true
+course: "Professional work · ERG"
+categories: [Professional, Land use, Python, Automation]
+skills: ["Python (ArcPy)", "ArcGIS Pro", "Topology cleaning", "Parallel processing", "QA/QC"]   # tags on the home page card
+period: earlier
+image: thumbnail.jpg
+image-alt: "Example tax-parcel map: parcel outlines in brown over a gray hillshade base map, with one subdivision's parcels highlighted in orange. Public parcel data from Hanover County, Virginia, not from the project."
+status: complete
+draft: false
+---
+
+<!-- CONFIDENTIALITY (DESIGN.md §12), level 1, extra discreet: the client must not be named or traceable.
+     Never add: the client, state, county names or counts, source-layer names, maps, counts, or colleagues' names.
+     The card image is an unrelated public example (Hanover County, VA parcel viewer), not project data.
+     The source screenshot hanover_zoning_subset_parcels.png stays out of the site (only thumbnail.jpg is used). -->
+
+::: {.scope-note}
+**Professional work.** The data, maps, and findings belong to the client and ERG, so this page covers my role and the methods only.
+:::
+
+## Overview
+
+A planning project I worked on for regulatory purposes needed one land-use class assigned to every tax parcel across several counties. This sounds simple at first glance, but once you jump into it, you quickly realize that things can get complicated.
+
+Raw county parcel maps have significantly different levels of quality depending on the responsible authorities. While some are easily accessible online with very few issues, others are littered with topological issues, including overlaps, slivers, duplicate geometries, gaps where rights-of-way are located, and multiple versions of the same area, all with slight differences. Take those issues and multiply them by the discrepancies between native parcel land-use classifications, ancillary zoning layers, and other information on dominant land-use types, and you have a full plate on your hands.
+
+My role in this project was making the parcels clean enough to assign, creating an automated methodology to assign land uses based on a tiered approach, and making potential errors in land-use assignment easy to locate and manually correct.
+
+## General methods
+
+- **Cleaned each county's parcels:** repaired geometry, removed duplicate shapes, split multipart features, projected everything to one coordinate system, and clipped to the county boundary.
+- **Filled the gaps with rights-of-way:** where a county had no right-of-way layer, I buffered road centerlines to fill the gaps between parcels and labeled them as roads. Each county's data were different, so each got its own version of the script.
+- **Automatically assigned land use** based on a tiered sorting of potential sources. The most reliable and detailed sources had a higher priority for assignment, where data were available.
+- **Built a quality-control layer:** for every parcel, the share of its area that overlaps each land-use source layer. The first assignment took whichever class covered the most area, which can go wrong when a parcel straddles two sources. With the overlap percentages next to each parcel, the team could scan quickly for assignments likely to be wrong.
+- **Made it fast enough for large datasets:** parallel processing, spatial indexes, and temporary workspaces that clean up after themselves.
+
+## Result
+
+The project got cleaned, gap-free parcel layers and a quality-control layer for each county, which fed the land-use assignment and its review. Keeping things automated for the most part, with a post-processing manual triage aided heavily by supplementary QA procedures, kept errors traceable and allowed for future scalability in similar applications.
+
+The outputs aren't mine to share, so they aren't shown here.
+
+## References
+
+- Esri. *ArcPy* (ArcGIS Pro Python). <https://pro.arcgis.com/en/pro-app/latest/arcpy/main/arcgis-pro-arcpy-reference.htm>
+- Card image: an example of public parcel data, not from this project. Hanover County, Virginia, *Parcel Map*, <https://parcelmap.hanovercounty.gov/>; base map: Esri and its data providers.
+
+::: {.back-links}
+[← All projects](../../index.qmd#projects){.text-link}
+:::

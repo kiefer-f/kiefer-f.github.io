@@ -1,0 +1,28 @@
+/.quarto/
+/_site/
+.DS_Store
+.Rhistory
+.Rproj.user/
+__pycache__/
+.ipynb_checkpoints/
+**/*.quarto_ipynb
+# NOTE: do NOT ignore _freeze/ (GitHub Actions needs it)
+
+# Private / source material: never push to the public repo
+/resume/
+/assignment_instructions/
+/images/
+/logos/
+
+# Source documents for projects (private or client-owned): never push
+/projects/**/*.docx
+/projects/**/*.pptx
+/projects/**/*.pdf.src
+/projects/*.docx
+/projects/*.pptx
+# _src/ also holds client code from professional work (reference only, never push)
+/projects/_src/
+
+# Raw screenshots used only to build card images (tools/project_images.py); only thumbnail.jpg is published
+/projects/erg-wetland-probability/*.png
+/projects/parcel-land-use/hanover_zoning_subset_parcels.png

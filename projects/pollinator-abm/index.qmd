@@ -1,0 +1,66 @@
+---
+title: "Pollinators across three landscapes"
+description: "How do different plant communities change pollination patterns? A GAMA agent-based model comparing an orchard monoculture, a natural meadow, and a mixed orchard with flowers."
+date: 2027-01-31
+course: "Spatial Simulation · WS 2026/27"
+categories: [Spatial Simulation, Agent-based modeling, Team project]
+skills: ["Agent-based modeling", "GAMA"]   # tags on the home page card
+image: thumbnail.png              # TODO: screenshot of the model running
+image-alt: "TODO: describe the image"
+status: in-progress
+featured: true
+period: masters                   # card group on the home page: masters | earlier
+draft: true
+---
+
+::: {.meta-strip}
+Context
+: Spatial Simulation, University of Salzburg, WS 2026/27
+
+Team
+: Kiefer Fallin, with TODO (ask teammates before naming them)
+
+My role
+: TODO
+
+Tools / data
+: GAMA platform; Claude Code as a coding assistant (AI log kept per assignment)
+
+Status
+: In progress
+:::
+
+## Question
+
+How do different pollinator–plant communities affect pollination patterns? We compared three landscapes (monoculture orchard, natural meadow, and mixed orchard with flowers) and varied only the plant community, keeping the bee populations fixed.
+
+## What I did
+
+TODO: model design, agents and rules, the single-factor scenario design, outputs measured.
+
+## Result
+
+TODO: main figure + 2–3 sentences.
+
+::: {.reflection}
+### What I learned
+TODO
+
+### What didn't work, and what I'd do instead
+TODO
+
+### Working with an AI coding assistant
+TODO: what you delegated, what you had to check or fix, what you'd do differently. Draw on your AI log.
+
+### Next
+- **Short term:** TODO
+- **Long term:** TODO (e.g. how habitat composition shapes ecosystem function, and how it connects to land-use change)
+:::
+
+## References
+
+- GAMA Platform. https://gama-platform.org
+
+::: {.back-links}
+[← All projects](../../index.qmd#projects){.text-link}
+:::

@@ -1,0 +1,36 @@
+<%
+// Media-card listing template (DESIGN.md §7).
+// Front-matter fields used: title, description, image, image-alt, video, course, status, skills (list).
+// Output is wrapped in a raw-HTML fence so Pandoc doesn't reinterpret the markup.
+const dirOf = (p) => (p || '').replace(/[^/]*$/, '');
+const resolve = (item, src) => (!src || /^(https?:)?\//.test(src)) ? src : dirOf(item.path) + src;
+%>
+```{=html}
+<% if (items.length === 0) { %>
+<p class="cards-empty">Projects are being written up and will appear here soon.</p>
+<% } else { %>
+<ul class="cards list">
+<% for (const item of items) { %>
+<li <%= metadataAttrs(item) %>>
+<article class="media-card">
+<div class="media">
+<% if (item.status === 'in-progress') { %><span class="badge-progress">In progress</span><% } %>
+<% if (item.video) { %>
+<video muted loop playsinline autoplay preload="metadata" poster="<%- item.image %>" aria-label="<%= item['image-alt'] || item.title %>"><source src="<%- resolve(item, item.video) %>"></video>
+<% } else if (item.image) { %>
+<img src="<%- item.image %>" alt="<%= item['image-alt'] || '' %>" loading="lazy">
+<% } %>
+</div>
+<div class="body">
+<% if (item.course) { %><span class="eyebrow"><%= item.course %></span><% } %>
+<h3 class="listing-title"><a class="no-external-icon" href="<%- item.path %>"><%= item.title %></a></h3>
+<% if (item.description) { %><p class="desc"><%= item.description %></p><% } %>
+<% if (item.skills && item.skills.length) { %><ul class="card-skills" aria-label="Skills used"><% for (const s of item.skills) { %><li><%= s %></li><% } %></ul><% } %>
+<span class="more text-link" aria-hidden="true">View project →</span>
+</div>
+</article>
+</li>
+<% } %>
+</ul>
+<% } %>
+```

@@ -1,0 +1,73 @@
+---
+title: "Ground data validation for a forest-wide vegetation map"
+description: "Field vegetation surveys in Southeast Alaska for the Tongass National Forest Existing Vegetation map—understanding how a land-cover map looks from the ground it was trained on."
+date: 2023-08-31                  # only orders the cards; not shown (hide-date)
+hide-date: true
+course: "Field work · U.S. Forest Service"
+categories: [Field work, Vegetation mapping, Remote sensing, Forest ecology]
+skills: ["Vegetation surveys", "Species cover estimates", "Ecotype classification", "Ground truthing"]   # tags on the home page card
+period: earlier
+image: thumbnail.jpg
+image-alt: "A grassy wetland and a still pond edged by conifer forest, below snow-patched mountains under a gray sky in Southeast Alaska."
+status: complete
+lightbox: true
+draft: false
+---
+
+<!-- Facts about the map come from the USFS Region 10 Hub page, the project report item, and the geodatabase
+     item metadata (read 2026-12-01). The map and its data are the Forest Service's; my part was field data. -->
+
+![Wetland, waterbodies, forests, and mountains in a single view. Diverse landscapes like these are the ones our digital representations have to untangle (Southeast Alaska, summer 2023).](photo-wetland-forest.jpg){fig-alt="A grassy wetland and a still pond in the foreground, conifer forest behind it, and snow-patched mountains under a gray sky."}
+
+## My role
+
+In the summer of 2023, I worked as a botany intern for the United States Forest Service. While my role was made up of several duties, one of my primary tasks was conducting ecological surveys to describe on-the-ground conditions in pre-segmented, homogeneous patches of forest. Data collected included the percent cover of each species in the canopy and understory, slope, soil type, and ecotype, among other factors.
+
+::: {layout="[36,64]"}
+![Old-growth conifer forest. How is the world of the understory hidden from satellites? (Southeast Alaska, summer 2023)](photo-old-growth.jpg){fig-alt="Looking up at tall, moss-covered conifer trunks in an old-growth forest, with a green understory below."}
+
+![The muskegs… carnivorous plants, sandhill cranes, and, if you are lucky, some ripe cloudberries. Even these seemingly homogeneous patches had several potential ecotypes based on species composition—something even high-resolution satellite data might struggle with at times (Southeast Alaska, summer 2023).](photo-open-wetland.jpg){fig-alt="A flat, grassy wetland with low scattered shrubs and small trees, forest and a cloud-capped hill behind it."}
+:::
+
+The experience was invaluable to me, especially as I expand further into roles where I may be the data product developer, guiding field methods to align with project goals. Some insights I took away from this included:
+
+- Understanding how field access shapes what we can sample on the ground.
+- The human error in ground data that can scale upwards.
+- The manner in which finalized products may lag behind real-time conditions.
+- Much, much more…
+
+## The map
+
+*(These are the products my small role as an intern helped make; I was not part of the remote sensing and data product development process beyond my field contributions.)*
+
+The Tongass is the largest national forest in the United States: rainforest, muskeg, alpine, and ice spread across Southeast Alaska's islands and fjords. The Forest Service's existing vegetation project mapped the whole forest, about 18 million acres of land. It used 35 cover classes, 30 vegetation types and 5 non-vegetated ones, plus twelve forest-structure metrics such as canopy cover, biomass, and tree size.
+
+The method, as the project report describes it:
+
+1. Aerial and satellite imagery (30 cm aerial photos, commercial satellite composites, Sentinel-2, lidar, radar elevation) was segmented into objects of at least a quarter acre.
+2. Each segment was characterized with ground-collected vegetation plots or lidar.
+3. The plots trained random forest models that labeled the rest of the forest.
+4. Each product was then checked with an accuracy assessment.
+
+The central and northern parts of the forest, which include the area around Petersburg, were completed in 2024–25 and merged into one forest-wide map.
+
+::: {layout-ncol=2}
+![Live tree biomass around Petersburg and Frederick Sound, from 0 to about 303 Mg per acre (trees at least 2 inches in diameter).](map-biomass.jpg){fig-alt="Map of the islands around Petersburg shaded from pale yellow-green (little biomass) to dark green (high biomass), with water in blue; the darkest bands follow valleys and lower slopes."}
+
+![Change percent around Petersburg, over satellite imagery: the percent of change, built from the Forest Service's Landscape Change Monitoring System (LCMS). LCMS models vegetation change with a random forest as slow loss (gradual decline), fast loss (such as fire, wind, and harvest), or gain (growth and succession). Darker orange means a higher percent.](map-change.jpg){fig-alt="Satellite image of forested islands and a sediment-laden river delta, overlaid with yellow-to-orange patches of mapped change scattered across the forested land."}
+:::
+
+Screenshots of the published map layers (USDA Forest Service), with their legends. Base maps: Esri and its data providers.
+
+[Explore the map on the Forest Service's Tongass page](https://usfs.hub.arcgis.com/pages/7b54a677d25c44feb5e661018931026e){.text-link}
+
+## References
+
+- Bellante et al. (2025). *Tongass National Forest Existing Vegetation Data Products* (GO-10300-RPT1). USDA Forest Service, Alaska Region. <https://usfs.maps.arcgis.com/home/item.html?id=a6cf7ff70d65463a8ef7f040abbe9f70>
+- USDA Forest Service, Alaska Region. *Tongass National Forest: existing vegetation.* <https://usfs.hub.arcgis.com/pages/7b54a677d25c44feb5e661018931026e>
+- USDA Forest Service. *Landscape Change Monitoring System (LCMS).* <https://apps.fs.usda.gov/lcms-viewer/>
+- Nelson, M. L., Brewer, C. K., and Solem, S. J., eds. (2015). *Existing Vegetation Classification, Mapping, and Inventory Technical Guide, Version 2.0.* Gen. Tech. Rep. WO-90. USDA Forest Service.
+
+::: {.back-links}
+[← All projects](../../index.qmd#projects){.text-link}
+:::

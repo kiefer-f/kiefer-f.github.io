@@ -1,0 +1,59 @@
+---
+title: "TODO: Spatial Thinking and Modelling poster"
+description: "TODO: one sentence on the question and approach."
+date: 2027-01-31
+course: "Spatial Thinking and Modelling · WS 2026/27"
+categories: [Spatial Thinking and Modelling, Team project, Poster]
+image: thumbnail.png              # TODO: poster thumbnail
+image-alt: "TODO: describe the image"
+status: in-progress
+featured: true
+period: masters                   # card group on the home page: masters | earlier
+draft: true
+---
+
+::: {.meta-strip}
+Context
+: Spatial Thinking and Modelling, University of Salzburg, WS 2026/27. Topic 11, "Spatial Simulation: space & time"
+
+Team
+: Kiefer Fallin, with TODO (ask teammates before naming them)
+
+My role
+: TODO
+
+Tools / data
+: TODO
+
+Status
+: In progress
+:::
+
+## Question
+
+TODO
+
+## What I did
+
+TODO
+
+## Result
+
+<!-- ![Poster thumbnail](poster-thumb.png){fig-alt="..."}
+     [Download poster (PDF)](poster.pdf) -->
+
+::: {.reflection}
+### What I learned
+TODO. Include the design choices: why this layout, this color scheme, this level of detail.
+
+### What didn't work, and what I'd do instead
+TODO
+
+### Next
+- **Short term:** TODO
+- **Long term:** TODO
+:::
+
+::: {.back-links}
+[← All projects](../../index.qmd#projects){.text-link}
+:::

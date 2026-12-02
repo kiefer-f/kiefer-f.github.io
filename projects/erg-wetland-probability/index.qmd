@@ -1,0 +1,66 @@
+---
+title: "Finding wetlands the inventory misses"
+description: "A feasibility study: can a random forest model built on terrain, hydrological models, vegetation proxies, and climatological data flag likely wetlands that national inventories leave out?"
+date: 2026-08-01                  # only orders the cards; not shown (hide-date)
+hide-date: true
+course: "Professional work · ERG"
+categories: [Professional, Wetlands, Machine learning]
+skills: ["Random forest", "R", "ArcGIS Pro", "Lidar terrain analysis", "Technical writing"]   # tags on the home page card
+period: earlier                   # listed under "Before the master's"
+image: thumbnail.jpg
+image-alt: "Four stacked raster layers (an embedding composite, a similarity map, a wetness index, and height above drainage) with an arrow pointing to a blue wetland-probability map. Screenshots from a personal Earth Engine tool, not from the study."
+status: complete
+draft: false
+---
+
+<!-- CONFIDENTIALITY (DESIGN.md §12), agreed level = 1: role, the published method, and public
+     data sources only. Never add: the memo or any part of it, its figures or maps, error statistics,
+     findings (incl. soils and delineation comparisons), study-area specifics beyond "two pilot areas",
+     client staff names. The card image is built from screenshots of the owner's own, non-work Earth Engine
+     tool (tools/project_images.py, erg_layers_figure), not from the study. -->
+
+::: {.scope-note}
+**Professional work.** The data, maps, and findings belong to the client and ERG, so this page covers my role and the methods only.
+:::
+
+## Overview
+
+To protect something, you typically need to know where it is. National inventories such as the National Wetlands Inventory (NWI) are phenomenal tools to get us part of the way there for wetland protection; however, this paradigm of vectors that classify wetland types can struggle to capture areas that have some but not all characteristics of wetlands. This can lead to an under-inventorying, and thus, less protection of these highly valuable ecological systems.
+
+This study sought to investigate an alternative paradigm—a wetland probability raster. By using relevant environmental parameters to build a data product that assesses the likelihood of a wetland in any given cell, rather than a vectorized, yes-no set of polygons, we may be able to provide helpful insights in desktop screening, particularly in capturing cryptic wetlands and transitional zones. The goal was not to replace field delineations, which are still a critical component of wetland inventorying; rather, it sought to provide another valuable information source to strengthen inventory accuracy.
+
+## Methods
+
+- **Chose and adapted a published framework.** I used the Wetland Intrinsic Potential (WIP) tool (see references), a random forest model that runs from ArcGIS Pro and R.
+- **Built the predictor stack:**
+  - a smoothed, high-resolution lidar elevation model;
+  - terrain metrics (gradient, curvature, local relief) at several neighborhood sizes;
+  - depth-to-water and topographic wetness indices;
+  - NDVI from aerial imagery, canopy height, and seasonal rainfall.
+- Every layer was aligned to one common grid.
+- Designed the training data for wetland and upland areas.
+- Compared model configurations by adding and removing predictor groups, and checked the outputs against the source inventories.
+
+## Results
+
+The study produced a continuous wetland-probability surface. Those outputs and their findings aren't mine to share, so they aren't shown here.
+
+## Future intentions
+
+Mapping wetlands is something I would love to explore further as I improve my technical skillset. Applications of radar data for annual inundation patterns, use of Google DeepMind's AlphaEarth Foundations (early scientific literature reports improvements in accuracy for wetland identification), and exploration of machine learning approaches to improving the approach all seem like potential next steps.
+
+Beyond this, furthering my domain knowledge in terms of how wetland changes can affect carbon storage and other biogeochemical processes is of great interest to me. Overall, there seems to be far more to explore here.
+
+## References
+
+- Halabisky, M., Miller, D., Stewart, A. J., Yahnke, A., Lorigan, D., Brasel, T., and Moskal, L. M. (2023). The Wetland Intrinsic Potential tool: mapping wetland intrinsic potential through machine learning of multi-scale remote sensing proxies of wetland indicators. *Hydrology and Earth System Sciences*, 27, 3687–3699. <https://doi.org/10.5194/hess-27-3687-2023>
+- Brown, C. F., Kazmierski, M. R., Pasquarella, V. J., Rucklidge, W. J., Samsikova, M., Zhang, C., Shelhamer, E., et al. (2025). AlphaEarth Foundations: an embedding field model for accurate and efficient global mapping from sparse label data. *arXiv*, 2507.22291. <https://arxiv.org/abs/2507.22291>
+- U.S. Fish and Wildlife Service. *National Wetlands Inventory.* <https://www.fws.gov/program/national-wetlands-inventory>
+- U.S. Geological Survey. *3D Elevation Program* and *NHDPlus High Resolution.* <https://www.usgs.gov>
+- USDA. *National Agriculture Imagery Program (NAIP)* and NRCS *gSSURGO.*
+- NOAA Office for Coastal Management. *C-CAP Land Cover.*
+- *Hawaii Climate Data Portal.* <https://www.hawaii.edu/climate-data-portal/>
+
+::: {.back-links}
+[← All projects](../../index.qmd#projects){.text-link}
+:::

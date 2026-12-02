@@ -1,0 +1,30 @@
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+$if(course)$
+<p class="eyebrow">$course$</p>
+$elseif(eyebrow)$
+<p class="eyebrow">$eyebrow$</p>
+$endif$
+$if(title)$
+<h1 class="title">$title$</h1>
+$endif$
+$if(subtitle)$
+<p class="subtitle lead">$subtitle$</p>
+$endif$
+</div>
+
+$if(hide-description)$
+$elseif(description)$
+<div>
+  <div class="description">
+    $description$
+  </div>
+</div>
+$endif$
+
+$if(hide-date)$
+$else$
+$title-metadata.html()$
+$endif$
+
+</header>

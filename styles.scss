@@ -1,0 +1,550 @@
+/*-- scss:defaults --*/
+
+// Fonts (DESIGN.md §4): free stand-ins only
+@import url('https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans+SC:wght@500;700&family=Source+Serif+4:opsz,wght@8..60,300;8..60,400&display=swap');
+
+// Color tokens (DESIGN.md §3): forest greens + ochre. All text colors pass WCAG AA on their backgrounds.
+$ink:    #4A5246;   // body text, headings: grey-green (8.0:1 on white)
+$forest: #17301F;   // dark sections, footer, primary buttons, link hover (13.8:1)
+$ochre:  #D49A3A;   // accent: fill with forest text (5.7:1), or decoration only. Never text on white.
+$moss:   #4F6B2E;   // links, secondary accents (6.0:1 on white, 5.6:1 on paper)
+$stone:  #7A8074;   // captions ≥ 18px only
+$rule:   #D3D9CC;   // hairlines, borders
+$paper:  #F3F6EC;   // alternate section background, panels (pale sage)
+$canopy-bg: #1A2416; // hero background (deep olive) until the photo loads; behind the raster
+$leaf:   #A9D063;   // bright leaf: decoration on dark only
+
+$font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+$font-sans:  "Alegreya Sans", system-ui, -apple-system, "Segoe UI", sans-serif;   // body (humanist, field-guide feel)
+$font-label: "Alegreya Sans SC", "Alegreya Sans", system-ui, sans-serif;           // labels, buttons, tags, nav: small caps
+$font-mono:  ui-monospace, "SFMono-Regular", Consolas, monospace;                 // code only
+
+// Bootstrap overrides
+$primary: $forest;
+$secondary: $moss;
+$body-color: $ink;
+$body-bg: #FFFFFF;
+$link-color: $moss;
+$link-hover-color: $forest;
+$link-decoration: underline;
+$font-family-sans-serif: $font-sans;
+$font-family-monospace: $font-mono;
+$headings-font-family: $font-serif;
+$headings-font-weight: 300;
+$headings-color: $ink;
+$font-size-base: 1.1rem;
+$line-height-base: 1.6;
+$border-radius: 2px;
+$border-radius-sm: 2px;
+$border-radius-lg: 2px;
+$border-color: $rule;
+$navbar-bg: #FFFFFF;
+$navbar-fg: $ink;
+$navbar-hl: $forest;
+$footer-bg: $forest;
+$footer-fg: #FFFFFF;
+$code-color: $forest;
+
+/*-- scss:rules --*/
+
+// ---------- Type ----------
+h1, h2, .display {
+  font-family: $font-serif; font-weight: 300;
+  letter-spacing: -0.02em; line-height: 1.1;
+}
+h1, h1.title { font-size: clamp(2.4rem, 5vw, 3.6rem); }
+h2 { font-size: 2rem; margin-top: 2.5rem; }
+h3 { font-family: $font-serif; font-weight: 400; font-size: 1.4rem; letter-spacing: -0.01em; }
+h4, h5, h6 { font-family: $font-sans; font-weight: 500; }
+main p, main li { max-width: 46rem; }
+strong { font-weight: 500; }
+
+a { text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { color: $forest; }
+
+// Eyebrow labels, buttons, meta, dates
+.eyebrow, .mono {
+  font-family: $font-label; font-size: 1rem; font-weight: 500;
+  letter-spacing: 0.03em; color: $ink;
+}
+.eyebrow { display: block; margin: 0 0 0.75rem; }
+
+// Visible keyboard focus (ochre ring)
+a:focus-visible, button:focus-visible, .nav-link:focus-visible,
+input:focus-visible, [tabindex]:focus-visible, video:focus-visible {
+  outline: 2px solid $ochre !important; outline-offset: 2px; box-shadow: none !important;
+}
+
+// ---------- Buttons ----------
+.btn-mono, .text-link {
+  font-family: $font-label; font-size: 1rem;
+  letter-spacing: 0.03em; text-decoration: none;
+}
+.btn-mono {
+  display: inline-block; padding: 0.6rem 1rem; border-radius: 2px;
+  background: $forest; color: #fff; border: 1px solid $forest;
+  &:hover { background: #fff; color: $forest; }
+}
+.btn-accent { background: $ochre; border-color: $ochre; color: $forest;
+  &:hover { background: $forest; color: #fff; border-color: $forest; } }
+.btn-ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.6);
+  &:hover { background: #fff; color: $forest; } }
+.text-link { color: $ink; &:hover { color: $forest; } }
+
+// ---------- Section rail (_includes/rail.html) ----------
+$rail-w: 13.5rem;
+.rail {
+  position: fixed; top: 0; left: 0; bottom: 0; width: $rail-w; z-index: 1030;
+  background: #fff; border-right: 1px solid $rule;
+  display: flex; flex-direction: column; padding: 2rem 1.5rem 1.75rem;
+}
+// Quarto places included HTML inside #quarto-content, whose `> *` padding rules (Quarto's and the
+// home-page reset) would otherwise win; restate the rail padding with higher specificity.
+body #quarto-content > .rail { padding-top: 2rem; }
+.rail-name {
+  display: block; font-family: $font-serif; font-weight: 400; font-size: 1.4rem; line-height: 1.15;
+  letter-spacing: -0.01em; color: $forest; text-decoration: none;
+  &:hover { color: $forest; text-decoration: underline; }
+}
+.rail-toggle {
+  display: none; font-family: $font-label; font-size: 0.98rem; letter-spacing: 0.03em;
+  background: #fff; color: $forest; border: 1px solid $forest; border-radius: 2px; padding: 0.35rem 0.7rem;
+}
+.rail-menu { display: flex; flex-direction: column; justify-content: space-between; flex: 1; margin-top: 3.5rem; }
+.rail-links {
+  list-style: none; margin: 0; padding: 0 0 0 1.4rem; position: relative;
+  // vertical hairline through the markers, with the ochre scroll-progress line on top
+  &::before { content: ""; position: absolute; left: 3px; top: 0.45rem; bottom: 0.45rem; width: 1px; background: $rule; }
+}
+.rail-progress {
+  position: absolute; left: 2.5px; top: 0.45rem; bottom: 0.45rem; width: 2px; background: $ochre;
+  transform: scaleY(0); transform-origin: top center; pointer-events: none;
+}
+.rail-links li { position: relative; margin: 0 0 1.5rem; &:last-child { margin-bottom: 0; } }
+.rail-links a {
+  display: block; position: relative; color: $ink; text-decoration: none;
+  font-family: $font-label; font-size: 1.02rem; letter-spacing: 0.03em;
+  // square marker on the hairline
+  &::before {
+    content: ""; position: absolute; left: calc(-1.4rem); top: 0.3rem; width: 7px; height: 7px;
+    background: #fff; border: 1px solid $ink; z-index: 1;
+  }
+  .n { display: inline-block; width: 2rem; }
+  &:hover { color: $forest; text-decoration: underline; text-underline-offset: 0.25em; }
+  &.active { color: $forest; &::before { background: $ochre; border-color: $ochre; } }
+}
+.rail-social { display: flex; gap: 1rem; font-size: 1.1rem; a { color: $ink; &:hover { color: $forest; } } }
+// iNaturalist's bird-and-leaf mark, one color: the PNG is only a mask, so it takes the link color like the icon-font icons
+.icon-inat {
+  display: inline-block; width: 1.2em; height: 1.2em; vertical-align: -0.2em; background-color: currentColor;
+  -webkit-mask: url("/assets/img/inaturalist-mark.png") center / contain no-repeat;
+  mask: url("/assets/img/inaturalist-mark.png") center / contain no-repeat;
+}
+
+@media (min-width: 992px) {
+  body { padding-left: $rail-w; }
+}
+@media (max-width: 991.98px) {
+  .rail {
+    bottom: auto; right: 0; width: auto; padding: 0.7rem 1.25rem;
+    border-right: 0; border-bottom: 1px solid $rule;
+  }
+  body #quarto-content > .rail { padding-top: 0.7rem; }
+  .rail-top { display: flex; align-items: center; justify-content: space-between; }
+  .rail-name { font-size: 1.2rem; }
+  .rail-toggle { display: inline-block; }
+  .rail-menu { display: none; margin-top: 1.25rem; gap: 1.5rem; }
+  .rail.is-open .rail-menu { display: flex; }
+  body { padding-top: 3.4rem !important; }   // !important: Quarto sets body padding-top inline from its (absent) header
+  .home-section, .contact-strip { scroll-margin-top: 3.4rem; }
+}
+
+// ---------- Section titles (home) ----------
+// Pandoc (section-divs) moves heading classes onto the wrapping <section>, so target the h2 itself.
+.home-section section.level2 > h2, .contact-strip section.level2 > h2 {
+  display: flex; align-items: flex-start; gap: 1rem;
+  font-family: $font-serif; font-weight: 300; font-size: clamp(2.6rem, 5.5vw, 4.25rem);
+  letter-spacing: -0.025em; line-height: 1; color: $ink;
+  margin: 0 0 1.75rem !important; padding: 0; border: 0 !important;
+}
+.sec-num {
+  display: inline-flex; align-items: center; gap: 0.5rem; padding-top: 0.55rem;
+  font-family: $font-label; font-size: 1.1rem; font-weight: 500; letter-spacing: 0.03em;
+  &::before { content: ""; width: 8px; height: 8px; background: $ochre; }
+}
+.contact-strip section.level2 > h2, .contact-strip .sec-num { color: #fff; }
+
+// ---------- Title block (inner pages) ----------
+#title-block-header { margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid $rule; }
+// Clear gap between the title and its summary at every width (the clamp() title wraps on narrow windows)
+#title-block-header h1.title { margin-bottom: 0; line-height: 1.1; }
+#title-block-header .description { font-size: 1.15rem; max-width: 46rem; }
+#title-block-header.quarto-title-block.default .description { margin-top: 1.5rem; }   // beats Quarto's own margin-top: 0
+.quarto-title-meta-heading { font-family: $font-label; font-size: 0.92rem; letter-spacing: 0.03em; }
+
+// ---------- Footer ----------
+.nav-footer { padding: 2rem 0 1.5rem; border-top: 0; font-size: 0.85rem; align-items: flex-start; }
+.nav-footer a { color: #fff; text-decoration: underline; }
+.nav-footer a:hover { color: $paper; text-decoration-thickness: 2px; }
+.nav-footer-left { font-size: 0.78rem; }
+.funding { display: flex; flex-direction: column; align-items: center; gap: 0.6rem; text-align: center; max-width: 40rem; margin: 0 auto; }
+.funding p { margin: 0; }
+.funding .partners { font-size: 0.78rem; }
+// The EU logo in use is the version for light backgrounds, so it sits on a white panel (DESIGN.md §9)
+.funding-logos { background: #fff; padding: 0.5rem 0.9rem; border-radius: 2px; display: inline-flex; gap: 1rem; align-items: center; }
+.funding-logo { height: 36px; width: auto; }
+.funding-logo-plus { height: 52px; margin: -8px 0; }   // SafeZone logo carries its own padding
+.funding .disclaimer { font-size: 0.7rem; opacity: 0.85; margin-top: 0.4rem; }
+
+// ---------- Home: page structure ----------
+.home main.content, .home #quarto-document-content { padding-top: 0; margin-top: 0; }
+// Quarto adds `#quarto-content > * { padding-top: 14px }`; on the custom home layout the
+// sections are direct children, so reset it and restate section padding with matching specificity.
+.home #quarto-content > * { padding-top: 0; }
+.home #quarto-content > .contact-strip { padding: 4.5rem 0; }
+.home .page-columns .content { grid-column: screen-start / screen-end; }
+
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+.lead-text { font-size: 1.25rem; max-width: 46rem; }
+// About: first paragraph as a lead, the rest at body size
+.about-text { max-width: 44rem; }
+.about-text p { margin: 0 0 1.15rem; }
+.about-text p:first-child { font-size: 1.3rem; line-height: 1.5; color: $forest; margin-bottom: 1.5rem; }
+.about-text p:last-child { margin-bottom: 0; }
+
+// Hairline-framed home section with square markers where the rules cross (DESIGN.md §5)
+.home-section {
+  position: relative; border-top: 1px solid $rule;
+  & > .wrap {
+    position: relative; border-left: 1px solid $rule; border-right: 1px solid $rule;
+    padding: 6.5rem 2.5rem;
+  }
+  // 6×6 px ink squares where the vertical and horizontal rules cross (decorative)
+  & > .wrap::before, & > .wrap::after {
+    content: ""; position: absolute; top: -3.5px; width: 6px; height: 6px; background: $ink;
+  }
+  & > .wrap::before { left: -3.5px; }
+  & > .wrap::after { right: -3.5px; }
+  h2 { margin-top: 0; margin-bottom: 1rem; }
+}
+.home-section.alt { background: $paper; }
+
+// ---------- Hero: aerial photo → raster cells on scroll (site.js) ----------
+.hero {
+  position: relative; color: #fff; overflow: hidden; isolation: isolate;
+  background-color: $canopy-bg;
+  min-height: min(62vh, 560px); display: flex; align-items: center;
+}
+.home #quarto-content > .hero { padding: 4rem 0 3.5rem; }
+.hero-canopy { position: absolute; left: 0; top: 0; z-index: 0; display: block; }
+// Legibility: shade behind the text (left) and along the bottom
+.hero::after {
+  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(20, 28, 18, 0.82) 0%, rgba(20, 28, 18, 0.66) 45%, rgba(20, 28, 18, 0.18) 75%, rgba(20, 28, 18, 0) 100%),
+    linear-gradient(0deg, rgba(20, 28, 18, 0.45) 0%, rgba(20, 28, 18, 0) 30%);
+}
+.hero .wrap { position: relative; z-index: 3; width: 100%; display: grid; grid-template-columns: auto 1fr; gap: 2.75rem; align-items: center; }
+.hero-portrait {
+  width: 140px; height: 140px; border-radius: 50%; object-fit: cover; display: block;
+  border: 3px solid #fff; box-shadow: 0 0 0 6px rgba(169, 208, 99, 0.18);
+}
+.hero h1 { color: #fff; margin: 0 0 0.9rem; font-size: clamp(2.6rem, 5.5vw, 4rem); line-height: 1; }
+// Highlight tags: plain mono text with a square marker each (no boxes), so wrapping stays tidy
+.hero-tags {
+  list-style: none; margin: 0 0 1.6rem; padding: 0; max-width: 44rem;
+  display: flex; flex-wrap: wrap; gap: 0.55rem 1.6rem;
+  li {
+    font-family: $font-label; font-size: 1rem; letter-spacing: 0.03em;
+    color: #fff; text-shadow: 0 1px 2px rgba(20, 28, 18, 0.9), 0 0 10px rgba(20, 28, 18, 0.8); display: inline-flex; align-items: center; gap: 0.6rem;
+  }
+  li::before { content: ""; width: 6px; height: 6px; background: $ochre; flex: none; }
+}
+.hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.hero-actions a { text-decoration: none; }
+.hero .btn-ghost { background: $canopy-bg; border-color: rgba(255, 255, 255, 0.8); }
+.hero .btn-ghost:hover { background: #fff; }
+.btn-mono .bi { margin-left: 0.35rem; }
+// Scroll indicator (decorative): the dot travels down as the photo turns into raster cells
+.hero-progress {
+  position: absolute; right: 2rem; top: 50%; z-index: 3; width: 1px; height: 7.5rem; margin-top: -3.75rem;
+  background: rgba(255, 255, 255, 0.45); pointer-events: none;
+  i {
+    position: absolute; left: -4px; top: calc(var(--hp, 0) * (100% - 9px));   // --hp (0–1) is set on .hero by site.js width: 9px; height: 9px;
+    border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.18);
+  }
+  &::after {   // arrow head below the line
+    content: ""; position: absolute; left: -4px; bottom: -0.9rem; width: 9px; height: 9px;
+    border-right: 1px solid rgba(255, 255, 255, 0.7); border-bottom: 1px solid rgba(255, 255, 255, 0.7);
+    transform: rotate(45deg);
+  }
+}
+
+// ---------- Media cards (projects/_card.ejs) ----------
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; margin: 2rem 0; padding: 0; list-style: none; }
+.media-card {
+  position: relative; background: #fff; border: 1px solid $rule; border-radius: 2px;
+  display: flex; flex-direction: column; height: 100%; transition: border-color .15s ease;
+  &:hover, &:focus-within { border-color: $ink; }
+}
+.media-card .media { position: relative; aspect-ratio: 16 / 10; background: $paper; overflow: hidden; border-bottom: 1px solid $rule; }
+.media-card .media img, .media-card .media video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.media-card .body { padding: 1.5rem 1.5rem 1.25rem; display: flex; flex-direction: column; flex: 1; }
+.media-card h3 { margin: 0.25rem 0 0.75rem; font-size: 1.4rem; }
+.media-card h3 a { color: $ink; text-decoration: none; }
+// Whole card is clickable via the title link
+.media-card h3 a::before { content: ""; position: absolute; inset: 0; z-index: 2; }
+.media-card .desc { font-size: 0.95rem; margin-bottom: 1rem; }
+.media-card .more { margin-top: auto; }
+// Skill tags: sit at the bottom of the card body, just above "View project", so they line up across a row
+.card-skills {
+  list-style: none; padding: 0; margin: auto 0 1rem; display: flex; flex-wrap: wrap; gap: 0.35rem;
+  li { font-size: 0.85rem; line-height: 1.3; color: $ink;
+       border: 1px solid $rule; border-radius: 2px; padding: 0.15rem 0.5rem; background: #fff; }
+}
+.card-skills + .more { margin-top: 0; }
+.badge-progress {
+  position: absolute; top: 0.75rem; left: 0.75rem; z-index: 1;
+  background: $ochre; color: $forest; font-family: $font-label; font-size: 0.88rem;
+  letter-spacing: 0.03em; padding: 0.25rem 0.55rem; border-radius: 2px;
+}
+.cards-empty { border: 1px dashed $rule; padding: 2rem; font-size: 0.95rem; }
+// Second card group on the home page ("Before the master's")
+// Quarto moves a heading's class to the <section> around it, so style the h3 itself
+.cards-heading > h3, h3.cards-heading { margin: 3.5rem 0 0.5rem; font-size: 1.6rem; }
+.cards-lead { color: $stone; max-width: 44rem; font-size: $font-size-base; }
+.cards-lead p { margin: 0; }
+
+// ---------- Experience: scroll chapters + pinned map (.xp; driven by assets/js/site.js) ----------
+.xp {
+  display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 3rem;
+  align-items: start; margin-top: 2.5rem;
+}
+.xp-sticky { grid-column: 2; grid-row: 1; position: sticky; top: 2rem; }
+.xp-chapters {
+  grid-column: 1; grid-row: 1;
+  list-style: none; margin: 0 0 0 0.4rem; padding: 0; position: relative; border-left: 1px solid $ink;
+}
+
+// One chapter per experience, newest first
+.xp-ch { position: relative; padding: 0 0 7rem 2.25rem; min-height: 78vh; scroll-margin-top: 30vh; }
+.xp-ch.compact { min-height: 46vh; padding-bottom: 5rem; }
+.xp-ch:last-child { padding-bottom: 1rem; min-height: 0; }
+.xp-ch::before {   // marker on the year spine
+  content: ""; position: absolute; left: -4px; top: 0.35rem; width: 7px; height: 7px; background: $ink;
+  transition: background-color .3s ease, transform .3s ease;
+}
+.xp-ch.is-active::before { background: $ochre; transform: scale(1.6); }
+.xp-when { font-size: 1rem; margin: 0 0 1rem; }
+.xp-body { position: relative; }
+
+// Collage: overlapping prints at slight angles, drifting at different speeds
+.xp-collage { position: relative; z-index: 1; height: 27rem; margin-bottom: -4.5rem; }
+.xp-collage.n2 { height: 24rem; }
+.xp-collage .tl-photo {
+  position: absolute; padding: 6px; background: #fff; border: 0; border-radius: 2px; cursor: zoom-in;
+  aspect-ratio: auto; overflow: visible;
+  box-shadow: 0 10px 28px rgba(23, 48, 31, 0.18), 0 1px 3px rgba(23, 48, 31, 0.12);
+  transform: translateY(var(--py, 0px)) rotate(var(--r, 0deg));
+  transition: box-shadow .25s ease, opacity .6s ease, filter .6s ease;
+  img { display: block; width: 100%; height: auto; object-fit: cover; border-radius: 1px; transition: none; }
+  &.is-l img { aspect-ratio: 4 / 3; }
+  &.is-p img { aspect-ratio: 3 / 4; }
+  &:hover, &:focus-visible { z-index: 10; --r: 0deg; box-shadow: 0 16px 40px rgba(23, 48, 31, 0.28); }
+  &:hover img, &:focus-visible img { transform: none; }
+}
+.xp-collage .c1 { left: 0;   top: 4%;  width: 40%; --r: -3deg;  z-index: 1; }
+.xp-collage .c2 { left: 34%; top: 0;   width: 30%; --r: 2.5deg; z-index: 2; }
+.xp-collage .c3 { left: 58%; top: 12%; width: 42%; --r: -1.5deg; z-index: 3; }
+.xp-collage .c4 { left: 20%; top: 40%; width: 28%; --r: 3deg;   z-index: 4; }
+.xp-collage .c5 { left: 76%; top: 46%; width: 24%; --r: -2.5deg; z-index: 2; }
+// fewer photos: spread them out
+.xp-collage.n3 .c1 { left: 0; top: 10%; width: 50%; }
+.xp-collage.n3 .c2 { left: 44%; top: 0; width: 30%; }
+.xp-collage.n3 .c4 { left: 70%; top: 18%; width: 30%; }
+.xp-collage.n2 .c1 { left: 6%; top: 0; width: 34%; }
+.xp-collage.n2 .c2 { left: 40%; top: 8%; width: 34%; }
+// Inactive chapters recede
+.xp.is-live .xp-ch:not(.is-active) .xp-collage .tl-photo { opacity: 0.5; filter: saturate(0.5); }
+.xp.is-live .xp-ch:not(.is-active) .xp-card { opacity: 0.6; }
+
+// Frosted text card overlapping the collage
+.xp-card {
+  position: relative; z-index: 5; margin-left: auto; width: min(27rem, 86%);
+  background: rgba(255, 255, 255, 0.86);
+  -webkit-backdrop-filter: blur(10px) saturate(1.1); backdrop-filter: blur(10px) saturate(1.1);
+  border-left: 3px solid $ochre; border-radius: 0 2px 2px 0;
+  padding: 1.1rem 1.4rem 1.2rem; box-shadow: 0 8px 26px rgba(23, 48, 31, 0.1);
+  transition: opacity .5s ease;
+  h3 { font-size: 1.35rem; margin: 0.35rem 0 0.15rem; }
+  p { margin: 0 0 0.3rem; }
+  .mono { font-size: 0.9rem; }
+  .tl-org { font-size: 0.92rem; }
+}
+.xp-ch.compact .xp-card { margin-left: 0; width: min(34rem, 100%); }
+
+// Pinned map + mini timeline
+.xp-map { margin: 0; }
+.xp-map svg { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3.3; border: 1px solid $rule; background: #EEF4F2; }
+.xp-map figcaption { margin-top: 0.4rem; font-size: 0.82rem; }
+.xp-land path, .xp-route path { vector-effect: non-scaling-stroke; }
+.xp-route .route { fill: none; stroke: $moss; stroke-width: 1.2; stroke-dasharray: 4 6; opacity: 0.55; }
+.xp-route .leg { fill: none; stroke: $ochre; stroke-width: 2.2; }   // dash length and draw animation set in site.js
+.xp-route .spur { fill: none; stroke: $ochre; stroke-width: 1.5; stroke-dasharray: 3 5; }
+.xp-marker { cursor: pointer; }
+.xp-marker .hit { fill: transparent; }
+.xp-marker .dot { fill: $forest; stroke: #fff; stroke-width: 2; transform-box: fill-box; transform-origin: center; transition: transform .25s ease, fill .25s ease; }
+.xp-marker.lane-research .dot { fill: $moss; }
+.xp-marker.lane-education .dot { fill: #fff; stroke: $ink; stroke-width: 1.5; }
+.xp-marker.secondary .dot { transform: scale(0.75); }
+.xp-marker text {
+  font-family: $font-label; font-size: 14px; fill: $forest; opacity: 0; pointer-events: none;
+  paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; transition: opacity .25s ease;
+}
+.xp-marker:hover text, .xp-marker.is-active text { opacity: 1; }
+.xp-marker.is-active .dot { fill: $ochre; stroke: $forest; transform: scale(1.5); }
+.xp-now { margin: 0.9rem 0 0.5rem; font-size: 0.98rem; color: $forest; min-height: 1.2em; }
+.xp-mini { --lane-h: 9px; }
+.xp-mini-track { position: relative; height: calc(var(--lanes, 3) * var(--lane-h)); border-bottom: 1px solid $ink; }
+.xp-mini-bar { position: absolute; height: 5px; margin-top: 2px; background: $rule; border-radius: 1px; transition: background-color .3s ease; }
+.xp-mini-bar.is-active { background: $ochre; }
+.xp-mini-ticks { position: relative; height: 1.2rem; font-family: $font-label; font-size: 0.82rem; }
+.xp-mini-ticks span { position: absolute; top: 0.25rem; }
+
+// Phones and narrow screens: map pins as a strip above the chapters
+@media (max-width: 991.98px) {
+  .xp { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .xp-sticky {
+    grid-column: 1; grid-row: 1; top: 3.4rem; z-index: 6;
+    background: rgba(255, 255, 255, 0.94); padding: 0.5rem 0 0.25rem; margin-bottom: 1.5rem;
+  }
+  .xp-chapters { grid-row: 2; }
+  .xp-map svg { aspect-ratio: 16 / 7; }
+  .xp-map figcaption, .xp-mini { display: none; }
+  .xp-now { margin: 0.4rem 0 0; }
+  .xp-ch { min-height: 0; padding-bottom: 4.5rem; }
+  .xp-ch.compact { min-height: 0; padding-bottom: 3.5rem; }
+  .xp-collage { height: 22rem; }
+}
+@media (max-width: 575.98px) {
+  .xp-collage { height: 17rem; margin-bottom: -3rem; }
+  .xp-collage.n2 { height: 16rem; }
+  .xp-card { width: 94%; }
+}
+
+// Photo viewer
+.photo-dialog {
+  border: 0; padding: 0; background: transparent; max-width: min(92vw, 1400px); max-height: 94vh; overflow: visible;
+  &::backdrop { background: rgba(23, 48, 31, 0.88); }
+  img { display: block; max-width: 100%; max-height: 84vh; margin: 0 auto; border-radius: 2px; }
+  .photo-caption { color: #fff; text-align: center; margin: 0.75rem 0 0; font-size: 0.95rem; }
+  .photo-close {
+    position: absolute; top: -2.5rem; right: 0; background: transparent; border: 0; color: #fff;
+    font-size: 2rem; line-height: 1; cursor: pointer;
+  }
+}
+
+// ---------- Skills: colored tiles ----------
+.skill-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.25rem; margin-top: 0.5rem; }
+.skill-tile {
+  grid-column: span 2;
+  --c: #{$forest}; --tint: #E3EAE1; --on: #fff;
+  background: var(--tint); border-top: 4px solid var(--c); border-radius: 2px;
+  padding: 1.4rem 1.5rem 1.6rem;
+  transition: transform .2s ease, background-color .2s ease, color .2s ease, box-shadow .2s ease;
+  .idx { font-family: $font-label; font-size: 0.98rem; letter-spacing: 0.03em; }
+  h3 { margin: 0.35rem 0 0.8rem; font-size: 1.4rem; transition: color .2s ease; }
+  ul { list-style: none; padding: 0; margin: 0; }
+  li { font-size: 0.93rem; padding: 0.2rem 0; max-width: none; }
+  p { margin: 0; }
+  &:hover {
+    background: var(--c); color: var(--on); transform: translateY(-6px);
+    box-shadow: 0 12px 24px rgba(23, 48, 31, 0.14);
+    h3, .idx { color: var(--on); }
+  }
+}
+.skill-tile.t4, .skill-tile.t5 { grid-column: span 3; }
+.skill-tile.t1 { --c: #{$forest}; --tint: #E3EAE1; }
+.skill-tile.t2 { --c: #{$moss};  --tint: #EAEFDD; }
+.skill-tile.t3 { --c: #2E5E55;    --tint: #E0EBE6; }   // pine teal (water)
+.skill-tile.t4 { --c: #{$ink};    --tint: #E8EBE4; }
+.skill-tile.t5 { --c: #{$ochre};  --tint: #F8EDD9; --on: #{$forest}; }   // ochre fill takes forest text
+
+// ---------- Contact strip ----------
+.contact-strip { background: $forest; color: #fff; padding: 4.5rem 0; }
+.contact-strip h2 { color: #fff; margin: 0 0 1.5rem; }
+@media (min-width: 768px) { .contact-strip > .wrap { padding: 0 calc(2.5rem + 1px); } }
+.contact-strip .eyebrow { color: #fff; }
+.contact-strip .hero-actions a { text-decoration: none; }
+.contact-note { margin-top: 1.25rem; color: rgba(255, 255, 255, 0.85); p { margin: 0; } }
+// Contact form on the forest band: white fields, ochre focus ring, two columns on wide screens
+.contact-grid { display: grid; gap: 2.5rem; align-items: start; }
+@media (min-width: 992px) { .contact-grid { grid-template-columns: 5fr 7fr; gap: 3.5rem; } }
+.contact-side > p { color: #fff; font-size: 1.1rem; max-width: 26rem; }
+.contact-form { display: flex; flex-direction: column; gap: 1rem; max-width: 40rem; }
+.contact-form .cf-row { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); }
+.contact-form .cf-field { display: flex; flex-direction: column; gap: 0.35rem; margin: 0; }
+.contact-form .cf-field > span { font-family: $font-label; font-size: 0.95rem; letter-spacing: 0.03em; color: #fff; }
+.contact-form input, .contact-form textarea {
+  font: inherit; color: $ink; background: #fff; border: 1px solid transparent; border-radius: 2px; padding: 0.6rem 0.75rem; width: 100%;
+  &:focus { outline: 3px solid $ochre; outline-offset: 1px; }
+}
+.contact-form textarea { resize: vertical; min-height: 8rem; }
+.contact-form button { align-self: flex-start; border: 0; cursor: pointer; }
+.contact-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }   // honeypot for spam bots
+.contact-form .cf-sent { color: #fff; background: rgba(255, 255, 255, 0.1); border-left: 3px solid $ochre; padding: 0.6rem 0.9rem; margin: 0; }
+
+// ---------- Project page components ----------
+.meta-strip {
+  background: $paper; padding: 1.25rem 1.5rem; margin: 1.5rem 0 2rem; border-radius: 2px;
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.5rem 1.5rem; margin: 0; }
+  dt { font-family: $font-label; font-size: 0.95rem; font-weight: 500; letter-spacing: 0.03em; padding-top: 0.2rem; }
+  dd { margin: 0; }
+}
+.reflection {
+  background: $paper; border-left: 3px solid $ochre; padding: 1.25rem 1.5rem; margin: 2rem 0; border-radius: 0 2px 2px 0;
+  h3 { margin-top: 1rem; font-size: 1.2rem; }
+  h3:first-child { margin-top: 0; }
+}
+// Scope note on client-work pages: what is (not) shown and why
+.scope-note {
+  border: 1px solid $rule; border-left: 3px solid $moss; border-radius: 0 2px 2px 0;
+  padding: 0.8rem 1.2rem; margin: 1.5rem 0 2.75rem; font-size: 0.98rem;
+  p { margin: 0; }
+}
+.back-links { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid $rule; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+
+// Captions
+figcaption, .figure-caption { font-size: 0.9rem; color: $ink; }
+
+// ---------- Responsive ----------
+@media (max-width: 991.98px) {
+  .skill-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .skill-tile, .skill-tile.t4 { grid-column: auto; }
+  .skill-tile.t5 { grid-column: 1 / -1; }
+}
+@media (max-width: 767.98px) {
+  .hero-progress { display: none; }   // text spans the full width on phones
+  .wrap { padding: 0 1.25rem; }
+  .home-section > .wrap { border: 0; padding: 4rem 1.25rem; }
+  .home-section > .wrap::before, .home-section > .wrap::after { display: none; }
+  .home #quarto-content > .hero { padding: 3.5rem 0 4rem; }
+  .hero { min-height: 0; }
+  .hero::after { background: linear-gradient(180deg, rgba(20, 28, 18, 0.45) 0%, rgba(20, 28, 18, 0.7) 55%, rgba(20, 28, 18, 0.8) 100%); }
+  .hero .wrap { grid-template-columns: 1fr; gap: 1.5rem; }
+  .hero-portrait { width: 120px; height: 120px; }
+  .hero-tags { gap: 0.5rem 1.2rem; }
+  .cards { grid-template-columns: 1fr; }
+  .skill-grid { grid-template-columns: 1fr; }
+  .skill-tile, .skill-tile.t4, .skill-tile.t5 { grid-column: auto; }
+  .meta-strip dl { grid-template-columns: 1fr; gap: 0.15rem; }
+  .meta-strip dd { margin-bottom: 0.6rem; }
+  .funding-logos { flex-wrap: wrap; justify-content: center; }
+}
+
+// ---------- Motion ----------
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+  .rail-progress { display: none; }
+  .skill-tile:hover { transform: none; }
+}

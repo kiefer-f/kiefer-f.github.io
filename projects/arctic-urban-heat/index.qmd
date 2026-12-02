@@ -1,0 +1,77 @@
+---
+title: "Micrometeorology and heat flux in USA's northernmost town"
+description: "For two years during my undergraduate studies at the University of Virginia, I served as an Undergraduate Research Assistant, supporting a PhD candidate's research on how built and natural environments interact in Utqiagvik, Alaska."
+date: 2023-12-15                  # only orders the cards; not shown (hide-date)
+hide-date: true
+course: "Undergraduate research · University of Virginia"
+categories: [Research, Arctic, Urban heat island, R, Remote sensing]
+skills: ["R", "Data pipelines", "PCA", "Linear mixed models", "Landsat LST"]   # tags on the home page card
+period: earlier
+image: thumbnail.jpg
+image-alt: "Landsat land surface temperature over Utqiagvik, Alaska, in an inferno color ramp: the town and dry ground glow yellow, lakes and a creek are dark magenta, and the sea is deep purple."
+status: complete
+lightbox: true
+draft: false
+---
+
+<!-- Sensor data and the research question are M. Shaban's (PhD research, Epstein lab, UVA).
+     Get her OK before this page goes public.
+     The old LST map (Sept. 2023, wrong values) is retired; fig-lst.png is the corrected 20 July 2023 version. -->
+
+## The research
+
+Utqiagvik, on Alaska's Arctic coast, is a town built on permafrost. The PhD research I supported asked how its buildings, roads, and gravel pads changed the local climate and the ground beneath them. Data came predominantly from a daisy-chained sensor array, including variables such as solar irradiance, ground temperature at varying depths, volumetric water content at varying depths, air temperature, wind speed, and wind direction.
+
+## My role
+
+My contributions started as simple, specific R-based visualization and data analysis tasks and progressed into assistance with more exploratory aspects of the research. Some things I did included:
+
+- Building R pipelines that cleaned, aligned, and aggregated records from many stations and depths.
+- Making figures for exploring the data, such as ground-temperature series by station and depth, and wind roses.
+- Exploring statistical approaches that were new to me, including principal component analysis and linear mixed models, to see which variables move together.
+- Reviewing literature on Arctic urban heat islands and permafrost.
+
+::: {layout-ncol=2}
+![Principal component analysis of daily averages: how solar radiation, wind speed and direction, air and ground temperature, and soil moisture load on the first two components.](fig-pca.png){fig-alt="PCA biplot with arrows for daily solar radiation, wind speed, wind direction, air temperature, ground temperature, and volumetric water content on the first two principal components."}
+
+![Wind rose: how often the wind blew from each direction, by speed class.](fig-windrose.png){fig-alt="Wind rose with most of the wind from the east-southeast and east, mostly at low speeds."}
+:::
+
+![Spring 2023 daily ground temperatures at five depths, one line per station.](fig-ground-temps.png){fig-alt="Five stacked time-series panels (10, 30, 55, 65, and 90 cm) of daily ground temperature from late February to early June 2023, one colored line per sensor station; temperatures rise toward 0 °C in May." width="65%"}
+
+## Could satellites supplement in-situ sensor arrays?
+
+While the sensor array provided high accuracy and high temporal frequency of observations, I wanted to explore how satellite products could be used to supplement this data.
+
+![Land surface temperature from Landsat on 20 July 2023 (bottom), with a street map of the same area for comparison (top; Google Maps). The built-up areas of Utqiagvik and Browerville are among the warmest surfaces, and the airport shows up clearly; lakes, the creek, and the sea are much cooler.](fig-lst.png){fig-alt="Two panels. Top: a street map of Utqiagvik and Browerville with lakes, the airport, and the coastline. Bottom: the same area as land surface temperature from 0 to 30 °C in an inferno color ramp; the town, the airport, and dry ground are yellow, lakes and a winding creek are dark magenta, and the sea is deep purple." width="80%"}
+
+For land surface temperatures, Landsat data could actually provide some valuable insights into hot spots and relative temperature differences when compared with surrounding tundra (the sensor array also had tundra controls); however, given how far north this region is, once the polar night came in for the colder seasons, Landsat, a passive sensor, stopped covering the area. The literature suggested that the heat islands would be strongest during winter months (due to large amounts of building heat relative to extremely low outside temperatures), making the lack of observations during this time of year quite unfortunate in this application. I tried looking into MODIS and VIIRS, which may have had observations in the Arctic at night, but the pixels became too coarse for a town of Utqiagvik's size, making them less viable. I was still happy I looked into it.
+
+In the future, it would be interesting to see how other satellite product proxies could supplement other variables measured by the sensors, such as solar irradiance and volumetric water content. Uneven land subsidence may also have some intriguing avenues through satellite analysis. The link between aerial remote sensing and in situ measurements has always been something that interests me—getting a better understanding of how they can be used in tandem to strengthen modeling approaches is something I would love to explore in a future project.
+
+## A side project: How does wind impact heat islands at depth?
+
+For a class, I ran my own short exploratory analysis of the sensor data, separate from the research work. According to the literature, heat islands are strongest in calm (i.e., not so windy) winter weather (Hinkel and Nelson, 2007). Previous studies largely focused on surface temperatures in quantifying this pattern. With access to data from a sensor array that had depths going from 10 to 90 cm, I set off to explore how this dynamic worked at varying soil depths.
+
+The question focused on a simple concept. Winter urban heat islands in small Arctic towns form largely due to internal building heat (e.g., natural gas heating) and the intensity of the cold outside. Wind helps dissipate these heat disparities via mixing. The wind affects the surface temperatures, which affects the upper soil temperatures, and so on, meaning we should see a decrease in the impact of wind on heat islands as we go deeper in the soil.
+
+![The poster: weekly UHIM by depth (left), daily UHIM against wind speed (top right), and mean UHIM by depth and wind speed (bottom right). Select it to enlarge.](poster.jpg){fig-alt="Research poster titled Arctic Winds and Urban Heat Islands: Exploring Dynamics at Depth, by Kiefer Fallin. The center panel has three charts: weekly UHIM bars for air and five depths, regression lines of UHIM against wind speed by depth, and grouped bars of UHIM by depth and wind-speed bin."}
+
+[Open the full-size poster (JPG)](poster.jpg){.text-link}
+
+- **Method:** I calculated the heat island magnitude (UHIM = T~urban~ − T~rural~) at each depth from June 2022 to November 2023, sorted days into wind-speed bins, and compared the bins.
+- **Results:**
+  - The heat island was strongest in winter weeks at 10 cm.
+  - Stronger winds lowered it at every depth except 10 cm.
+  - At the deepest sensors, the rural ground stayed warmer than the town for most of the year.
+
+## References
+
+- Hinkel, K. M., and Nelson, F. E. (2007). Anthropogenic heat island at Barrow, Alaska, during winter: 2001–2005. *Journal of Geophysical Research: Atmospheres*, 112(D6).
+- Shaban, M., Nelson, M., Cho, L., Charoonsophonsak, C., Davis, G., Douglas, T., … and Epstein, H. E. (2022). Assessing micrometeorological differences related to the built environment in Utqiagvik, Alaska. *AGU Fall Meeting Abstracts*, GC55K-0346.
+- U.S. Geological Survey. *Landsat* thermal data. <https://www.usgs.gov/landsat-missions>
+- Street map: Google Maps.
+
+::: {.back-links}
+[← All projects](../../index.qmd#projects){.text-link}
+:::

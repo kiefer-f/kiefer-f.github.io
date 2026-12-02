@@ -1,0 +1,65 @@
+---
+title: "Splitting a stream network into assessable sub-units"
+description: "A pilot R workflow that turns a national stream and lake network into the units water-quality programs use to assess and report on their waters, using rule-based splits, complex topologies, and automated checks."
+date: 2026-06-30                  # only orders the cards; not shown (hide-date)
+hide-date: true
+course: "Professional work · ERG"
+categories: [Professional, Hydrology, R, Automation]
+skills: ["R (sf)", "Network analysis", "Hydrography", "Workflow automation", "QA/QC"]   # tags on the home page card
+period: earlier
+image: thumbnail.jpg
+image-alt: "A river basin's stream network drawn in green, with one river's main path from mouth to headwater picked out in cyan. USGS illustration of the NHDPlus stream-level attribute, not project data."
+status: complete
+lightbox: true
+draft: false
+---
+
+<!-- CONFIDENTIALITY (DESIGN.md §12), level 1, extra discreet: pilot study, the client must not be named or
+     traceable. Never add: the client, state, agency, watershed names or counts, unit or ID schemes,
+     script names, maps, counts, or colleagues' names.
+     The figures and the card image are generic USGS illustrations of the NHDPlus value-added attributes
+     (public domain, from the USGS VAA page; stream-level map credited to Alan Rea, USGS), not project data. -->
+
+::: {.scope-note}
+**Professional work.** The data, maps, and findings belong to the client and ERG, so this page covers my role and the methods only.
+:::
+
+## Overview
+
+What makes a river? What makes a lake? These are deceptively simple questions, and, depending on the context they are asked in, they have wildly different answers. In the world of water quality assessment, the way a "river" or "lake" is defined has to be spatially explicit and informed by the factors that impact that stream. You wouldn't expect the entire Mississippi River to be handled as one assessable unit, right?
+
+That means we have to separate these water bodies in a way such that stretches of water are assessed and reported on as a single entity. Doing this manually for each waterbody is hard enough to do at the watershed level—scale it up to counties, states/provinces, or even the national scale, and things get even more difficult. Automated rules can help use existing national vector datasets for streams and lakes to generate these assessment units in a consistent, rule-based manner.
+
+![One river's main path, from its mouth to its headwater (cyan), within the stream network of its basin (green). National hydrography data record this structure in "value-added attributes" that make the network navigable. Illustration: USGS.](fig-stream-level.jpg){fig-alt="A river basin's dense stream network drawn in green, with one long main stem crossing it from lower left to upper right highlighted in cyan."}
+
+## Methods
+
+I cannot cover the full extent of the methods used; however, broadly speaking, the task was accomplished using a stepwise splitting based on topological rules (e.g., confluence nodes, direction of flow, and river main paths) and alignment with other datasets (e.g., dam locations). Splitting and merging lines can be tricky work. The sf package in R provided an adequate foundation for automated spatial operations, but, at times, it lacked the native machinery to accomplish everything, requiring creative, more complex solutions.
+
+::: {layout-ncol=3}
+![Nodes: every flowline runs from one node to the next, so confluences are the nodes that flowlines share.](fig-nodes.jpg){fig-alt="Diagram of a small branching stream network with a dot at the end of each line, numbered 1 at the outlet up to 10 at the headwaters."}
+
+![Hydrologic sequence: numbers rise going upstream, so every flowline knows which way the water flows.](fig-hydroseq.jpg){fig-alt="Diagram of the same kind of branching network with each line segment numbered, from 1 at the outlet to 9 at the top."}
+
+![Divergences: where flow splits, the main path is coded 1, minor paths 2, and lines outside a split 0.](fig-divergence.jpg){fig-alt="Diagram of a stream that splits around an island and sends off a side channel; the main branches are labeled 1 in blue, the minor branches 2 in green, and the rest 0 in black."}
+:::
+
+Diagrams of NHDPlus value-added attributes. Illustrations: USGS (public domain).
+
+Things can get difficult quickly. What happens to a stream network's attribute values when you split and merge? How does this affect your ability to use those topological relationships to initiate downstream splits and merges? What do you do if the segments that are created are too small to make a reasonable unit?
+
+These are all incredibly important (and equally difficult) questions that require substantial critical thinking.
+
+## Result
+
+The pilot produced draft assessment-unit layers and a documented pipeline that can be rerun step by step. The outputs aren't mine to share, so they aren't shown here.
+
+## References
+
+- U.S. Geological Survey. *NHDPlus High Resolution.* <https://www.usgs.gov/national-hydrography/nhdplus-high-resolution>
+- U.S. Geological Survey. *Value-Added Attributes (VAAs).* <https://www.usgs.gov/national-hydrography/value-added-attributes-vaas>. Source of the card image and the figures on this page (USGS, public domain; the stream-level map is credited to Alan Rea, USGS).
+- Pebesma, E. (2018). Simple Features for R: standardized support for spatial vector data. *The R Journal*, 10(1), 439–446. <https://doi.org/10.32614/RJ-2018-009>
+
+::: {.back-links}
+[← All projects](../../index.qmd#projects){.text-link}
+:::

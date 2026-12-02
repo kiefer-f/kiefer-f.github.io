@@ -1,0 +1,4 @@
+# Profile for checking draft pages locally:  quarto render --profile drafts
+# Never deploy a build made with this profile.
+website:
+  draft-mode: visible
