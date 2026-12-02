@@ -169,14 +169,32 @@
     if ('ResizeObserver' in window) new ResizeObserver(onResize).observe(hero); else window.addEventListener('resize', onResize);
   })();
 
-  // ---- Contact form: come back to this page after sending, and say thanks --
+  // ---- Contact form (Web3Forms): send in the background, show the result under the button --
   var form = document.querySelector('.contact-form');
   if (form) {
-    var next = form.querySelector('input[name="_next"]');
-    if (next && /^https?:$/.test(location.protocol)) next.value = location.origin + location.pathname + '?sent=1#contact';
+    var note = form.querySelector('.cf-sent'), sendBtn = form.querySelector('button[type="submit"]');
+    var THANKS = "Thank you, your message is on its way. I'll get back to you by email.";
+    var say = function (text, isError) { note.textContent = text; note.classList.toggle('is-error', !!isError); note.hidden = false; };
+    var back = form.querySelector('input[name="redirect"]');   // no-JS fallback: Web3Forms redirects here
+    if (back && /^https?:$/.test(location.protocol)) back.value = location.origin + location.pathname + '?sent=1#contact';
     if (/[?&]sent=1/.test(location.search)) {
-      form.querySelector('.cf-sent').hidden = false;
+      say(THANKS);
       history.replaceState(null, '', location.pathname + '#contact');   // a reload won't show it again
+    }
+    if (window.fetch && window.FormData) {
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var label = sendBtn.textContent;
+        sendBtn.disabled = true; sendBtn.textContent = 'Sending…'; note.hidden = true;
+        fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+          .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return r.ok && d.success !== false; }); })
+          .then(function (ok) {
+            if (ok) { form.reset(); say(THANKS); }
+            else say('Sorry, the message could not be sent. Please try again in a moment, or reach me on LinkedIn.', true);
+          })
+          .catch(function () { say('Sorry, the message could not be sent. Please check your connection and try again, or reach me on LinkedIn.', true); })
+          .then(function () { sendBtn.disabled = false; sendBtn.textContent = label; });
+      });
     }
   }
 

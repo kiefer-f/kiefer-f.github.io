@@ -47,7 +47,7 @@ format:
     include-before-body:
       - _includes/rail.html
     include-after-body:
-      - text: <script src="/assets/js/site.js?v=4" defer></script>   # bump ?v= after editing site.js, so browsers drop the cached copy
+      - text: <script src="/assets/js/site.js?v=5" defer></script>   # bump ?v= after editing site.js, so browsers drop the cached copy
     toc: true
     toc-depth: 2
     link-external-icon: true

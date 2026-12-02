@@ -319,23 +319,24 @@ CV available on request.
 :::
 :::
 
-<!-- Contact form (DESIGN.md §10): FormSubmit forwards messages to the site's contact address (a Proton address,
-     not the personal one). `action` uses FormSubmit's random form ID, so no address is in the HTML.
-     FormSubmit activates per website: the first message from the live site triggers a new activation email.
+<!-- Contact form (DESIGN.md §10): Web3Forms delivers messages to the site's contact address (a Proton address,
+     not the personal one). The access key is public by design and does not reveal the address.
+     site.js sends the form in the background and shows the result inline; without JS, Web3Forms redirects back.
      No CV download on purpose: CVs are tailored per role (owner decision 2026-12-02). -->
 ```{=html}
-<form class="contact-form" action="https://formsubmit.co/92a89d97a89484c0891bdd1ae8aedac8" method="POST">
-  <input type="hidden" name="_subject" value="New message from your portfolio site">
-  <input type="hidden" name="_template" value="box">
-  <input type="hidden" name="_next" value="https://kiefer-f.github.io/?sent=1#contact">
-  <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+<form class="contact-form" action="https://api.web3forms.com/submit" method="POST">
+  <input type="hidden" name="access_key" value="214c220b-eb85-4c71-a8cc-4c9dae93a467">
+  <input type="hidden" name="subject" value="New message from your portfolio site">
+  <input type="hidden" name="from_name" value="kiefer-f.github.io">
+  <input type="hidden" name="redirect" value="https://kiefer-f.github.io/?sent=1#contact">
+  <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
   <div class="cf-row">
     <label class="cf-field"><span>Name</span><input type="text" name="name" required autocomplete="name"></label>
     <label class="cf-field"><span>Email</span><input type="email" name="email" required autocomplete="email"></label>
   </div>
   <label class="cf-field"><span>Message</span><textarea name="message" rows="5" required></textarea></label>
   <button class="btn-mono btn-accent" type="submit">Send message →</button>
-  <p class="cf-sent" role="status" hidden>Thank you, your message is on its way. I'll get back to you by email.</p>
+  <p class="cf-sent" role="status" aria-live="polite" hidden></p>
 </form>
 ```
 :::
