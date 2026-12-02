@@ -1,5 +1,5 @@
 ---
-pagetitle: "Kiefer Fallin · ePortfolio"
+pagetitle: "Kiefer Fallin"
 description: "Using Earth observation and data analysis to better understand large-scale ecosystem dynamics and their impacts on the climate."
 page-layout: custom
 body-classes: home
@@ -14,6 +14,8 @@ listing:
     exclude:
       status: in-progress
     template: projects/_card.ejs
+    template-params:
+      empty: "CDE and other projects are being written up and will appear here soon."
     sort: "date desc"
   - id: earlier-cards
     contents: projects/*/index.qmd
@@ -70,8 +72,10 @@ My path through environmental science has rarely been linear, and I suspect it n
 ::: {.wrap}
 ## [02]{.sec-num}Projects {#projects-title}
 
-::: {.lead-text}
-Coursework and team projects from the master's. Each project page covers the question, my role, the methods and data, and a reflection.
+### Copernicus Master in Digital Earth {.cards-heading .first}
+
+::: {.cards-lead}
+Coursework and team projects from the CDE master's. Each project page covers the question, my role, the methods and data, and a reflection.
 :::
 
 ::: {#project-cards}

@@ -7,7 +7,7 @@ const resolve = (item, src) => (!src || /^(https?:)?\//.test(src)) ? src : dirOf
 %>
 ```{=html}
 <% if (items.length === 0) { %>
-<p class="cards-empty">Projects are being written up and will appear here soon.</p>
+<p class="cards-empty"><%= (typeof templateParams !== "undefined" && templateParams && templateParams.empty) || "Projects are being written up and will appear here soon." %></p>
 <% } else { %>
 <ul class="cards list">
 <% for (const item of items) { %>

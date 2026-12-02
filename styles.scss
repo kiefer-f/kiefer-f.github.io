@@ -308,11 +308,13 @@ body #quarto-content > .rail { padding-top: 2rem; }
   background: $ochre; color: $forest; font-family: $font-label; font-size: 0.88rem;
   letter-spacing: 0.03em; padding: 0.25rem 0.55rem; border-radius: 2px;
 }
-.cards-empty { border: 1px dashed $rule; padding: 2rem; font-size: 0.95rem; }
+.cards-empty { border: 1px dashed $rule; padding: 1.25rem 1.5rem; margin: 1.5rem 0 0; font-size: $font-size-base; color: $ink; }
 // Second card group on the home page ("Before the master's")
 // Quarto moves a heading's class to the <section> around it, so style the h3 itself
 .cards-heading > h3, h3.cards-heading { margin: 3.5rem 0 0.5rem; font-size: 1.6rem; }
-.cards-lead { color: $stone; max-width: 44rem; font-size: $font-size-base; }
+.cards-heading.first > h3, h3.cards-heading.first { margin-top: 0; }   // first group sits right under the section title
+// Both card groups use the same heading + lead + list rhythm, at body size
+.cards-lead { color: $ink; max-width: 44rem; font-size: $font-size-base; }
 .cards-lead p { margin: 0; }
 
 // ---------- Experience: scroll chapters + pinned map (.xp; driven by assets/js/site.js) ----------
