@@ -1,0 +1,261 @@
+[
+  {
+    "objectID": "projects/tongass-vegetation-map/index.html",
+    "href": "projects/tongass-vegetation-map/index.html",
+    "title": "Ground data validation for a forest-wide vegetation map",
+    "section": "",
+    "text": "Kiefer Fallin\n    Menu\n  \n  \n    \n      01About\n      02Projects\n      03Experience\n      04Skills\n      05Contact"
+  },
+  {
+    "objectID": "projects/tongass-vegetation-map/index.html#my-role",
+    "href": "projects/tongass-vegetation-map/index.html#my-role",
+    "title": "Ground data validation for a forest-wide vegetation map",
+    "section": "My role",
+    "text": "My role\nIn the summer of 2023, I worked as a botany intern for the United States Forest Service. While my role was made up of several duties, one of my primary tasks was conducting ecological surveys to describe on-the-ground conditions in pre-segmented, homogeneous patches of forest. Data collected included the percent cover of each species in the canopy and understory, slope, soil type, and ecotype, among other factors.\n\n\n\n\n\n\nOld-growth conifer forest. How is the world of the understory hidden from satellites? (Southeast Alaska, summer 2023)\n\n\n\n\n\n\n\nThe muskegs… carnivorous plants, sandhill cranes, and, if you are lucky, some ripe cloudberries. Even these seemingly homogeneous patches had several potential ecotypes based on species composition—something even high-resolution satellite data might struggle with at times (Southeast Alaska, summer 2023).\n\n\n\n\n\nThe experience was invaluable to me, especially as I expand further into roles where I may be the data product developer, guiding field methods to align with project goals. Some insights I took away from this included:\n\nUnderstanding how field access shapes what we can sample on the ground.\nThe human error in ground data that can scale upwards.\nThe manner in which finalized products may lag behind real-time conditions.\nMuch, much more…"
+  },
+  {
+    "objectID": "projects/tongass-vegetation-map/index.html#the-map",
+    "href": "projects/tongass-vegetation-map/index.html#the-map",
+    "title": "Ground data validation for a forest-wide vegetation map",
+    "section": "The map",
+    "text": "The map\n(These are the products my small role as an intern helped make; I was not part of the remote sensing and data product development process beyond my field contributions.)\nThe Tongass is the largest national forest in the United States: rainforest, muskeg, alpine, and ice spread across Southeast Alaska’s islands and fjords. The Forest Service’s existing vegetation project mapped the whole forest, about 18 million acres of land. It used 35 cover classes, 30 vegetation types and 5 non-vegetated ones, plus twelve forest-structure metrics such as canopy cover, biomass, and tree size.\nThe method, as the project report describes it:\n\nAerial and satellite imagery (30 cm aerial photos, commercial satellite composites, Sentinel-2, lidar, radar elevation) was segmented into objects of at least a quarter acre.\nEach segment was characterized with ground-collected vegetation plots or lidar.\nThe plots trained random forest models that labeled the rest of the forest.\nEach product was then checked with an accuracy assessment.\n\nThe central and northern parts of the forest, which include the area around Petersburg, were completed in 2024–25 and merged into one forest-wide map.\n\n\n\n\n\n\nLive tree biomass around Petersburg and Frederick Sound, from 0 to about 303 Mg per acre (trees at least 2 inches in diameter).\n\n\n\n\n\n\n\nChange percent around Petersburg, over satellite imagery: the percent of change, built from the Forest Service’s Landscape Change Monitoring System (LCMS). LCMS models vegetation change with a random forest as slow loss (gradual decline), fast loss (such as fire, wind, and harvest), or gain (growth and succession). Darker orange means a higher percent.\n\n\n\n\n\nScreenshots of the published map layers (USDA Forest Service), with their legends. Base maps: Esri and its data providers.\nExplore the map on the Forest Service’s Tongass page"
+  },
+  {
+    "objectID": "projects/tongass-vegetation-map/index.html#references",
+    "href": "projects/tongass-vegetation-map/index.html#references",
+    "title": "Ground data validation for a forest-wide vegetation map",
+    "section": "References",
+    "text": "References\n\nBellante et al. (2025). Tongass National Forest Existing Vegetation Data Products (GO-10300-RPT1). USDA Forest Service, Alaska Region. https://usfs.maps.arcgis.com/home/item.html?id=a6cf7ff70d65463a8ef7f040abbe9f70\nUSDA Forest Service, Alaska Region. Tongass National Forest: existing vegetation. https://usfs.hub.arcgis.com/pages/7b54a677d25c44feb5e661018931026e\nUSDA Forest Service. Landscape Change Monitoring System (LCMS). https://apps.fs.usda.gov/lcms-viewer/\nNelson, M. L., Brewer, C. K., and Solem, S. J., eds. (2015). Existing Vegetation Classification, Mapping, and Inventory Technical Guide, Version 2.0. Gen. Tech. Rep. WO-90. USDA Forest Service.\n\n\n← All projects"
+  },
+  {
+    "objectID": "projects/parcel-land-use/index.html",
+    "href": "projects/parcel-land-use/index.html",
+    "title": "A land use for every parcel",
+    "section": "",
+    "text": "Kiefer Fallin\n    Menu\n  \n  \n    \n      01About\n      02Projects\n      03Experience\n      04Skills\n      05Contact"
+  },
+  {
+    "objectID": "projects/parcel-land-use/index.html#overview",
+    "href": "projects/parcel-land-use/index.html#overview",
+    "title": "A land use for every parcel",
+    "section": "Overview",
+    "text": "Overview\nA planning project I worked on for regulatory purposes needed one land-use class assigned to every tax parcel across several counties. This sounds simple at first glance, but once you jump into it, you quickly realize that things can get complicated.\nRaw county parcel maps have significantly different levels of quality depending on the responsible authorities. While some are easily accessible online with very few issues, others are littered with topological issues, including overlaps, slivers, duplicate geometries, gaps where rights-of-way are located, and multiple versions of the same area, all with slight differences. Take those issues and multiply them by the discrepancies between native parcel land-use classifications, ancillary zoning layers, and other information on dominant land-use types, and you have a full plate on your hands.\nMy role in this project was making the parcels clean enough to assign, creating an automated methodology to assign land uses based on a tiered approach, and making potential errors in land-use assignment easy to locate and manually correct."
+  },
+  {
+    "objectID": "projects/parcel-land-use/index.html#general-methods",
+    "href": "projects/parcel-land-use/index.html#general-methods",
+    "title": "A land use for every parcel",
+    "section": "General methods",
+    "text": "General methods\n\nCleaned each county’s parcels: repaired geometry, removed duplicate shapes, split multipart features, projected everything to one coordinate system, and clipped to the county boundary.\nFilled the gaps with rights-of-way: where a county had no right-of-way layer, I buffered road centerlines to fill the gaps between parcels and labeled them as roads. Each county’s data were different, so each got its own version of the script.\nAutomatically assigned land use based on a tiered sorting of potential sources. The most reliable and detailed sources had a higher priority for assignment, where data were available.\nBuilt a quality-control layer: for every parcel, the share of its area that overlaps each land-use source layer. The first assignment took whichever class covered the most area, which can go wrong when a parcel straddles two sources. With the overlap percentages next to each parcel, the team could scan quickly for assignments likely to be wrong.\nMade it fast enough for large datasets: parallel processing, spatial indexes, and temporary workspaces that clean up after themselves."
+  },
+  {
+    "objectID": "projects/parcel-land-use/index.html#result",
+    "href": "projects/parcel-land-use/index.html#result",
+    "title": "A land use for every parcel",
+    "section": "Result",
+    "text": "Result\nThe project got cleaned, gap-free parcel layers and a quality-control layer for each county, which fed the land-use assignment and its review. Keeping things automated for the most part, with a post-processing manual triage aided heavily by supplementary QA procedures, kept errors traceable and allowed for future scalability in similar applications.\nThe outputs aren’t mine to share, so they aren’t shown here."
+  },
+  {
+    "objectID": "projects/parcel-land-use/index.html#references",
+    "href": "projects/parcel-land-use/index.html#references",
+    "title": "A land use for every parcel",
+    "section": "References",
+    "text": "References\n\nEsri. ArcPy (ArcGIS Pro Python). https://pro.arcgis.com/en/pro-app/latest/arcpy/main/arcgis-pro-arcpy-reference.htm\nCard image: an example of public parcel data, not from this project. Hanover County, Virginia, Parcel Map, https://parcelmap.hanovercounty.gov/; base map: Esri and its data providers.\n\n\n← All projects"
+  },
+  {
+    "objectID": "projects/erg-wetland-probability/index.html",
+    "href": "projects/erg-wetland-probability/index.html",
+    "title": "Finding wetlands the inventory misses",
+    "section": "",
+    "text": "Kiefer Fallin\n    Menu\n  \n  \n    \n      01About\n      02Projects\n      03Experience\n      04Skills\n      05Contact"
+  },
+  {
+    "objectID": "projects/erg-wetland-probability/index.html#overview",
+    "href": "projects/erg-wetland-probability/index.html#overview",
+    "title": "Finding wetlands the inventory misses",
+    "section": "Overview",
+    "text": "Overview\nTo protect something, you typically need to know where it is. National inventories such as the National Wetlands Inventory (NWI) are phenomenal tools to get us part of the way there for wetland protection; however, this paradigm of vectors that classify wetland types can struggle to capture areas that have some but not all characteristics of wetlands. This can lead to an under-inventorying, and thus, less protection of these highly valuable ecological systems.\nThis study sought to investigate an alternative paradigm—a wetland probability raster. By using relevant environmental parameters to build a data product that assesses the likelihood of a wetland in any given cell, rather than a vectorized, yes-no set of polygons, we may be able to provide helpful insights in desktop screening, particularly in capturing cryptic wetlands and transitional zones. The goal was not to replace field delineations, which are still a critical component of wetland inventorying; rather, it sought to provide another valuable information source to strengthen inventory accuracy."
+  },
+  {
+    "objectID": "projects/erg-wetland-probability/index.html#methods",
+    "href": "projects/erg-wetland-probability/index.html#methods",
+    "title": "Finding wetlands the inventory misses",
+    "section": "Methods",
+    "text": "Methods\n\nChose and adapted a published framework. I used the Wetland Intrinsic Potential (WIP) tool (see references), a random forest model that runs from ArcGIS Pro and R.\nBuilt the predictor stack:\n\na smoothed, high-resolution lidar elevation model;\nterrain metrics (gradient, curvature, local relief) at several neighborhood sizes;\ndepth-to-water and topographic wetness indices;\nNDVI from aerial imagery, canopy height, and seasonal rainfall.\n\nEvery layer was aligned to one common grid.\nDesigned the training data for wetland and upland areas.\nCompared model configurations by adding and removing predictor groups, and checked the outputs against the source inventories."
+  },
+  {
+    "objectID": "projects/erg-wetland-probability/index.html#results",
+    "href": "projects/erg-wetland-probability/index.html#results",
+    "title": "Finding wetlands the inventory misses",
+    "section": "Results",
+    "text": "Results\nThe study produced a continuous wetland-probability surface. Those outputs and their findings aren’t mine to share, so they aren’t shown here."
+  },
+  {
+    "objectID": "projects/erg-wetland-probability/index.html#future-intentions",
+    "href": "projects/erg-wetland-probability/index.html#future-intentions",
+    "title": "Finding wetlands the inventory misses",
+    "section": "Future intentions",
+    "text": "Future intentions\nMapping wetlands is something I would love to explore further as I improve my technical skillset. Applications of radar data for annual inundation patterns, use of Google DeepMind’s AlphaEarth Foundations (early scientific literature reports improvements in accuracy for wetland identification), and exploration of machine learning approaches to improving the approach all seem like potential next steps.\nBeyond this, furthering my domain knowledge in terms of how wetland changes can affect carbon storage and other biogeochemical processes is of great interest to me. Overall, there seems to be far more to explore here."
+  },
+  {
+    "objectID": "projects/erg-wetland-probability/index.html#references",
+    "href": "projects/erg-wetland-probability/index.html#references",
+    "title": "Finding wetlands the inventory misses",
+    "section": "References",
+    "text": "References\n\nHalabisky, M., Miller, D., Stewart, A. J., Yahnke, A., Lorigan, D., Brasel, T., and Moskal, L. M. (2023). The Wetland Intrinsic Potential tool: mapping wetland intrinsic potential through machine learning of multi-scale remote sensing proxies of wetland indicators. Hydrology and Earth System Sciences, 27, 3687–3699. https://doi.org/10.5194/hess-27-3687-2023\nBrown, C. F., Kazmierski, M. R., Pasquarella, V. J., Rucklidge, W. J., Samsikova, M., Zhang, C., Shelhamer, E., et al. (2025). AlphaEarth Foundations: an embedding field model for accurate and efficient global mapping from sparse label data. arXiv, 2507.22291. https://arxiv.org/abs/2507.22291\nU.S. Fish and Wildlife Service. National Wetlands Inventory. https://www.fws.gov/program/national-wetlands-inventory\nU.S. Geological Survey. 3D Elevation Program and NHDPlus High Resolution. https://www.usgs.gov\nUSDA. National Agriculture Imagery Program (NAIP) and NRCS gSSURGO.\nNOAA Office for Coastal Management. C-CAP Land Cover.\nHawaii Climate Data Portal. https://www.hawaii.edu/climate-data-portal/\n\n\n← All projects"
+  },
+  {
+    "objectID": "index.html#about-title",
+    "href": "index.html#about-title",
+    "title": "Kiefer Fallin",
+    "section": "01About me",
+    "text": "01About me\n\nMy broader goal is not only to use remote sensing and data science to gain a deeper understanding of ecosystem dynamics over large spatial scales, but to turn the novel insights elucidated through these methods into meaningful action. The latest step in my pursuit of this goal has brought me to the Copernicus Master in Digital Earth, where I am pursuing my Master’s degree. As a fully funded Erasmus Mundus scholar, I am specializing in GeoData Science (AI for Earth Observation track) to develop the technical expertise to bridge my ecological and environmental science background with rapidly evolving computational capabilities.\nMy journey through the broad world of environmental science has seen many faces of what this field can constitute. I’ve been the guy in the field, doing vegetation and stream surveys; I’ve evaluated the environment through the rigidity of regulatory frameworks like the Endangered Species Act and Clean Water Act; I’ve zoomed out and seen the world through the lenses of geospatial data, imagery, and statistical analysis alike. I have a firm conviction that this mosaic of experiences has given me a unique, bottom-up perspective—that is, an understanding of environmental science that starts with the processes and complexities on the ground, but that does not confine itself to that view alone.\nWe find ourselves amidst an increasingly dynamic and uncertain environmental reality. My intention is to become someone who can navigate the inherently interdisciplinary nature of this field to help make sense of that uncertainty. With my grounding in ecological science, technical experience in GIS, remote sensing, and data analysis, and an enduring curiosity for what lies at the frontier of these disciplines, I intend to keep pushing that intersection forward.\nMy path through environmental science has rarely been linear, and I suspect it never will be—that has made it all the more enjoyable."
+  },
+  {
+    "objectID": "index.html#projects-title",
+    "href": "index.html#projects-title",
+    "title": "Kiefer Fallin",
+    "section": "02Projects",
+    "text": "02Projects\n\nCoursework and team projects from the master’s. Each project page covers the question, my role, the methods and data, and a reflection.\n\n\n\nProjects are being written up and will appear here soon.\n\nNo matching items\n\n\nBefore the master’s\n\nSelected professional, research, and coursework projects. Note that professional work is limited by disclosure restrictions and therefore only covers my general role and methods.\n\n\n\n\n\n\n\n\n\n\n\n\n\nProfessional work · ERG\nFinding wetlands the inventory misses\nA feasibility study: can a random forest model built on terrain, hydrological models, vegetation proxies, and climatological data flag likely wetlands that national inventories leave out?\nRandom forestRArcGIS ProLidar terrain analysisTechnical writing\nView project →\n\n\n\n\n\n\n\n\n\n\n\n\nProfessional work · ERG\nSplitting a stream network into assessable sub-units\nA pilot R workflow that turns a national stream and lake network into the units water-quality programs use to assess and report on their waters, using rule-based splits, complex topologies, and automated checks.\nR (sf)Network analysisHydrographyWorkflow automationQA/QC\nView project →\n\n\n\n\n\n\n\n\n\n\n\n\nProfessional work · ERG\nA land use for every parcel\nAn automated ArcPy workflow that cleaned county tax-parcel maps, filled their gaps with road rights-of-way, and built quality-control layers to catch likely errors in land-use assignment.\nPython (ArcPy)ArcGIS ProTopology cleaningParallel processingQA/QC\nView project →\n\n\n\n\n\n\n\n\n\n\n\n\nAdvanced GIS · University of Virginia\nHabitat suitability analysis of the endangered Carolina northern flying squirrel\nA GIS weighted-overlay model of habitat suitability for an endangered squirrel across Virginia, North Carolina, and Tennessee, compared with today’s protected areas.\nArcGIS ProModelBuilderWeighted overlayRaster analysisCartography\nView project →\n\n\n\n\n\n\n\n\n\n\n\n\nUndergraduate research · University of Virginia\nMicrometeorology and heat flux in USA's northernmost town\nFor two years during my undergraduate studies at the University of Virginia, I served as an Undergraduate Research Assistant, supporting a PhD candidate's research on how built and natural environments interact in Utqiagvik, Alaska.\nRData pipelinesPCALinear mixed modelsLandsat LST\nView project →\n\n\n\n\n\n\n\n\n\n\n\n\nField work · U.S. Forest Service\nGround data validation for a forest-wide vegetation map\nField vegetation surveys in Southeast Alaska for the Tongass National Forest Existing Vegetation map—understanding how a land-cover map looks from the ground it was trained on.\nVegetation surveysSpecies cover estimatesEcotype classificationGround truthing\nView project →\n\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "index.html#experience-title",
+    "href": "index.html#experience-title",
+    "title": "Kiefer Fallin",
+    "section": "03Experience",
+    "text": "03Experience\n\nMost recent first. Scroll back through time; the map follows.\n\n\n  \n    \n      \n        \n        \n        \n        \n      \n      Base map: Natural Earth (public domain)\n    \n    \n    \n  \n\n  \n    \n    \n      2027 – 2028 · Planned\n      \n        \n          Education · Vannes, France\n          Copernicus Master in Digital Earth, Year 2\n          Université Bretagne Sud\n          GeoData Science / AI for Earth Observation track: machine learning and deep learning for EO, big data, and the master's thesis. MSc expected September 2028.\n        \n      \n    \n\n    \n      2026 – 2027 · Now\n      \n        \n          Education · Salzburg, Austria\n          Copernicus Master in Digital Earth, Year 1\n          University of Salzburg\n          Remote sensing, object-based image analysis, spatio-temporal analytics, Python for Earth observation, and machine learning.\n        \n      \n    \n\n    \n      Aug 2024 – Aug 2026\n      \n        \n          \n          \n          \n          \n          \n        \n        \n          Work · Golden, CO\n          Environmental Scientist\n          ERG (Eastern Research Group)\n          Built geospatial workflows, wetland mapping models, water-quality data pipelines, and web mapping tools for public-sector clients. Field monitoring of streams in Colorado and of streams and coastal waters on project trips to Hawaii.\n        \n      \n    \n\n    \n      Summer 2023\n      \n        \n          \n          \n          \n          \n        \n        \n          Work · Petersburg, AK\n          Student Trainee, Botany/Forest Ecology\n          U.S. Forest Service, Tongass National Forest\n          Collected forest field data to support remote-sensing calibration and land-cover mapping, and monitored rare plant populations.\n        \n      \n    \n\n    \n      Aug 2022 – Jul 2024\n      \n        \n          Research · University of Virginia\n          Undergraduate Research Assistant\n          Department of Environmental Sciences\n          Evaluated satellite land surface temperature products and modeled the drivers of ground-temperature variability in Utqiagvik, Alaska.\n        \n      \n    \n\n    \n      Summer 2022\n      \n        \n          \n          \n          \n        \n        \n          Work · Buffalo, WY\n          Environmental Protection Specialist (Intern)\n          Bureau of Land Management\n          Assessed soils and vegetation at reclaimed oil and gas sites, and used satellite imagery to plan field surveys.\n        \n      \n    \n\n    \n      Aug 2020 – May 2024\n      \n        \n          \n          \n        \n        \n          Education · Charlottesville, VA\n          B.A., Environmental Sciences and Environmental Thought & Practice\n          University of Virginia\n          Double major with a concentration in Environmental and Biological Conservation. Graduated with Distinction."
+  },
+  {
+    "objectID": "index.html#skills-title",
+    "href": "index.html#skills-title",
+    "title": "Kiefer Fallin",
+    "section": "04Skills",
+    "text": "04Skills\n\n\n01\n\nRemote sensing\n\nESA SNAP\nENVI\neCognition\nGoogle Earth Engine\nLiDAR and DEM processing\nLand surface temperature products\nLand-cover analysis\n\n\n\n\n02\n\nGeospatial\n\nArcGIS Pro (ArcPy)\nQGIS\nPostGIS\nEsri Experience Builder\nArcGIS Survey123\n\n\n\n\n03\n\nProgramming and data\n\nR\nPython\nSQL (PostgreSQL)\nGit/GitHub\nJupyter\nPower BI\n\n\n\n\n04\n\nModeling and statistics\n\nRandom forest classification\nPrincipal component analysis\nLinear mixed-effects models\nAgent-based modeling (GAMA)\n\n\n\n\n05\n\nField methods\n\nWater, sediment, and benthic macroinvertebrate sampling\nSoil and vegetation assessment\nForest and surface-water ecology\nGPS/georeferencing"
+  },
+  {
+    "objectID": "index.html#contact-title",
+    "href": "index.html#contact-title",
+    "title": "Kiefer Fallin",
+    "section": "05Contact",
+    "text": "05Contact\n\n\nSend me a message with the form, and I’ll reply by email.\n\nLinkedIn GitHub\n\n\nCV available on request.\n\n\n\n  \n  \n  \n  Leave this empty \n  \n    Name\n    Email\n  \n  Message\n  Send message →\n  Thank you, your message is on its way. I'll get back to you by email."
+  },
+  {
+    "objectID": "projects/arctic-urban-heat/index.html",
+    "href": "projects/arctic-urban-heat/index.html",
+    "title": "Micrometeorology and heat flux in USA’s northernmost town",
+    "section": "",
+    "text": "Kiefer Fallin\n    Menu\n  \n  \n    \n      01About\n      02Projects\n      03Experience\n      04Skills\n      05Contact"
+  },
+  {
+    "objectID": "projects/arctic-urban-heat/index.html#the-research",
+    "href": "projects/arctic-urban-heat/index.html#the-research",
+    "title": "Micrometeorology and heat flux in USA’s northernmost town",
+    "section": "The research",
+    "text": "The research\nUtqiagvik, on Alaska’s Arctic coast, is a town built on permafrost. The PhD research I supported asked how its buildings, roads, and gravel pads changed the local climate and the ground beneath them. Data came predominantly from a daisy-chained sensor array, including variables such as solar irradiance, ground temperature at varying depths, volumetric water content at varying depths, air temperature, wind speed, and wind direction."
+  },
+  {
+    "objectID": "projects/arctic-urban-heat/index.html#my-role",
+    "href": "projects/arctic-urban-heat/index.html#my-role",
+    "title": "Micrometeorology and heat flux in USA’s northernmost town",
+    "section": "My role",
+    "text": "My role\nMy contributions started as simple, specific R-based visualization and data analysis tasks and progressed into assistance with more exploratory aspects of the research. Some things I did included:\n\nBuilding R pipelines that cleaned, aligned, and aggregated records from many stations and depths.\nMaking figures for exploring the data, such as ground-temperature series by station and depth, and wind roses.\nExploring statistical approaches that were new to me, including principal component analysis and linear mixed models, to see which variables move together.\nReviewing literature on Arctic urban heat islands and permafrost.\n\n\n\n\n\n\n\nPrincipal component analysis of daily averages: how solar radiation, wind speed and direction, air and ground temperature, and soil moisture load on the first two components.\n\n\n\n\n\n\n\nWind rose: how often the wind blew from each direction, by speed class.\n\n\n\n\n\n\n\n\nSpring 2023 daily ground temperatures at five depths, one line per station."
+  },
+  {
+    "objectID": "projects/arctic-urban-heat/index.html#could-satellites-supplement-in-situ-sensor-arrays",
+    "href": "projects/arctic-urban-heat/index.html#could-satellites-supplement-in-situ-sensor-arrays",
+    "title": "Micrometeorology and heat flux in USA’s northernmost town",
+    "section": "Could satellites supplement in-situ sensor arrays?",
+    "text": "Could satellites supplement in-situ sensor arrays?\nWhile the sensor array provided high accuracy and high temporal frequency of observations, I wanted to explore how satellite products could be used to supplement this data.\n\n\n\nLand surface temperature from Landsat on 20 July 2023 (bottom), with a street map of the same area for comparison (top; Google Maps). The built-up areas of Utqiagvik and Browerville are among the warmest surfaces, and the airport shows up clearly; lakes, the creek, and the sea are much cooler.\n\n\nFor land surface temperatures, Landsat data could actually provide some valuable insights into hot spots and relative temperature differences when compared with surrounding tundra (the sensor array also had tundra controls); however, given how far north this region is, once the polar night came in for the colder seasons, Landsat, a passive sensor, stopped covering the area. The literature suggested that the heat islands would be strongest during winter months (due to large amounts of building heat relative to extremely low outside temperatures), making the lack of observations during this time of year quite unfortunate in this application. I tried looking into MODIS and VIIRS, which may have had observations in the Arctic at night, but the pixels became too coarse for a town of Utqiagvik’s size, making them less viable. I was still happy I looked into it.\nIn the future, it would be interesting to see how other satellite product proxies could supplement other variables measured by the sensors, such as solar irradiance and volumetric water content. Uneven land subsidence may also have some intriguing avenues through satellite analysis. The link between aerial remote sensing and in situ measurements has always been something that interests me—getting a better understanding of how they can be used in tandem to strengthen modeling approaches is something I would love to explore in a future project."
+  },
+  {
+    "objectID": "projects/arctic-urban-heat/index.html#a-side-project-how-does-wind-impact-heat-islands-at-depth",
+    "href": "projects/arctic-urban-heat/index.html#a-side-project-how-does-wind-impact-heat-islands-at-depth",
+    "title": "Micrometeorology and heat flux in USA’s northernmost town",
+    "section": "A side project: How does wind impact heat islands at depth?",
+    "text": "A side project: How does wind impact heat islands at depth?\nFor a class, I ran my own short exploratory analysis of the sensor data, separate from the research work. According to the literature, heat islands are strongest in calm (i.e., not so windy) winter weather (Hinkel and Nelson, 2007). Previous studies largely focused on surface temperatures in quantifying this pattern. With access to data from a sensor array that had depths going from 10 to 90 cm, I set off to explore how this dynamic worked at varying soil depths.\nThe question focused on a simple concept. Winter urban heat islands in small Arctic towns form largely due to internal building heat (e.g., natural gas heating) and the intensity of the cold outside. Wind helps dissipate these heat disparities via mixing. The wind affects the surface temperatures, which affects the upper soil temperatures, and so on, meaning we should see a decrease in the impact of wind on heat islands as we go deeper in the soil.\n\n\n\nThe poster: weekly UHIM by depth (left), daily UHIM against wind speed (top right), and mean UHIM by depth and wind speed (bottom right). Select it to enlarge.\n\n\nOpen the full-size poster (JPG)\n\nMethod: I calculated the heat island magnitude (UHIM = Turban − Trural) at each depth from June 2022 to November 2023, sorted days into wind-speed bins, and compared the bins.\nResults:\n\nThe heat island was strongest in winter weeks at 10 cm.\nStronger winds lowered it at every depth except 10 cm.\nAt the deepest sensors, the rural ground stayed warmer than the town for most of the year."
+  },
+  {
+    "objectID": "projects/arctic-urban-heat/index.html#references",
+    "href": "projects/arctic-urban-heat/index.html#references",
+    "title": "Micrometeorology and heat flux in USA’s northernmost town",
+    "section": "References",
+    "text": "References\n\nHinkel, K. M., and Nelson, F. E. (2007). Anthropogenic heat island at Barrow, Alaska, during winter: 2001–2005. Journal of Geophysical Research: Atmospheres, 112(D6).\nShaban, M., Nelson, M., Cho, L., Charoonsophonsak, C., Davis, G., Douglas, T., … and Epstein, H. E. (2022). Assessing micrometeorological differences related to the built environment in Utqiagvik, Alaska. AGU Fall Meeting Abstracts, GC55K-0346.\nU.S. Geological Survey. Landsat thermal data. https://www.usgs.gov/landsat-missions\nStreet map: Google Maps.\n\n\n← All projects"
+  },
+  {
+    "objectID": "projects/flying-squirrel-habitat/index.html",
+    "href": "projects/flying-squirrel-habitat/index.html",
+    "title": "Habitat suitability analysis of the endangered Carolina northern flying squirrel",
+    "section": "",
+    "text": "Kiefer Fallin\n    Menu\n  \n  \n    \n      01About\n      02Projects\n      03Experience\n      04Skills\n      05Contact"
+  },
+  {
+    "objectID": "projects/flying-squirrel-habitat/index.html#question",
+    "href": "projects/flying-squirrel-habitat/index.html#question",
+    "title": "Habitat suitability analysis of the endangered Carolina northern flying squirrel",
+    "section": "Question",
+    "text": "Question\nThe Carolina northern flying squirrel (Glaucomys sabrinus coloratus) is an endangered subspecies that lives in the high-elevation spruce-fir forests of the southern Appalachians. It faces major threats through habitat loss and fragmentation, hence the question: where across Virginia, North Carolina, and Tennessee is habitat still suitable, and how much of it already lies in protected areas?"
+  },
+  {
+    "objectID": "projects/flying-squirrel-habitat/index.html#workflow",
+    "href": "projects/flying-squirrel-habitat/index.html#workflow",
+    "title": "Habitat suitability analysis of the endangered Carolina northern flying squirrel",
+    "section": "Workflow",
+    "text": "Workflow\nAfter an in-depth literature review on the habitat requirements of the subspecies, I tried to distill them down into components that were most important and could be represented consistently for the entire study area with existing data products. I came up with elevation, forest type, percent canopy cover, and canopy height. The layers were then reclassified into a 0–5 suitability score (red spruce forest, for example, scores 5). I combined them in a weighted overlay (forest type 0.4, elevation 0.3, canopy height 0.2, canopy cover 0.1) and rescaled the result to 0–100. The workflow was built with ArcGIS Pro ModelBuilder to allow for rapid modification to model weights. Cells above a score of 80 were considered “suitable” for downstream analysis.\n\n\n\nThe habitat suitability model in ArcGIS Pro ModelBuilder. Each input is reclassified, weighted, summed, and rescaled.\n\n\n\n\n\n\n\n\nElevation (DEM).\n\n\n\n\n\n\n\nForest type, scored 0–5.\n\n\n\n\n\n\n\n\n\nPercent canopy cover.\n\n\n\n\n\n\n\nCanopy height."
+  },
+  {
+    "objectID": "projects/flying-squirrel-habitat/index.html#results",
+    "href": "projects/flying-squirrel-habitat/index.html#results",
+    "title": "Habitat suitability analysis of the endangered Carolina northern flying squirrel",
+    "section": "Results",
+    "text": "Results\nAbout 300,000 of the roughly 35 million hectares evaluated (0.88 %) came out as suitable. Most of it is clustered along the western border of North Carolina, in the southern Appalachians; Virginia and Tennessee have far less. About 58 % of the suitable habitat is already protected, mostly in national parks (IUCN category II) and then wilderness areas (Ib).\n\n\n\n\n\n\nSuitable habitat (orange) and protected areas (blue).\n\n\n\n\n\n\n\nHectares of suitable habitat in each IUCN category.\n\n\n\n\n\n\nThe poster\n\n\n\nThe full poster. Select it to enlarge.\n\n\nOpen the full-size poster (JPG)"
+  },
+  {
+    "objectID": "projects/flying-squirrel-habitat/index.html#key-takeaways",
+    "href": "projects/flying-squirrel-habitat/index.html#key-takeaways",
+    "title": "Habitat suitability analysis of the endangered Carolina northern flying squirrel",
+    "section": "Key takeaways",
+    "text": "Key takeaways\nThis was a relatively simple habitat suitability analysis. Since creating this one, my knowledge of data product availabilities and automated workflows that could strengthen input data has developed significantly. The project was still crucial in learning how to go from a hypothetical geospatial question to a finished product. The simplicity of the model, at the very least, made it clear how the input data and respective weights shaped the results.\nHowever, without occurrence data to understand where this subspecies has actually been observed, there was nothing really to evaluate it against, besides comparisons with existing vectorized maps. This is often the case with such sensitive species—getting your hands on specific population data can prove to be a much more difficult task than assembling a sophisticated model at times. With access to population data and more sophisticated presence-based models like MaxEnt, this project could be significantly improved."
+  },
+  {
+    "objectID": "projects/flying-squirrel-habitat/index.html#references",
+    "href": "projects/flying-squirrel-habitat/index.html#references",
+    "title": "Habitat suitability analysis of the endangered Carolina northern flying squirrel",
+    "section": "References",
+    "text": "References\n\nU.S. Geological Survey (2012). 100-meter elevation of the conterminous United States. Via Stanford EarthWorks.\nUSDA Forest Service FIA and GTAC (2008). Forest type mapping.\nRuefenacht et al. (2015). NLCD tree canopy cover.\nPotapov et al. (2020). Global forest canopy height from GEDI and Landsat. Remote Sensing of Environment, 112165.\nUNEP-WCMC and IUCN (2024). Protected Planet: The World Database on Protected Areas (WDPA), April 2024.\nBase maps: Esri and its data providers, as credited on each map.\n\n\n← All projects"
+  },
+  {
+    "objectID": "projects/stream-assessment-units/index.html",
+    "href": "projects/stream-assessment-units/index.html",
+    "title": "Splitting a stream network into assessable sub-units",
+    "section": "",
+    "text": "Kiefer Fallin\n    Menu\n  \n  \n    \n      01About\n      02Projects\n      03Experience\n      04Skills\n      05Contact"
+  },
+  {
+    "objectID": "projects/stream-assessment-units/index.html#overview",
+    "href": "projects/stream-assessment-units/index.html#overview",
+    "title": "Splitting a stream network into assessable sub-units",
+    "section": "Overview",
+    "text": "Overview\nWhat makes a river? What makes a lake? These are deceptively simple questions, and, depending on the context they are asked in, they have wildly different answers. In the world of water quality assessment, the way a “river” or “lake” is defined has to be spatially explicit and informed by the factors that impact that stream. You wouldn’t expect the entire Mississippi River to be handled as one assessable unit, right?\nThat means we have to separate these water bodies in a way such that stretches of water are assessed and reported on as a single entity. Doing this manually for each waterbody is hard enough to do at the watershed level—scale it up to counties, states/provinces, or even the national scale, and things get even more difficult. Automated rules can help use existing national vector datasets for streams and lakes to generate these assessment units in a consistent, rule-based manner.\n\n\n\nOne river’s main path, from its mouth to its headwater (cyan), within the stream network of its basin (green). National hydrography data record this structure in “value-added attributes” that make the network navigable. Illustration: USGS."
+  },
+  {
+    "objectID": "projects/stream-assessment-units/index.html#methods",
+    "href": "projects/stream-assessment-units/index.html#methods",
+    "title": "Splitting a stream network into assessable sub-units",
+    "section": "Methods",
+    "text": "Methods\nI cannot cover the full extent of the methods used; however, broadly speaking, the task was accomplished using a stepwise splitting based on topological rules (e.g., confluence nodes, direction of flow, and river main paths) and alignment with other datasets (e.g., dam locations). Splitting and merging lines can be tricky work. The sf package in R provided an adequate foundation for automated spatial operations, but, at times, it lacked the native machinery to accomplish everything, requiring creative, more complex solutions.\n\n\n\n\n\n\nNodes: every flowline runs from one node to the next, so confluences are the nodes that flowlines share.\n\n\n\n\n\n\n\nHydrologic sequence: numbers rise going upstream, so every flowline knows which way the water flows.\n\n\n\n\n\n\n\nDivergences: where flow splits, the main path is coded 1, minor paths 2, and lines outside a split 0.\n\n\n\n\n\nDiagrams of NHDPlus value-added attributes. Illustrations: USGS (public domain).\nThings can get difficult quickly. What happens to a stream network’s attribute values when you split and merge? How does this affect your ability to use those topological relationships to initiate downstream splits and merges? What do you do if the segments that are created are too small to make a reasonable unit?\nThese are all incredibly important (and equally difficult) questions that require substantial critical thinking."
+  },
+  {
+    "objectID": "projects/stream-assessment-units/index.html#result",
+    "href": "projects/stream-assessment-units/index.html#result",
+    "title": "Splitting a stream network into assessable sub-units",
+    "section": "Result",
+    "text": "Result\nThe pilot produced draft assessment-unit layers and a documented pipeline that can be rerun step by step. The outputs aren’t mine to share, so they aren’t shown here."
+  },
+  {
+    "objectID": "projects/stream-assessment-units/index.html#references",
+    "href": "projects/stream-assessment-units/index.html#references",
+    "title": "Splitting a stream network into assessable sub-units",
+    "section": "References",
+    "text": "References\n\nU.S. Geological Survey. NHDPlus High Resolution. https://www.usgs.gov/national-hydrography/nhdplus-high-resolution\nU.S. Geological Survey. Value-Added Attributes (VAAs). https://www.usgs.gov/national-hydrography/value-added-attributes-vaas. Source of the card image and the figures on this page (USGS, public domain; the stream-level map is credited to Alan Rea, USGS).\nPebesma, E. (2018). Simple Features for R: standardized support for spatial vector data. The R Journal, 10(1), 439–446. https://doi.org/10.32614/RJ-2018-009\n\n\n← All projects"
+  }
+]

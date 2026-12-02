@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="dcterms.date" content="2023-12-15">
+<meta name="description" content="For two years during my undergraduate studies at the University of Virginia, I served as an Undergraduate Research Assistant, supporting a PhD candidate’s research on how built and natural environments interact in Utqiagvik, Alaska.">
+
+<title>Micrometeorology and heat flux in USA’s northernmost town – Kiefer Fallin</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<link href="../../assets/img/favicon.svg" rel="icon" type="image/svg+xml">
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-061c4b646e8116ed2081afd30138456f.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-5c39c8bd64f79892ce3581d61a364edb.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+<meta property="og:title" content="Micrometeorology and heat flux in USA’s northernmost town – Kiefer Fallin">
+<meta property="og:description" content="For two years during my undergraduate studies at the University of Virginia, I served as an Undergraduate Research Assistant, supporting a PhD candidate’s research on how built and natural environments interact in Utqiagvik, Alaska.">
+<meta property="og:image" content="https://kiefer-f.github.io/projects/arctic-urban-heat/thumbnail.jpg">
+<meta property="og:site_name" content="Kiefer Fallin">
+<meta property="og:image:height" content="750">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:alt" content="Landsat land surface temperature over Utqiagvik, Alaska, in an inferno color ramp: the town and dry ground glow yellow, lakes and a creek are dark magenta, and the sea is deep purple.">
+</head>
+
+<body class="quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+
+
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul class="collapse">
+  <li><a href="#the-research" id="toc-the-research" class="nav-link active" data-scroll-target="#the-research">The research</a></li>
+  <li><a href="#my-role" id="toc-my-role" class="nav-link" data-scroll-target="#my-role">My role</a></li>
+  <li><a href="#could-satellites-supplement-in-situ-sensor-arrays" id="toc-could-satellites-supplement-in-situ-sensor-arrays" class="nav-link" data-scroll-target="#could-satellites-supplement-in-situ-sensor-arrays">Could satellites supplement in-situ sensor arrays?</a></li>
+  <li><a href="#a-side-project-how-does-wind-impact-heat-islands-at-depth" id="toc-a-side-project-how-does-wind-impact-heat-islands-at-depth" class="nav-link" data-scroll-target="#a-side-project-how-does-wind-impact-heat-islands-at-depth">A side project: How does wind impact heat islands at depth?</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  </ul>
+</nav>
+    </div>
+
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<nav class="rail" aria-label="Sections">
+  <div class="rail-top">
+    <a class="rail-name" href="../../">Kiefer Fallin</a>
+    <button class="rail-toggle" type="button" aria-expanded="false" aria-controls="rail-menu">Menu</button>
+  </div>
+  <div class="rail-menu" id="rail-menu">
+    <ol class="rail-links">
+      <li><a href="../../#about"><span class="n">01</span>About</a></li>
+      <li><a href="../../#projects"><span class="n">02</span>Projects</a></li>
+      <li><a href="../../#experience"><span class="n">03</span>Experience</a></li>
+      <li><a href="../../#skills"><span class="n">04</span>Skills</a></li>
+      <li><a href="../../#contact"><span class="n">05</span>Contact</a></li>
+    </ol>
+    <div class="rail-social">
+      <a href="https://github.com/kiefer-f" aria-label="GitHub" class="no-external-icon"><i class="bi bi-github" aria-hidden="true"></i></a>
+      <a href="https://www.linkedin.com/in/kieferfallin" aria-label="LinkedIn" class="no-external-icon"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
+      <a href="https://www.inaturalist.org/people/5429515" aria-label="iNaturalist" title="iNaturalist" class="no-external-icon"><span class="icon-inat" aria-hidden="true"></span></a>
+    </div>
+  </div>
+</nav>
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<p class="eyebrow">Undergraduate research · University of Virginia</p>
+<h1 class="title">Micrometeorology and heat flux in USA’s northernmost town</h1>
+</div>
+
+<div>
+  <div class="description">
+    For two years during my undergraduate studies at the University of Virginia, I served as an Undergraduate Research Assistant, supporting a PhD candidate’s research on how built and natural environments interact in Utqiagvik, Alaska.
+  </div>
+</div>
+
+
+</header>
+
+
+<section id="the-research" class="level2">
+<h2 data-anchor-id="the-research">The research</h2>
+<p>Utqiagvik, on Alaska’s Arctic coast, is a town built on permafrost. The PhD research I supported asked how its buildings, roads, and gravel pads changed the local climate and the ground beneath them. Data came predominantly from a daisy-chained sensor array, including variables such as solar irradiance, ground temperature at varying depths, volumetric water content at varying depths, air temperature, wind speed, and wind direction.</p>
+</section>
+<section id="my-role" class="level2">
+<h2 data-anchor-id="my-role">My role</h2>
+<p>My contributions started as simple, specific R-based visualization and data analysis tasks and progressed into assistance with more exploratory aspects of the research. Some things I did included:</p>
+<ul>
+<li>Building R pipelines that cleaned, aligned, and aggregated records from many stations and depths.</li>
+<li>Making figures for exploring the data, such as ground-temperature series by station and depth, and wind roses.</li>
+<li>Exploring statistical approaches that were new to me, including principal component analysis and linear mixed models, to see which variables move together.</li>
+<li>Reviewing literature on Arctic urban heat islands and permafrost.</li>
+</ul>
+<div class="quarto-layout-panel" data-layout-ncol="2">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="fig-pca.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Principal component analysis of daily averages: how solar radiation, wind speed and direction, air and ground temperature, and soil moisture load on the first two components."><img src="fig-pca.png" class="img-fluid figure-img" alt="PCA biplot with arrows for daily solar radiation, wind speed, wind direction, air temperature, ground temperature, and volumetric water content on the first two principal components."></a></p>
+<figcaption>Principal component analysis of daily averages: how solar radiation, wind speed and direction, air and ground temperature, and soil moisture load on the first two components.</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="fig-windrose.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Wind rose: how often the wind blew from each direction, by speed class."><img src="fig-windrose.png" class="img-fluid figure-img" alt="Wind rose with most of the wind from the east-southeast and east, mostly at low speeds."></a></p>
+<figcaption>Wind rose: how often the wind blew from each direction, by speed class.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="fig-ground-temps.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Spring 2023 daily ground temperatures at five depths, one line per station."><img src="fig-ground-temps.png" class="img-fluid figure-img" style="width:65.0%" alt="Five stacked time-series panels (10, 30, 55, 65, and 90 cm) of daily ground temperature from late February to early June 2023, one colored line per sensor station; temperatures rise toward 0 °C in May."></a></p>
+<figcaption>Spring 2023 daily ground temperatures at five depths, one line per station.</figcaption>
+</figure>
+</div>
+</section>
+<section id="could-satellites-supplement-in-situ-sensor-arrays" class="level2">
+<h2 data-anchor-id="could-satellites-supplement-in-situ-sensor-arrays">Could satellites supplement in-situ sensor arrays?</h2>
+<p>While the sensor array provided high accuracy and high temporal frequency of observations, I wanted to explore how satellite products could be used to supplement this data.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="fig-lst.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Land surface temperature from Landsat on 20 July 2023 (bottom), with a street map of the same area for comparison (top; Google Maps). The built-up areas of Utqiagvik and Browerville are among the warmest surfaces, and the airport shows up clearly; lakes, the creek, and the sea are much cooler."><img src="fig-lst.png" class="img-fluid figure-img" style="width:80.0%" alt="Two panels. Top: a street map of Utqiagvik and Browerville with lakes, the airport, and the coastline. Bottom: the same area as land surface temperature from 0 to 30 °C in an inferno color ramp; the town, the airport, and dry ground are yellow, lakes and a winding creek are dark magenta, and the sea is deep purple."></a></p>
+<figcaption>Land surface temperature from Landsat on 20 July 2023 (bottom), with a street map of the same area for comparison (top; Google Maps). The built-up areas of Utqiagvik and Browerville are among the warmest surfaces, and the airport shows up clearly; lakes, the creek, and the sea are much cooler.</figcaption>
+</figure>
+</div>
+<p>For land surface temperatures, Landsat data could actually provide some valuable insights into hot spots and relative temperature differences when compared with surrounding tundra (the sensor array also had tundra controls); however, given how far north this region is, once the polar night came in for the colder seasons, Landsat, a passive sensor, stopped covering the area. The literature suggested that the heat islands would be strongest during winter months (due to large amounts of building heat relative to extremely low outside temperatures), making the lack of observations during this time of year quite unfortunate in this application. I tried looking into MODIS and VIIRS, which may have had observations in the Arctic at night, but the pixels became too coarse for a town of Utqiagvik’s size, making them less viable. I was still happy I looked into it.</p>
+<p>In the future, it would be interesting to see how other satellite product proxies could supplement other variables measured by the sensors, such as solar irradiance and volumetric water content. Uneven land subsidence may also have some intriguing avenues through satellite analysis. The link between aerial remote sensing and in situ measurements has always been something that interests me—getting a better understanding of how they can be used in tandem to strengthen modeling approaches is something I would love to explore in a future project.</p>
+</section>
+<section id="a-side-project-how-does-wind-impact-heat-islands-at-depth" class="level2">
+<h2 data-anchor-id="a-side-project-how-does-wind-impact-heat-islands-at-depth">A side project: How does wind impact heat islands at depth?</h2>
+<p>For a class, I ran my own short exploratory analysis of the sensor data, separate from the research work. According to the literature, heat islands are strongest in calm (i.e., not so windy) winter weather (Hinkel and Nelson, 2007). Previous studies largely focused on surface temperatures in quantifying this pattern. With access to data from a sensor array that had depths going from 10 to 90 cm, I set off to explore how this dynamic worked at varying soil depths.</p>
+<p>The question focused on a simple concept. Winter urban heat islands in small Arctic towns form largely due to internal building heat (e.g., natural gas heating) and the intensity of the cold outside. Wind helps dissipate these heat disparities via mixing. The wind affects the surface temperatures, which affects the upper soil temperatures, and so on, meaning we should see a decrease in the impact of wind on heat islands as we go deeper in the soil.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="poster.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="The poster: weekly UHIM by depth (left), daily UHIM against wind speed (top right), and mean UHIM by depth and wind speed (bottom right). Select it to enlarge."><img src="poster.jpg" class="img-fluid figure-img" alt="Research poster titled Arctic Winds and Urban Heat Islands: Exploring Dynamics at Depth, by Kiefer Fallin. The center panel has three charts: weekly UHIM bars for air and five depths, regression lines of UHIM against wind speed by depth, and grouped bars of UHIM by depth and wind-speed bin."></a></p>
+<figcaption>The poster: weekly UHIM by depth (left), daily UHIM against wind speed (top right), and mean UHIM by depth and wind speed (bottom right). Select it to enlarge.</figcaption>
+</figure>
+</div>
+<p><a href="poster.jpg" class="text-link">Open the full-size poster (JPG)</a></p>
+<ul>
+<li><strong>Method:</strong> I calculated the heat island magnitude (UHIM = T<sub>urban</sub> − T<sub>rural</sub>) at each depth from June 2022 to November 2023, sorted days into wind-speed bins, and compared the bins.</li>
+<li><strong>Results:</strong>
+<ul>
+<li>The heat island was strongest in winter weeks at 10 cm.</li>
+<li>Stronger winds lowered it at every depth except 10 cm.</li>
+<li>At the deepest sensors, the rural ground stayed warmer than the town for most of the year.</li>
+</ul></li>
+</ul>
+</section>
+<section id="references" class="level2">
+<h2 data-anchor-id="references">References</h2>
+<ul>
+<li>Hinkel, K. M., and Nelson, F. E. (2007). Anthropogenic heat island at Barrow, Alaska, during winter: 2001–2005. <em>Journal of Geophysical Research: Atmospheres</em>, 112(D6).</li>
+<li>Shaban, M., Nelson, M., Cho, L., Charoonsophonsak, C., Davis, G., Douglas, T., … and Epstein, H. E. (2022). Assessing micrometeorological differences related to the built environment in Utqiagvik, Alaska. <em>AGU Fall Meeting Abstracts</em>, GC55K-0346.</li>
+<li>U.S. Geological Survey. <em>Landsat</em> thermal data. <a href="https://www.usgs.gov/landsat-missions" class="uri">https://www.usgs.gov/landsat-missions</a></li>
+<li>Street map: Google Maps.</li>
+</ul>
+<div class="back-links">
+<p><a href="../../index.html#projects" class="text-link">← All projects</a></p>
+</div>
+
+
+</section>
+
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> 
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/kiefer-f\.github\.io");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+            // default icon
+            link.classList.add("external");
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> 
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 Kiefer Fallin · Text and figures <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> unless noted · Built with <a href="https://quarto.org">Quarto</a></p>
+</div>   
+    <div class="nav-footer-center">
+<div class="funding">
+<div class="funding-logos">
+<img src="../../assets/logos/eu-cofunded.jpg" alt="Co-funded by the European Union" class="funding-logo"><img src="../../assets/logos/plus.png" alt="Paris Lodron University of Salzburg" class="funding-logo funding-logo-plus"><img src="../../assets/logos/ubs.png" alt="Université Bretagne Sud" class="funding-logo">
+</div>
+<p>
+Co-funded by the European Union. Erasmus Mundus Joint Master (EMJM) “Copernicus Master in Digital Earth”: <a href="https://www.master-cde.eu">www.master-cde.eu</a>
+</p>
+<p class="partners">
+Partner universities: <a href="https://www.plus.ac.at/geoinformatik/?lang=en">Paris Lodron University of Salzburg</a> · <a href="https://www.univ-ubs.fr/en/">Université Bretagne Sud</a> · <a href="https://www.geoinformatics.upol.cz/en/">Palacký University Olomouc</a>
+</p>
+<p class="disclaimer">
+Views and opinions expressed on this site are those of the author only and do not necessarily reflect those of the European Union or the European Education and Culture Executive Agency (EACEA). Neither the European Union nor the granting authority can be held responsible for them.
+</p>
+</div>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+<script src="../../assets/js/site.js?v=4" defer=""></script>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+<script src="../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

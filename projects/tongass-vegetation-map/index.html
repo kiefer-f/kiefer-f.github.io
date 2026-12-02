@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="dcterms.date" content="2023-08-31">
+<meta name="description" content="Field vegetation surveys in Southeast Alaska for the Tongass National Forest Existing Vegetation map—understanding how a land-cover map looks from the ground it was trained on.">
+
+<title>Ground data validation for a forest-wide vegetation map – Kiefer Fallin</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<link href="../../assets/img/favicon.svg" rel="icon" type="image/svg+xml">
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-061c4b646e8116ed2081afd30138456f.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-5c39c8bd64f79892ce3581d61a364edb.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+<meta property="og:title" content="Ground data validation for a forest-wide vegetation map – Kiefer Fallin">
+<meta property="og:description" content="Field vegetation surveys in Southeast Alaska for the Tongass National Forest Existing Vegetation map—understanding how a land-cover map looks from the ground it was trained on.">
+<meta property="og:image" content="https://kiefer-f.github.io/projects/tongass-vegetation-map/thumbnail.jpg">
+<meta property="og:site_name" content="Kiefer Fallin">
+<meta property="og:image:height" content="750">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:alt" content="A grassy wetland and a still pond edged by conifer forest, below snow-patched mountains under a gray sky in Southeast Alaska.">
+</head>
+
+<body class="quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+
+
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul class="collapse">
+  <li><a href="#my-role" id="toc-my-role" class="nav-link active" data-scroll-target="#my-role">My role</a></li>
+  <li><a href="#the-map" id="toc-the-map" class="nav-link" data-scroll-target="#the-map">The map</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  </ul>
+</nav>
+    </div>
+
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<nav class="rail" aria-label="Sections">
+  <div class="rail-top">
+    <a class="rail-name" href="../../">Kiefer Fallin</a>
+    <button class="rail-toggle" type="button" aria-expanded="false" aria-controls="rail-menu">Menu</button>
+  </div>
+  <div class="rail-menu" id="rail-menu">
+    <ol class="rail-links">
+      <li><a href="../../#about"><span class="n">01</span>About</a></li>
+      <li><a href="../../#projects"><span class="n">02</span>Projects</a></li>
+      <li><a href="../../#experience"><span class="n">03</span>Experience</a></li>
+      <li><a href="../../#skills"><span class="n">04</span>Skills</a></li>
+      <li><a href="../../#contact"><span class="n">05</span>Contact</a></li>
+    </ol>
+    <div class="rail-social">
+      <a href="https://github.com/kiefer-f" aria-label="GitHub" class="no-external-icon"><i class="bi bi-github" aria-hidden="true"></i></a>
+      <a href="https://www.linkedin.com/in/kieferfallin" aria-label="LinkedIn" class="no-external-icon"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
+      <a href="https://www.inaturalist.org/people/5429515" aria-label="iNaturalist" title="iNaturalist" class="no-external-icon"><span class="icon-inat" aria-hidden="true"></span></a>
+    </div>
+  </div>
+</nav>
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<p class="eyebrow">Field work · U.S. Forest Service</p>
+<h1 class="title">Ground data validation for a forest-wide vegetation map</h1>
+</div>
+
+<div>
+  <div class="description">
+    Field vegetation surveys in Southeast Alaska for the Tongass National Forest Existing Vegetation map—understanding how a land-cover map looks from the ground it was trained on.
+  </div>
+</div>
+
+
+</header>
+
+
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="photo-wetland-forest.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Wetland, waterbodies, forests, and mountains in a single view. Diverse landscapes like these are the ones our digital representations have to untangle (Southeast Alaska, summer 2023)."><img src="photo-wetland-forest.jpg" class="img-fluid figure-img" alt="A grassy wetland and a still pond in the foreground, conifer forest behind it, and snow-patched mountains under a gray sky."></a></p>
+<figcaption>Wetland, waterbodies, forests, and mountains in a single view. Diverse landscapes like these are the ones our digital representations have to untangle (Southeast Alaska, summer 2023).</figcaption>
+</figure>
+</div>
+<section id="my-role" class="level2">
+<h2 data-anchor-id="my-role">My role</h2>
+<p>In the summer of 2023, I worked as a botany intern for the United States Forest Service. While my role was made up of several duties, one of my primary tasks was conducting ecological surveys to describe on-the-ground conditions in pre-segmented, homogeneous patches of forest. Data collected included the percent cover of each species in the canopy and understory, slope, soil type, and ecotype, among other factors.</p>
+<div class="quarto-layout-panel" data-layout="[36,64]">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 36.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="photo-old-growth.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Old-growth conifer forest. How is the world of the understory hidden from satellites? (Southeast Alaska, summer 2023)"><img src="photo-old-growth.jpg" class="img-fluid figure-img" alt="Looking up at tall, moss-covered conifer trunks in an old-growth forest, with a green understory below."></a></p>
+<figcaption>Old-growth conifer forest. How is the world of the understory hidden from satellites? (Southeast Alaska, summer 2023)</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 64.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="photo-open-wetland.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="The muskegs… carnivorous plants, sandhill cranes, and, if you are lucky, some ripe cloudberries. Even these seemingly homogeneous patches had several potential ecotypes based on species composition—something even high-resolution satellite data might struggle with at times (Southeast Alaska, summer 2023)."><img src="photo-open-wetland.jpg" class="img-fluid figure-img" alt="A flat, grassy wetland with low scattered shrubs and small trees, forest and a cloud-capped hill behind it."></a></p>
+<figcaption>The muskegs… carnivorous plants, sandhill cranes, and, if you are lucky, some ripe cloudberries. Even these seemingly homogeneous patches had several potential ecotypes based on species composition—something even high-resolution satellite data might struggle with at times (Southeast Alaska, summer 2023).</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<p>The experience was invaluable to me, especially as I expand further into roles where I may be the data product developer, guiding field methods to align with project goals. Some insights I took away from this included:</p>
+<ul>
+<li>Understanding how field access shapes what we can sample on the ground.</li>
+<li>The human error in ground data that can scale upwards.</li>
+<li>The manner in which finalized products may lag behind real-time conditions.</li>
+<li>Much, much more…</li>
+</ul>
+</section>
+<section id="the-map" class="level2">
+<h2 data-anchor-id="the-map">The map</h2>
+<p><em>(These are the products my small role as an intern helped make; I was not part of the remote sensing and data product development process beyond my field contributions.)</em></p>
+<p>The Tongass is the largest national forest in the United States: rainforest, muskeg, alpine, and ice spread across Southeast Alaska’s islands and fjords. The Forest Service’s existing vegetation project mapped the whole forest, about 18 million acres of land. It used 35 cover classes, 30 vegetation types and 5 non-vegetated ones, plus twelve forest-structure metrics such as canopy cover, biomass, and tree size.</p>
+<p>The method, as the project report describes it:</p>
+<ol type="1">
+<li>Aerial and satellite imagery (30 cm aerial photos, commercial satellite composites, Sentinel-2, lidar, radar elevation) was segmented into objects of at least a quarter acre.</li>
+<li>Each segment was characterized with ground-collected vegetation plots or lidar.</li>
+<li>The plots trained random forest models that labeled the rest of the forest.</li>
+<li>Each product was then checked with an accuracy assessment.</li>
+</ol>
+<p>The central and northern parts of the forest, which include the area around Petersburg, were completed in 2024–25 and merged into one forest-wide map.</p>
+<div class="quarto-layout-panel" data-layout-ncol="2">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="map-biomass.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Live tree biomass around Petersburg and Frederick Sound, from 0 to about 303 Mg per acre (trees at least 2 inches in diameter)."><img src="map-biomass.jpg" class="img-fluid figure-img" alt="Map of the islands around Petersburg shaded from pale yellow-green (little biomass) to dark green (high biomass), with water in blue; the darkest bands follow valleys and lower slopes."></a></p>
+<figcaption>Live tree biomass around Petersburg and Frederick Sound, from 0 to about 303 Mg per acre (trees at least 2 inches in diameter).</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="map-change.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Change percent around Petersburg, over satellite imagery: the percent of change, built from the Forest Service’s Landscape Change Monitoring System (LCMS). LCMS models vegetation change with a random forest as slow loss (gradual decline), fast loss (such as fire, wind, and harvest), or gain (growth and succession). Darker orange means a higher percent."><img src="map-change.jpg" class="img-fluid figure-img" alt="Satellite image of forested islands and a sediment-laden river delta, overlaid with yellow-to-orange patches of mapped change scattered across the forested land."></a></p>
+<figcaption>Change percent around Petersburg, over satellite imagery: the percent of change, built from the Forest Service’s Landscape Change Monitoring System (LCMS). LCMS models vegetation change with a random forest as slow loss (gradual decline), fast loss (such as fire, wind, and harvest), or gain (growth and succession). Darker orange means a higher percent.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<p>Screenshots of the published map layers (USDA Forest Service), with their legends. Base maps: Esri and its data providers.</p>
+<p><a href="https://usfs.hub.arcgis.com/pages/7b54a677d25c44feb5e661018931026e" class="text-link">Explore the map on the Forest Service’s Tongass page</a></p>
+</section>
+<section id="references" class="level2">
+<h2 data-anchor-id="references">References</h2>
+<ul>
+<li>Bellante et al.&nbsp;(2025). <em>Tongass National Forest Existing Vegetation Data Products</em> (GO-10300-RPT1). USDA Forest Service, Alaska Region. <a href="https://usfs.maps.arcgis.com/home/item.html?id=a6cf7ff70d65463a8ef7f040abbe9f70" class="uri">https://usfs.maps.arcgis.com/home/item.html?id=a6cf7ff70d65463a8ef7f040abbe9f70</a></li>
+<li>USDA Forest Service, Alaska Region. <em>Tongass National Forest: existing vegetation.</em> <a href="https://usfs.hub.arcgis.com/pages/7b54a677d25c44feb5e661018931026e" class="uri">https://usfs.hub.arcgis.com/pages/7b54a677d25c44feb5e661018931026e</a></li>
+<li>USDA Forest Service. <em>Landscape Change Monitoring System (LCMS).</em> <a href="https://apps.fs.usda.gov/lcms-viewer/" class="uri">https://apps.fs.usda.gov/lcms-viewer/</a></li>
+<li>Nelson, M. L., Brewer, C. K., and Solem, S. J., eds.&nbsp;(2015). <em>Existing Vegetation Classification, Mapping, and Inventory Technical Guide, Version 2.0.</em> Gen.&nbsp;Tech. Rep.&nbsp;WO-90. USDA Forest Service.</li>
+</ul>
+<div class="back-links">
+<p><a href="../../index.html#projects" class="text-link">← All projects</a></p>
+</div>
+
+
+</section>
+
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> 
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/kiefer-f\.github\.io");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+            // default icon
+            link.classList.add("external");
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> 
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 Kiefer Fallin · Text and figures <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> unless noted · Built with <a href="https://quarto.org">Quarto</a></p>
+</div>   
+    <div class="nav-footer-center">
+<div class="funding">
+<div class="funding-logos">
+<img src="../../assets/logos/eu-cofunded.jpg" alt="Co-funded by the European Union" class="funding-logo"><img src="../../assets/logos/plus.png" alt="Paris Lodron University of Salzburg" class="funding-logo funding-logo-plus"><img src="../../assets/logos/ubs.png" alt="Université Bretagne Sud" class="funding-logo">
+</div>
+<p>
+Co-funded by the European Union. Erasmus Mundus Joint Master (EMJM) “Copernicus Master in Digital Earth”: <a href="https://www.master-cde.eu">www.master-cde.eu</a>
+</p>
+<p class="partners">
+Partner universities: <a href="https://www.plus.ac.at/geoinformatik/?lang=en">Paris Lodron University of Salzburg</a> · <a href="https://www.univ-ubs.fr/en/">Université Bretagne Sud</a> · <a href="https://www.geoinformatics.upol.cz/en/">Palacký University Olomouc</a>
+</p>
+<p class="disclaimer">
+Views and opinions expressed on this site are those of the author only and do not necessarily reflect those of the European Union or the European Education and Culture Executive Agency (EACEA). Neither the European Union nor the granting authority can be held responsible for them.
+</p>
+</div>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+<script src="../../assets/js/site.js?v=4" defer=""></script>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+<script src="../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
