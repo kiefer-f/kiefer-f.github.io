@@ -72,10 +72,10 @@ My path through environmental science has rarely been linear, and I suspect it n
 ::: {.wrap}
 ## [02]{.sec-num}Projects {#projects-title}
 
-### Copernicus Master in Digital Earth {.cards-heading .first}
+### Since starting the master's {.cards-heading .first}
 
 ::: {.cards-lead}
-Coursework and team projects from the CDE master's. Each project page covers the question, my role, the methods and data, and a reflection.
+Coursework, team projects, and side projects since beginning the CDE master's.
 :::
 
 ::: {#project-cards}
