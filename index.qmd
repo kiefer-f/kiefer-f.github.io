@@ -74,10 +74,6 @@ My path through environmental science has rarely been linear, and I suspect it n
 
 ### Since starting the master's {.cards-heading .first}
 
-::: {.cards-lead}
-Coursework, team projects, and side projects since beginning the CDE master's.
-:::
-
 ::: {#project-cards}
 :::
 
@@ -97,7 +93,7 @@ Selected professional, research, and coursework projects. Note that professional
 ## [03]{.sec-num}Experience {#experience-title}
 
 ::: {.lead-text}
-Most recent first. Scroll back through time; the map follows.
+A short summary on my experiences thus far. Feel free to reach out to request a CV with more details!
 :::
 
 ```{=html}
@@ -160,7 +156,7 @@ Most recent first. Scroll back through time; the map follows.
           <span class="mono">Work · Golden, CO</span>
           <h3>Environmental Scientist</h3>
           <p class="tl-org">ERG (Eastern Research Group)</p>
-          <p>Built geospatial workflows, wetland mapping models, water-quality data pipelines, and web mapping tools for public-sector clients. Field monitoring of streams in Colorado and of streams and coastal waters on project trips to Hawaii.</p>
+          <p>Built geospatial workflows, wetland mapping models, water-quality data pipelines, and web mapping tools for public-sector clients; led and supported ecological field monitoring efforts in freshwater and coastal environments.</p>
         </div>
       </div>
     </li>
@@ -179,7 +175,7 @@ Most recent first. Scroll back through time; the map follows.
           <span class="mono">Work · Petersburg, AK</span>
           <h3>Student Trainee, Botany/Forest Ecology</h3>
           <p class="tl-org">U.S. Forest Service, Tongass National Forest</p>
-          <p>Collected forest field data to support remote-sensing calibration and land-cover mapping, and monitored rare plant populations.</p>
+          <p>Collected forest field data to support remote-sensing calibration and land-cover mapping; monitored rare plant populations; researched methodologies for invasive species management.</p>
         </div>
       </div>
     </li>
@@ -210,7 +206,7 @@ Most recent first. Scroll back through time; the map follows.
           <span class="mono">Work · Buffalo, WY</span>
           <h3>Environmental Protection Specialist (Intern)</h3>
           <p class="tl-org">Bureau of Land Management</p>
-          <p>Assessed soils and vegetation at reclaimed oil and gas sites, and used satellite imagery to plan field surveys.</p>
+          <p>Performed compliance monitoring and ecological analysis of reclaimed oil and gas sites in sagebrush ecosystems; drafted regulatory approval and enforcement action documents.</p>
         </div>
       </div>
     </li>
