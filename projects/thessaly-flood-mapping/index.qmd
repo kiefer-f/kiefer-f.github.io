@@ -1,0 +1,103 @@
+---
+title: "Mapping the Storm Daniel floods in Thessaly with Sentinel-1 radar"
+description: "Radar flood mapping of the September 2023 Storm Daniel floods in the Thessaly Region, Greece, using Sentinel-1 imagery in SNAP, compared with the Copernicus Emergency Management Service (CEMS) flood extent."
+date: 2026-12-11
+course: "Advanced Remote Sensing · WS 2026/27"
+categories: [Advanced Remote Sensing, Radar, Floods, Sentinel-1]
+skills: ["SNAP", "Sentinel-1 SAR", "Change detection", "ArcGIS Pro", "Map comparison"]   # tags on the home page card
+period: masters                   # card group on the home page: masters | earlier
+image: thumbnail.jpg
+image-alt: "Satellite map of the Thessaly plain in Greece with flooded farmland in bright blue around Palamas and Karditsa, and a narrower band of flooding running east toward Larissa."
+status: complete
+lightbox: true
+draft: false
+---
+
+<!-- Body text is taken word for word from my Assignment 2 report (Advanced Remote Sensing, 11 Dec 2026),
+     with figure references (e.g. "(Figures A2-A3)") removed. Owner wants report wording, not new text.
+     The full report (PDF/DOCX) stays out of the repo: it carries my matriculation number, and the ePortfolio
+     rules allow excerpts only. fig-*.jpg and thumbnail.jpg are web copies of my own ArcGIS Pro map exports. -->
+
+![Flood extent over the Thessaly Region on 7 September 2023 (with pre-flooding baseline imagery from 26 August 2023). Sentinel-1 VV imagery used with SNAP processing. Map: Kiefer Fallin, December 2026. Contains modified Copernicus Sentinel data (2023); base map: Esri World Imagery.](fig-flood-extent.jpg){fig-alt="Satellite map of the Thessaly plain. Bright blue flooding covers a large area of farmland in the west between Karditsa, Palamas, and Sofades, follows the Pineios River east toward Larissa, and forms patchier areas southeast of Platykampos near the coast."}
+
+## Question
+
+The Thessaly Region, located in central Greece, was chosen as the study area. The region is a major agricultural lowland centered on the Pineios River basin and flanked by the Pindus mountains to the west.
+
+In September of 2023, the region experienced major flooding due to four days of heavy rainfall from Storm Daniel, a Mediterranean cyclone that hit Greece from September 4th through September 7th. The floods had a catastrophic impact on Greece’s agricultural production, with economic losses estimated at approximately 2.5 billion euros; 17 deaths were also attributed to the flooding.[^econ][^deaths]
+
+This study area was chosen for several reasons. First, the Copernicus Emergency Management Service (CEMS) had already mapped the flooding extent, providing a valuable resource for post-processing validation and results comparisons.[^cems] Additionally, unlike several other flooding events that were considered, preliminary investigation indicated that the flooded areas in Thessaly were located away from coasts and steep terrain, leaving inundation to predominantly occupy flat, open areas. It was assumed that such flood patterns would be more readily distinguishable since calm water over flat ground acts as a highly effective specular reflector that directs the radar signal away from the sensor, producing very low backscatter. While alternative satellite products, such as Sentinel-2, could also be used to detect a spectral signature of water, and therefore flood extents, such passive sensors, relying on shorter wavelengths of the electromagnetic spectrum, would be unable to penetrate clouds, should they obscure the area of interest (AOI). Given that flood events are most often caused by heavy rainfall from weather systems, heavy cloud coverage is more likely, making radar particularly suitable for mapping flood extent without waiting for clear skies, during which time the flood extent may change.
+
+## Methods
+
+Four Sentinel-1A Interferometric Wide-swath, Ground Range Detected High-resolution scenes in dual polarization (i.e., VV and VH) were obtained—two from before and two immediately after the storm event. Imagery from 26 August 2023 (pre-storm) and 7 September 2023 (post-storm) was selected, with both coming from ascending relative orbits at around 16:24 UTC, maintaining consistency in viewing geometries between observation dates. The intended area of interest crosses the boundary of two consecutive Sentinel-1 frames, hence why two images were downloaded for each date.
+
+The reference dataset was also downloaded from the CEMS Rapid Mapping activation EMSR692. Specifically, the observed flood extent and AOI polygon were utilized during comparisons. The CEMS mapping products utilized the same post-event image in calculating the flood extent.
+
+The workflow for pre-processing and change detection in SNAP follows the Valencia flood mapping practical with two small deviations: 1) an added slice-assembly step (due to AOI falling on edge of where two scenes meet), and 2) a rectangular subset instead of the vector land/sea mask from an AOI stored as a shapefile.
+
+### SNAP
+
+To begin, “S-1 Slice Assembly” was utilized to join the two consecutive slices from each date into one mosaic. Using the “Subset” function under the “Raster” dropdown, the assembled product for each date was then cropped to a rectangular subset that captured the full extent of the AOI (i.e., where flooding occurred in the agricultural plains). Orbit corrections were applied to both images using “Apply Orbit File” in the “Radar” dropdown in order to update the radar product’s metadata with more accurate satellite positioning information. Both images were radiometrically calibrated via the “Radar” → “Radiometric” → “Calibrate” tool in SNAP with sigma0_VV and sigma0_VH, converting digital numbers (DNs) into standardized backscatter coefficients. Speckle filtering was then applied using the “Radar” → “Speckle Filtering” → “Single Product Speckle Filter” SNAP tool with the Lee Sigma filter in order to reduce noise (i.e., salt-and-pepper effect) from random destructive and constructive interference from elementary scatterers reflected by a cell.
+
+Next, the “DEM-Assisted Coregistration” tool was utilized for the working image product from previous upstream steps alongside the Copernicus 30-meter Global DEM in order to “stack” imagery from both dates onto a common grid. The “Band Maths” tool was then used to calculate the before/after ratio for both polarizations whereby the post-event (7th of September) cell values were divided by the pre-event (26th of August) cell values. The histograms of both ratio products were then inspected in the “Color Manipulation” tab and different visualization thresholds were viewed. A threshold of 0.4 was utilized to calculate flood masks for VV and VH by once again using “Band Maths” and employing the expression of ‘255 \* (“ratio value” \< 0.4)’. To complete SNAP processing steps, the “Range-Doppler Terrain Correction” tool was used for orthorectification, once again with the Copernicus 30-meter Global DEM, and the Coordinate Reference System (CRS) was set to Auto UTM, which became WGS 84 / UTM zone 34N. The finalized flood mask product from both VV and VH polarizations were inspected and the VV mask was exported as a GeoTIFF for downstream processing in ArcGIS Pro.
+
+### ArcGIS Pro
+
+The “Raster Calculator” tool was utilized to restore the imported VV flood mask to binary integers rather than floating point values. Some artifacts were removed using the “Majority Filter” tool with eight neighbors, leaving larger areas unaffected. The “Raster to Polygon” (without simplification) tool converted the VV flood mask into polygons for use in maps and area calculations given that the CEMS EMSR692 flood extent product was also a polygon vector layer.
+
+“Pairwise Intersect” and “Pairwise Erase” tools were utilized to compare areas captured from the SNAP processing workflow and the automated CEMS flood mapping algorithm. “Calculate Geometry” was then used to compute geodesic areas for each layer. The following calculations were used:
+
+a) **Share of CEMS flooding detected** = both / (both + CEMS only)
+b) **Share of SNAP-estimated flooding confirmed by CEMS** = both / (both + SNAP only)
+c) **Agreement** = both / (both + SNAP only + CEMS only)
+
+## Results
+
+The VV flood mask product detected 595.07 km² of flooding on 7 September 2023. Qualitatively, the largest, mostly continuous flood area covers the western portion of the Thessaly Region, between Karditsa, Palamas, and Sofades. A narrower inundation area appears to follow the Pineios River from this area, moving east towards Larissa. Several patches form a second large, but less coherent (relative to the western flooding) flooded area southeast of Platykampos.
+
+| Measure | Value |
+|:--|--:|
+| SNAP workflow flood extent, within CEMS area of interest | 582.11 km² |
+| CEMS EMSR692 flood extent | 521.88 km² |
+| Detected by both | 474.15 km² |
+| Detected by SNAP workflow only | 107.96 km² |
+| Detected by CEMS EMSR692 only | 47.73 km² |
+| Share of CEMS flooding detected by SNAP workflow | 90.9% |
+| Share of SNAP workflow flooding confirmed by CEMS | 81.5% |
+| Agreement | 0.753 |
+
+: Flood extent areas and agreement between SNAP Workflow VV result and CEMS EMSR692 result.
+
+![Comparison of SNAP workflow VV flood mask with the CEMS EMSR692 flood delineation. [1] strip fragment gap from CEMS EMSR692. [2] example of CEMS-only flooding near Techniti Limni Karla. Map: Kiefer Fallin, December 2026. Contains modified Copernicus Sentinel data (2023); flood reference © European Union, Copernicus Emergency Management Service (EMSR692); base map: Esri.](fig-comparison.jpg){fig-alt="Map of the same area on a light gray base. Most flooding is dark blue, meaning both maps found it. Light blue marks areas only this study found, and orange marks areas only CEMS found. Inset 1 zooms in near Palamas, where a straight light-blue strip crosses the flood. Inset 2 zooms in near Lake Karla in the east, where much of the flooding is orange."}
+
+Overlap between the SNAP workflow Sentinel-1 VV flood mask and the CEMS EMSR692 operationally generated flood extent was fairly high. The SNAP workflow captured 90.9% of the CEMS flood area and CEMS confirmed 81.5% of the SNAP flood area. The qualitative inspection of the overlaps, and, similarly, the differences between the two extents, supports the quantitative results. It was noted that the CEMS EMSR692 output had a strip artifact where no flooding was mapped where the two Sentinel-1 scenes were mended together (inset [1]). Generally, the SNAP workflow delineated a greater flooding extent with the primary novel CEMS EMSR692 extent coming from an area close to Techniti Limni Karla (inset [2]).
+
+## Lessons Learned
+
+While carrying out the SNAP workflow, it was hypothesized that the processing could be easily automated via a script; nevertheless, by carrying out each individual step manually, greater knowledge of intermediate steps was developed, demystifying how operationally generated outputs like the CEMS EMSR692 take shape. The mosaic artifact of the EMSR692 product observed in the results section (inset [1]) also indicated that such operational reference products can still contain errors, and thus do not necessarily present a more accurate “ground-truth.”
+
+The flood mapping process also elucidated several interesting spatial patterns that may be considered for both the Thessaly study and flood applications beyond. Notably, in the Thessaly Region, flooding extent was predominantly confined to agricultural fields, likely due to the low-lying nature of these areas. Similarly, flooding extent was negligible in urban village areas interspersed within the agricultural areas. While this may reflect on-the-ground flood conditions (urban areas might be expected to have stormwater infrastructure to reduce flooding relative to crop fields), it could also be hypothesized that the geometric properties of urban areas may complicate the backscatter patterns that inform clear flood mapping via radar techniques when compared to the flat, open areas of crop fields. For example, floodwater between buildings could theoretically create a double bounce (i.e., from the water surface to a built structure, then to the sensor) which would increase backscatter rather than decrease it, complicating the ratio threshold for identification; this hypothesized phenomenon is also described in the literature.[^urban]
+
+In addition to considerations of land cover, in this application, qualitative comparisons between VV and VH flood mask products seemed to indicate that VV polarization provided cleaner delineations of flood areas; however, this does not necessarily mean that the VV polarization was more accurate. Information from several sources suggests mixed results in terms of the relative respective accuracy of VH- or VV-only methods for flood mapping. One study found that VV provided a broader flood detection, but lower overall accuracy.[^vvvh] Other studies suggest that methods that utilize both polarizations may have higher accuracy, providing potential avenues for improving this study in the future.[^roth][^jhydrol]
+
+Overall, it can be seen how free Sentinel-1 data can be used alongside open tools (e.g., SNAP) for rapid, and likely automatable, flood extent processing, which may aid in applications such as damage estimations and targeting immediate relief without requiring cloud-free imagery. Future investigations of flood mapping, however, may benefit greatly from a more defensible thresholding approach, use of both polarizations in the final output, supplementation from high-resolution DEM hydrologic models and related products (e.g., Height Above Nearest Drainage (HAND)), use of optical imagery (if clear days emerge surrounding flooding event), and/or machine learning methods.
+
+## References
+
+- European Space Agency. *Copernicus Sentinel-1* data (2023), via the Copernicus Browser. <https://browser.dataspace.copernicus.eu/>
+- European Space Agency. *SNAP* (Sentinel Application Platform). <https://step.esa.int/main/download/snap-download/>
+- Copernicus Emergency Management Service (2023). *Rapid mapping activation EMSR692.* © European Union. <https://mapping.emergency.copernicus.eu/activations/EMSR692/>
+- Base maps: Esri and its data providers, as credited on each map.
+
+[^econ]: China-CEE Institute (2023, 27 October). Greece economy briefing: The economic impact of the recent devastating floods in Greece. <https://china-cee.eu/2023/10/27/greece-economy-briefing-the-economic-impact-of-the-recent-devastating-floods-in-greece/>
+[^deaths]: ArcGIS Online dashboard. <https://www.arcgis.com/apps/dashboards/758d1746f7e04754b95cbfb6da79669d>
+[^cems]: Copernicus Emergency Management Service, EMSR692. <https://mapping.emergency.copernicus.eu/activations/EMSR692/>
+[^urban]: Soudagar, R., and Bhardwaj, A. (2025). Urban flood extent mapping by integrating SAR intensity and coherence within a Gaussian mixture model framework. *ISPRS Annals of the Photogrammetry, Remote Sensing and Spatial Information Sciences*, X-G-2025, 847–853. <https://doi.org/10.5194/isprs-annals-X-G-2025-847-2025>
+[^vvvh]: Ashilah, H., and Lasminto, U. (2025). Enhancing flood detection in Surabaya: A comparative study of VV and VH polarizations with Sentinel-1 data. *Journal of Civil Engineering*, 40(1), 89. <https://doi.org/10.12962/j20861206.v40i1.7272>
+[^roth]: Roth et al. (2025). *Science of Remote Sensing.* <https://repositum.tuwien.at/bitstream/20.500.12708/213649/1/Roth-2025-Science%20of%20Remote%20Sensing-vor.pdf>
+[^jhydrol]: *Journal of Hydrology* (2024). <https://www.sciencedirect.com/science/article/abs/pii/S0022169424017220>
+
+::: {.back-links}
+[← All projects](../../index.qmd#projects){.text-link}
+:::

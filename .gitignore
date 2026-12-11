@@ -26,3 +26,9 @@ __pycache__/
 # Raw screenshots used only to build card images (tools/project_images.py); only thumbnail.jpg is published
 /projects/erg-wetland-probability/*.png
 /projects/parcel-land-use/hanover_zoning_subset_parcels.png
+
+# Thessaly flood mapping: the full assignment report stays private (matriculation number; ePortfolio rules
+# allow excerpts only). The full-size map exports are sources; the page uses the web copies (fig-*.jpg).
+/projects/thessaly-flood-mapping/Assignment_*
+/projects/thessaly-flood-mapping/raster_flood_extent.jpg
+/projects/thessaly-flood-mapping/flood_extent_comparisons.jpg
