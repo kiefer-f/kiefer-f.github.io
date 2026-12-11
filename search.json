@@ -28,158 +28,39 @@
     "text": "References\n\nBellante et al. (2025). Tongass National Forest Existing Vegetation Data Products (GO-10300-RPT1). USDA Forest Service, Alaska Region. https://usfs.maps.arcgis.com/home/item.html?id=a6cf7ff70d65463a8ef7f040abbe9f70\nUSDA Forest Service, Alaska Region. Tongass National Forest: existing vegetation. https://usfs.hub.arcgis.com/pages/7b54a677d25c44feb5e661018931026e\nUSDA Forest Service. Landscape Change Monitoring System (LCMS). https://apps.fs.usda.gov/lcms-viewer/\nNelson, M. L., Brewer, C. K., and Solem, S. J., eds. (2015). Existing Vegetation Classification, Mapping, and Inventory Technical Guide, Version 2.0. Gen. Tech. Rep. WO-90. USDA Forest Service.\n\n\n← All projects"
   },
   {
-    "objectID": "projects/parcel-land-use/index.html",
-    "href": "projects/parcel-land-use/index.html",
-    "title": "A land use for every parcel",
+    "objectID": "projects/stream-assessment-units/index.html",
+    "href": "projects/stream-assessment-units/index.html",
+    "title": "Splitting a stream network into assessable sub-units",
     "section": "",
     "text": "Kiefer Fallin\n    Menu\n  \n  \n    \n      01About\n      02Projects\n      03Experience\n      04Skills\n      05Contact"
   },
   {
-    "objectID": "projects/parcel-land-use/index.html#overview",
-    "href": "projects/parcel-land-use/index.html#overview",
-    "title": "A land use for every parcel",
+    "objectID": "projects/stream-assessment-units/index.html#overview",
+    "href": "projects/stream-assessment-units/index.html#overview",
+    "title": "Splitting a stream network into assessable sub-units",
     "section": "Overview",
-    "text": "Overview\nA planning project I worked on for regulatory purposes needed one land-use class assigned to every tax parcel across several counties. This sounds simple at first glance, but once you jump into it, you quickly realize that things can get complicated.\nRaw county parcel maps have significantly different levels of quality depending on the responsible authorities. While some are easily accessible online with very few issues, others are littered with topological issues, including overlaps, slivers, duplicate geometries, gaps where rights-of-way are located, and multiple versions of the same area, all with slight differences. Take those issues and multiply them by the discrepancies between native parcel land-use classifications, ancillary zoning layers, and other information on dominant land-use types, and you have a full plate on your hands.\nMy role in this project was making the parcels clean enough to assign, creating an automated methodology to assign land uses based on a tiered approach, and making potential errors in land-use assignment easy to locate and manually correct."
+    "text": "Overview\nWhat makes a river? What makes a lake? These are deceptively simple questions, and, depending on the context they are asked in, they have wildly different answers. In the world of water quality assessment, the way a “river” or “lake” is defined has to be spatially explicit and informed by the factors that impact that stream. You wouldn’t expect the entire Mississippi River to be handled as one assessable unit, right?\nThat means we have to separate these water bodies in a way such that stretches of water are assessed and reported on as a single entity. Doing this manually for each waterbody is hard enough to do at the watershed level—scale it up to counties, states/provinces, or even the national scale, and things get even more difficult. Automated rules can help use existing national vector datasets for streams and lakes to generate these assessment units in a consistent, rule-based manner.\n\n\n\nOne river’s main path, from its mouth to its headwater (cyan), within the stream network of its basin (green). National hydrography data record this structure in “value-added attributes” that make the network navigable. Illustration: USGS."
   },
   {
-    "objectID": "projects/parcel-land-use/index.html#general-methods",
-    "href": "projects/parcel-land-use/index.html#general-methods",
-    "title": "A land use for every parcel",
-    "section": "General methods",
-    "text": "General methods\n\nCleaned each county’s parcels: repaired geometry, removed duplicate shapes, split multipart features, projected everything to one coordinate system, and clipped to the county boundary.\nFilled the gaps with rights-of-way: where a county had no right-of-way layer, I buffered road centerlines to fill the gaps between parcels and labeled them as roads. Each county’s data were different, so each got its own version of the script.\nAutomatically assigned land use based on a tiered sorting of potential sources. The most reliable and detailed sources had a higher priority for assignment, where data were available.\nBuilt a quality-control layer: for every parcel, the share of its area that overlaps each land-use source layer. The first assignment took whichever class covered the most area, which can go wrong when a parcel straddles two sources. With the overlap percentages next to each parcel, the team could scan quickly for assignments likely to be wrong.\nMade it fast enough for large datasets: parallel processing, spatial indexes, and temporary workspaces that clean up after themselves."
-  },
-  {
-    "objectID": "projects/parcel-land-use/index.html#result",
-    "href": "projects/parcel-land-use/index.html#result",
-    "title": "A land use for every parcel",
-    "section": "Result",
-    "text": "Result\nThe project got cleaned, gap-free parcel layers and a quality-control layer for each county, which fed the land-use assignment and its review. Keeping things automated for the most part, with a post-processing manual triage aided heavily by supplementary QA procedures, kept errors traceable and allowed for future scalability in similar applications.\nThe outputs aren’t mine to share, so they aren’t shown here."
-  },
-  {
-    "objectID": "projects/parcel-land-use/index.html#references",
-    "href": "projects/parcel-land-use/index.html#references",
-    "title": "A land use for every parcel",
-    "section": "References",
-    "text": "References\n\nEsri. ArcPy (ArcGIS Pro Python). https://pro.arcgis.com/en/pro-app/latest/arcpy/main/arcgis-pro-arcpy-reference.htm\nCard image: an example of public parcel data, not from this project. Hanover County, Virginia, Parcel Map, https://parcelmap.hanovercounty.gov/; base map: Esri and its data providers.\n\n\n← All projects"
-  },
-  {
-    "objectID": "projects/erg-wetland-probability/index.html",
-    "href": "projects/erg-wetland-probability/index.html",
-    "title": "Finding wetlands the inventory misses",
-    "section": "",
-    "text": "Kiefer Fallin\n    Menu\n  \n  \n    \n      01About\n      02Projects\n      03Experience\n      04Skills\n      05Contact"
-  },
-  {
-    "objectID": "projects/erg-wetland-probability/index.html#overview",
-    "href": "projects/erg-wetland-probability/index.html#overview",
-    "title": "Finding wetlands the inventory misses",
-    "section": "Overview",
-    "text": "Overview\nTo protect something, you typically need to know where it is. National inventories such as the National Wetlands Inventory (NWI) are phenomenal tools to get us part of the way there for wetland protection; however, this paradigm of vectors that classify wetland types can struggle to capture areas that have some but not all characteristics of wetlands. This can lead to an under-inventorying, and thus, less protection of these highly valuable ecological systems.\nThis study sought to investigate an alternative paradigm—a wetland probability raster. By using relevant environmental parameters to build a data product that assesses the likelihood of a wetland in any given cell, rather than a vectorized, yes-no set of polygons, we may be able to provide helpful insights in desktop screening, particularly in capturing cryptic wetlands and transitional zones. The goal was not to replace field delineations, which are still a critical component of wetland inventorying; rather, it sought to provide another valuable information source to strengthen inventory accuracy."
-  },
-  {
-    "objectID": "projects/erg-wetland-probability/index.html#methods",
-    "href": "projects/erg-wetland-probability/index.html#methods",
-    "title": "Finding wetlands the inventory misses",
+    "objectID": "projects/stream-assessment-units/index.html#methods",
+    "href": "projects/stream-assessment-units/index.html#methods",
+    "title": "Splitting a stream network into assessable sub-units",
     "section": "Methods",
-    "text": "Methods\n\nChose and adapted a published framework. I used the Wetland Intrinsic Potential (WIP) tool (see references), a random forest model that runs from ArcGIS Pro and R.\nBuilt the predictor stack:\n\na smoothed, high-resolution lidar elevation model;\nterrain metrics (gradient, curvature, local relief) at several neighborhood sizes;\ndepth-to-water and topographic wetness indices;\nNDVI from aerial imagery, canopy height, and seasonal rainfall.\n\nEvery layer was aligned to one common grid.\nDesigned the training data for wetland and upland areas.\nCompared model configurations by adding and removing predictor groups, and checked the outputs against the source inventories."
+    "text": "Methods\nI cannot cover the full extent of the methods used; however, broadly speaking, the task was accomplished using a stepwise splitting based on topological rules (e.g., confluence nodes, direction of flow, and river main paths) and alignment with other datasets (e.g., dam locations). Splitting and merging lines can be tricky work. The sf package in R provided an adequate foundation for automated spatial operations, but, at times, it lacked the native machinery to accomplish everything, requiring creative, more complex solutions.\n\n\n\n\n\n\nNodes: every flowline runs from one node to the next, so confluences are the nodes that flowlines share.\n\n\n\n\n\n\n\nHydrologic sequence: numbers rise going upstream, so every flowline knows which way the water flows.\n\n\n\n\n\n\n\nDivergences: where flow splits, the main path is coded 1, minor paths 2, and lines outside a split 0.\n\n\n\n\n\nDiagrams of NHDPlus value-added attributes. Illustrations: USGS (public domain).\nThings can get difficult quickly. What happens to a stream network’s attribute values when you split and merge? How does this affect your ability to use those topological relationships to initiate downstream splits and merges? What do you do if the segments that are created are too small to make a reasonable unit?\nThese are all incredibly important (and equally difficult) questions that require substantial critical thinking."
   },
   {
-    "objectID": "projects/erg-wetland-probability/index.html#results",
-    "href": "projects/erg-wetland-probability/index.html#results",
-    "title": "Finding wetlands the inventory misses",
-    "section": "Results",
-    "text": "Results\nThe study produced a continuous wetland-probability surface. Those outputs and their findings aren’t mine to share, so they aren’t shown here."
+    "objectID": "projects/stream-assessment-units/index.html#result",
+    "href": "projects/stream-assessment-units/index.html#result",
+    "title": "Splitting a stream network into assessable sub-units",
+    "section": "Result",
+    "text": "Result\nThe pilot produced draft assessment-unit layers and a documented pipeline that can be rerun step by step. The outputs aren’t mine to share, so they aren’t shown here."
   },
   {
-    "objectID": "projects/erg-wetland-probability/index.html#future-intentions",
-    "href": "projects/erg-wetland-probability/index.html#future-intentions",
-    "title": "Finding wetlands the inventory misses",
-    "section": "Future intentions",
-    "text": "Future intentions\nMapping wetlands is something I would love to explore further as I improve my technical skillset. Applications of radar data for annual inundation patterns, use of Google DeepMind’s AlphaEarth Foundations (early scientific literature reports improvements in accuracy for wetland identification), and exploration of machine learning approaches to improving the approach all seem like potential next steps.\nBeyond this, furthering my domain knowledge in terms of how wetland changes can affect carbon storage and other biogeochemical processes is of great interest to me. Overall, there seems to be far more to explore here."
-  },
-  {
-    "objectID": "projects/erg-wetland-probability/index.html#references",
-    "href": "projects/erg-wetland-probability/index.html#references",
-    "title": "Finding wetlands the inventory misses",
+    "objectID": "projects/stream-assessment-units/index.html#references",
+    "href": "projects/stream-assessment-units/index.html#references",
+    "title": "Splitting a stream network into assessable sub-units",
     "section": "References",
-    "text": "References\n\nHalabisky, M., Miller, D., Stewart, A. J., Yahnke, A., Lorigan, D., Brasel, T., and Moskal, L. M. (2023). The Wetland Intrinsic Potential tool: mapping wetland intrinsic potential through machine learning of multi-scale remote sensing proxies of wetland indicators. Hydrology and Earth System Sciences, 27, 3687–3699. https://doi.org/10.5194/hess-27-3687-2023\nBrown, C. F., Kazmierski, M. R., Pasquarella, V. J., Rucklidge, W. J., Samsikova, M., Zhang, C., Shelhamer, E., et al. (2025). AlphaEarth Foundations: an embedding field model for accurate and efficient global mapping from sparse label data. arXiv, 2507.22291. https://arxiv.org/abs/2507.22291\nU.S. Fish and Wildlife Service. National Wetlands Inventory. https://www.fws.gov/program/national-wetlands-inventory\nU.S. Geological Survey. 3D Elevation Program and NHDPlus High Resolution. https://www.usgs.gov\nUSDA. National Agriculture Imagery Program (NAIP) and NRCS gSSURGO.\nNOAA Office for Coastal Management. C-CAP Land Cover.\nHawaii Climate Data Portal. https://www.hawaii.edu/climate-data-portal/\n\n\n← All projects"
-  },
-  {
-    "objectID": "index.html#about-title",
-    "href": "index.html#about-title",
-    "title": "Kiefer Fallin",
-    "section": "01About me",
-    "text": "01About me\n\nI’m passionate about generating meaningful environmental action by using remote sensing and data science to understand ecosystem dynamics at scale. To pursue this interest, I am currently a fully funded Erasmus Mundus scholar in the Copernicus Master in Digital Earth (GeoData Science / AI for Earth Observation track), bridging my ecological background with modern analytical methods.\nThrough the broad world of environmental science, my path has spanned several scales. I’ve been the guy in the field conducting vegetation and stream surveys; I’ve navigated environmental questions through the rigidity of regulatory frameworks; and I’ve zoomed out, analyzing landscapes through GIS, imagery, and statistical modelling. I believe this mosaic of experience has given me a unique, bottom-up perspective, creating an appreciation for the on-the-ground complexity that shapes large-scale patterns.\nAmidst an increasingly uncertain environmental reality, I want to be someone who reaches across disciplines—using rapidly evolving computational toolkits with the intention, responsibility, and ecological context needed to turn insights into real-world impact."
-  },
-  {
-    "objectID": "index.html#projects-title",
-    "href": "index.html#projects-title",
-    "title": "Kiefer Fallin",
-    "section": "02Projects",
-    "text": "02Projects\n\nSince starting the master’s\n\n\nCDE and other projects are being written up and will appear here soon.\n\nNo matching items\n\n\n\nBefore the master’s\n\nSelected professional, research, and coursework projects. Note that professional work is limited by disclosure restrictions and therefore only covers my general role and methods.\n\n\n\n\n\n\n\n\n\n\n\n\n\nProfessional work · ERG\nFinding wetlands the inventory misses\nA feasibility study: can a random forest model built on terrain, hydrological models, vegetation proxies, and climatological data flag likely wetlands that national inventories leave out?\nRandom forestRArcGIS ProLidar terrain analysisTechnical writing\nView project →\n\n\n\n\n\n\n\n\n\n\n\n\nProfessional work · ERG\nSplitting a stream network into assessable sub-units\nA pilot R workflow that turns a national stream and lake network into the units water-quality programs use to assess and report on their waters, using rule-based splits, complex topologies, and automated checks.\nR (sf)Network analysisHydrographyWorkflow automationQA/QC\nView project →\n\n\n\n\n\n\n\n\n\n\n\n\nProfessional work · ERG\nA land use for every parcel\nAn automated ArcPy workflow that cleaned county tax-parcel maps, filled their gaps with road rights-of-way, and built quality-control layers to catch likely errors in land-use assignment.\nPython (ArcPy)ArcGIS ProTopology cleaningParallel processingQA/QC\nView project →\n\n\n\n\n\n\n\n\n\n\n\n\nAdvanced GIS · University of Virginia\nHabitat suitability analysis of the endangered Carolina northern flying squirrel\nA GIS weighted-overlay model of habitat suitability for an endangered squirrel across Virginia, North Carolina, and Tennessee, compared with today’s protected areas.\nArcGIS ProModelBuilderWeighted overlayRaster analysisCartography\nView project →\n\n\n\n\n\n\n\n\n\n\n\n\nUndergraduate research · University of Virginia\nMicrometeorology and heat flux in USA's northernmost town\nFor two years during my undergraduate studies at the University of Virginia, I served as an Undergraduate Research Assistant, supporting a PhD candidate's research on how built and natural environments interact in Utqiagvik, Alaska.\nRData pipelinesPCALinear mixed modelsLandsat LST\nView project →\n\n\n\n\n\n\n\n\n\n\n\n\nField work · U.S. Forest Service\nGround data validation for a forest-wide vegetation map\nField vegetation surveys in Southeast Alaska for the Tongass National Forest Existing Vegetation map—understanding how a land-cover map looks from the ground it was trained on.\nVegetation surveysSpecies cover estimatesEcotype classificationGround truthing\nView project →\n\n\n\n\n\n\nNo matching items"
-  },
-  {
-    "objectID": "index.html#experience-title",
-    "href": "index.html#experience-title",
-    "title": "Kiefer Fallin",
-    "section": "03Experience",
-    "text": "03Experience\n\nA short summary on my experiences thus far. Feel free to reach out to request a CV with more details!\n\n\n  \n    \n      \n        \n        \n        \n        \n      \n      Base map: Natural Earth (public domain)\n    \n    \n    \n  \n\n  \n    \n    \n      2027 – 2028 · Planned\n      \n        \n          Education · Vannes, France\n          Copernicus Master in Digital Earth, Year 2\n          Université Bretagne Sud\n          GeoData Science / AI for Earth Observation track: machine learning and deep learning for EO, big data, and the master's thesis. MSc expected September 2028.\n        \n      \n    \n\n    \n      2026 – 2027 · Now\n      \n        \n          Education · Salzburg, Austria\n          Copernicus Master in Digital Earth, Year 1\n          University of Salzburg\n          Remote sensing, object-based image analysis, spatio-temporal analytics, Python for Earth observation, and machine learning.\n        \n      \n    \n\n    \n      Aug 2024 – Aug 2026\n      \n        \n          \n          \n          \n          \n          \n        \n        \n          Work · Golden, CO\n          Environmental Scientist\n          ERG (Eastern Research Group)\n          Built geospatial workflows, wetland mapping models, water-quality data pipelines, and web mapping tools for public-sector clients; led and supported ecological field monitoring efforts in freshwater and coastal environments.\n        \n      \n    \n\n    \n      Summer 2023\n      \n        \n          \n          \n          \n          \n        \n        \n          Work · Petersburg, AK\n          Student Trainee, Botany/Forest Ecology\n          U.S. Forest Service, Tongass National Forest\n          Collected forest field data to support remote-sensing calibration and land-cover mapping; monitored rare plant populations; researched methodologies for invasive species management.\n        \n      \n    \n\n    \n      Aug 2022 – Jul 2024\n      \n        \n          Research · University of Virginia\n          Undergraduate Research Assistant\n          Department of Environmental Sciences\n          Evaluated satellite land surface temperature products and modeled the drivers of ground-temperature variability in Utqiagvik, Alaska.\n        \n      \n    \n\n    \n      Summer 2022\n      \n        \n          \n          \n          \n        \n        \n          Work · Buffalo, WY\n          Environmental Protection Specialist (Intern)\n          Bureau of Land Management\n          Performed compliance monitoring and ecological analysis of reclaimed oil and gas sites in sagebrush ecosystems; drafted regulatory approval and enforcement action documents.\n        \n      \n    \n\n    \n      Aug 2020 – May 2024\n      \n        \n          \n          \n        \n        \n          Education · Charlottesville, VA\n          B.A., Environmental Sciences and Environmental Thought & Practice\n          University of Virginia\n          Double major with a concentration in Environmental and Biological Conservation. Graduated with Distinction."
-  },
-  {
-    "objectID": "index.html#skills-title",
-    "href": "index.html#skills-title",
-    "title": "Kiefer Fallin",
-    "section": "04Skills",
-    "text": "04Skills\n\n\n01\n\nRemote sensing\n\nESA SNAP\nENVI\neCognition\nGoogle Earth Engine\nLiDAR and DEM processing\nLand surface temperature products\nLand-cover analysis\n\n\n\n\n02\n\nGeospatial\n\nArcGIS Pro (ArcPy)\nQGIS\nPostGIS\nEsri Experience Builder\nArcGIS Survey123\n\n\n\n\n03\n\nProgramming and data\n\nR\nPython\nSQL (PostgreSQL)\nGit/GitHub\nJupyter\nPower BI\n\n\n\n\n04\n\nModeling and statistics\n\nRandom forest classification\nPrincipal component analysis\nLinear mixed-effects models\nAgent-based modeling (GAMA)\n\n\n\n\n05\n\nField methods\n\nWater, sediment, and benthic macroinvertebrate sampling\nSoil and vegetation assessment\nForest and surface-water ecology\nGPS/georeferencing"
-  },
-  {
-    "objectID": "index.html#contact-title",
-    "href": "index.html#contact-title",
-    "title": "Kiefer Fallin",
-    "section": "05Contact",
-    "text": "05Contact\n\n\nSend me a message with the form, and I’ll reply by email.\n\nLinkedIn GitHub\n\n\nCV available on request.\n\n\n\n  \n  \n  \n  \n  \n  \n    Name\n    Email\n  \n  Message\n  Send message →"
-  },
-  {
-    "objectID": "projects/arctic-urban-heat/index.html",
-    "href": "projects/arctic-urban-heat/index.html",
-    "title": "Micrometeorology and heat flux in USA’s northernmost town",
-    "section": "",
-    "text": "Kiefer Fallin\n    Menu\n  \n  \n    \n      01About\n      02Projects\n      03Experience\n      04Skills\n      05Contact"
-  },
-  {
-    "objectID": "projects/arctic-urban-heat/index.html#the-research",
-    "href": "projects/arctic-urban-heat/index.html#the-research",
-    "title": "Micrometeorology and heat flux in USA’s northernmost town",
-    "section": "The research",
-    "text": "The research\nUtqiagvik, on Alaska’s Arctic coast, is a town built on permafrost. The PhD research I supported asked how its buildings, roads, and gravel pads changed the local climate and the ground beneath them. Data came predominantly from a daisy-chained sensor array, including variables such as solar irradiance, ground temperature at varying depths, volumetric water content at varying depths, air temperature, wind speed, and wind direction."
-  },
-  {
-    "objectID": "projects/arctic-urban-heat/index.html#my-role",
-    "href": "projects/arctic-urban-heat/index.html#my-role",
-    "title": "Micrometeorology and heat flux in USA’s northernmost town",
-    "section": "My role",
-    "text": "My role\nMy contributions started as simple, specific R-based visualization and data analysis tasks and progressed into assistance with more exploratory aspects of the research. Some things I did included:\n\nBuilding R pipelines that cleaned, aligned, and aggregated records from many stations and depths.\nMaking figures for exploring the data, such as ground-temperature series by station and depth, and wind roses.\nExploring statistical approaches that were new to me, including principal component analysis and linear mixed models, to see which variables move together.\nReviewing literature on Arctic urban heat islands and permafrost.\n\n\n\n\n\n\n\nPrincipal component analysis of daily averages: how solar radiation, wind speed and direction, air and ground temperature, and soil moisture load on the first two components.\n\n\n\n\n\n\n\nWind rose: how often the wind blew from each direction, by speed class.\n\n\n\n\n\n\n\n\nSpring 2023 daily ground temperatures at five depths, one line per station."
-  },
-  {
-    "objectID": "projects/arctic-urban-heat/index.html#could-satellites-supplement-in-situ-sensor-arrays",
-    "href": "projects/arctic-urban-heat/index.html#could-satellites-supplement-in-situ-sensor-arrays",
-    "title": "Micrometeorology and heat flux in USA’s northernmost town",
-    "section": "Could satellites supplement in-situ sensor arrays?",
-    "text": "Could satellites supplement in-situ sensor arrays?\nWhile the sensor array provided high accuracy and high temporal frequency of observations, I wanted to explore how satellite products could be used to supplement this data.\n\n\n\nLand surface temperature from Landsat on 20 July 2023 (bottom), with a street map of the same area for comparison (top; Google Maps). The built-up areas of Utqiagvik and Browerville are among the warmest surfaces, and the airport shows up clearly; lakes, the creek, and the sea are much cooler.\n\n\nFor land surface temperatures, Landsat data could actually provide some valuable insights into hot spots and relative temperature differences when compared with surrounding tundra (the sensor array also had tundra controls); however, given how far north this region is, once the polar night came in for the colder seasons, Landsat, a passive sensor, stopped covering the area. The literature suggested that the heat islands would be strongest during winter months (due to large amounts of building heat relative to extremely low outside temperatures), making the lack of observations during this time of year quite unfortunate in this application. I tried looking into MODIS and VIIRS, which may have had observations in the Arctic at night, but the pixels became too coarse for a town of Utqiagvik’s size, making them less viable. I was still happy I looked into it.\nIn the future, it would be interesting to see how other satellite product proxies could supplement other variables measured by the sensors, such as solar irradiance and volumetric water content. Uneven land subsidence may also have some intriguing avenues through satellite analysis. The link between aerial remote sensing and in situ measurements has always been something that interests me—getting a better understanding of how they can be used in tandem to strengthen modeling approaches is something I would love to explore in a future project."
-  },
-  {
-    "objectID": "projects/arctic-urban-heat/index.html#a-side-project-how-does-wind-impact-heat-islands-at-depth",
-    "href": "projects/arctic-urban-heat/index.html#a-side-project-how-does-wind-impact-heat-islands-at-depth",
-    "title": "Micrometeorology and heat flux in USA’s northernmost town",
-    "section": "A side project: How does wind impact heat islands at depth?",
-    "text": "A side project: How does wind impact heat islands at depth?\nFor a class, I ran my own short exploratory analysis of the sensor data, separate from the research work. According to the literature, heat islands are strongest in calm (i.e., not so windy) winter weather (Hinkel and Nelson, 2007). Previous studies largely focused on surface temperatures in quantifying this pattern. With access to data from a sensor array that had depths going from 10 to 90 cm, I set off to explore how this dynamic worked at varying soil depths.\nThe question focused on a simple concept. Winter urban heat islands in small Arctic towns form largely due to internal building heat (e.g., natural gas heating) and the intensity of the cold outside. Wind helps dissipate these heat disparities via mixing. The wind affects the surface temperatures, which affects the upper soil temperatures, and so on, meaning we should see a decrease in the impact of wind on heat islands as we go deeper in the soil.\n\n\n\nThe poster: weekly UHIM by depth (left), daily UHIM against wind speed (top right), and mean UHIM by depth and wind speed (bottom right). Select it to enlarge.\n\n\nOpen the full-size poster (JPG)\n\nMethod: I calculated the heat island magnitude (UHIM = Turban − Trural) at each depth from June 2022 to November 2023, sorted days into wind-speed bins, and compared the bins.\nResults:\n\nThe heat island was strongest in winter weeks at 10 cm.\nStronger winds lowered it at every depth except 10 cm.\nAt the deepest sensors, the rural ground stayed warmer than the town for most of the year."
-  },
-  {
-    "objectID": "projects/arctic-urban-heat/index.html#references",
-    "href": "projects/arctic-urban-heat/index.html#references",
-    "title": "Micrometeorology and heat flux in USA’s northernmost town",
-    "section": "References",
-    "text": "References\n\nHinkel, K. M., and Nelson, F. E. (2007). Anthropogenic heat island at Barrow, Alaska, during winter: 2001–2005. Journal of Geophysical Research: Atmospheres, 112(D6).\nShaban, M., Nelson, M., Cho, L., Charoonsophonsak, C., Davis, G., Douglas, T., … and Epstein, H. E. (2022). Assessing micrometeorological differences related to the built environment in Utqiagvik, Alaska. AGU Fall Meeting Abstracts, GC55K-0346.\nU.S. Geological Survey. Landsat thermal data. https://www.usgs.gov/landsat-missions\nStreet map: Google Maps.\n\n\n← All projects"
+    "text": "References\n\nU.S. Geological Survey. NHDPlus High Resolution. https://www.usgs.gov/national-hydrography/nhdplus-high-resolution\nU.S. Geological Survey. Value-Added Attributes (VAAs). https://www.usgs.gov/national-hydrography/value-added-attributes-vaas. Source of the card image and the figures on this page (USGS, public domain; the stream-level map is credited to Alan Rea, USGS).\nPebesma, E. (2018). Simple Features for R: standardized support for spatial vector data. The R Journal, 10(1), 439–446. https://doi.org/10.32614/RJ-2018-009\n\n\n← All projects"
   },
   {
     "objectID": "projects/flying-squirrel-habitat/index.html",
@@ -224,38 +105,206 @@
     "text": "References\n\nU.S. Geological Survey (2012). 100-meter elevation of the conterminous United States. Via Stanford EarthWorks.\nUSDA Forest Service FIA and GTAC (2008). Forest type mapping.\nRuefenacht et al. (2015). NLCD tree canopy cover.\nPotapov et al. (2020). Global forest canopy height from GEDI and Landsat. Remote Sensing of Environment, 112165.\nUNEP-WCMC and IUCN (2024). Protected Planet: The World Database on Protected Areas (WDPA), April 2024.\nBase maps: Esri and its data providers, as credited on each map.\n\n\n← All projects"
   },
   {
-    "objectID": "projects/stream-assessment-units/index.html",
-    "href": "projects/stream-assessment-units/index.html",
-    "title": "Splitting a stream network into assessable sub-units",
+    "objectID": "projects/arctic-urban-heat/index.html",
+    "href": "projects/arctic-urban-heat/index.html",
+    "title": "Micrometeorology and heat flux in USA’s northernmost town",
     "section": "",
     "text": "Kiefer Fallin\n    Menu\n  \n  \n    \n      01About\n      02Projects\n      03Experience\n      04Skills\n      05Contact"
   },
   {
-    "objectID": "projects/stream-assessment-units/index.html#overview",
-    "href": "projects/stream-assessment-units/index.html#overview",
-    "title": "Splitting a stream network into assessable sub-units",
-    "section": "Overview",
-    "text": "Overview\nWhat makes a river? What makes a lake? These are deceptively simple questions, and, depending on the context they are asked in, they have wildly different answers. In the world of water quality assessment, the way a “river” or “lake” is defined has to be spatially explicit and informed by the factors that impact that stream. You wouldn’t expect the entire Mississippi River to be handled as one assessable unit, right?\nThat means we have to separate these water bodies in a way such that stretches of water are assessed and reported on as a single entity. Doing this manually for each waterbody is hard enough to do at the watershed level—scale it up to counties, states/provinces, or even the national scale, and things get even more difficult. Automated rules can help use existing national vector datasets for streams and lakes to generate these assessment units in a consistent, rule-based manner.\n\n\n\nOne river’s main path, from its mouth to its headwater (cyan), within the stream network of its basin (green). National hydrography data record this structure in “value-added attributes” that make the network navigable. Illustration: USGS."
+    "objectID": "projects/arctic-urban-heat/index.html#the-research",
+    "href": "projects/arctic-urban-heat/index.html#the-research",
+    "title": "Micrometeorology and heat flux in USA’s northernmost town",
+    "section": "The research",
+    "text": "The research\nUtqiagvik, on Alaska’s Arctic coast, is a town built on permafrost. The PhD research I supported asked how its buildings, roads, and gravel pads changed the local climate and the ground beneath them. Data came predominantly from a daisy-chained sensor array, including variables such as solar irradiance, ground temperature at varying depths, volumetric water content at varying depths, air temperature, wind speed, and wind direction."
   },
   {
-    "objectID": "projects/stream-assessment-units/index.html#methods",
-    "href": "projects/stream-assessment-units/index.html#methods",
-    "title": "Splitting a stream network into assessable sub-units",
-    "section": "Methods",
-    "text": "Methods\nI cannot cover the full extent of the methods used; however, broadly speaking, the task was accomplished using a stepwise splitting based on topological rules (e.g., confluence nodes, direction of flow, and river main paths) and alignment with other datasets (e.g., dam locations). Splitting and merging lines can be tricky work. The sf package in R provided an adequate foundation for automated spatial operations, but, at times, it lacked the native machinery to accomplish everything, requiring creative, more complex solutions.\n\n\n\n\n\n\nNodes: every flowline runs from one node to the next, so confluences are the nodes that flowlines share.\n\n\n\n\n\n\n\nHydrologic sequence: numbers rise going upstream, so every flowline knows which way the water flows.\n\n\n\n\n\n\n\nDivergences: where flow splits, the main path is coded 1, minor paths 2, and lines outside a split 0.\n\n\n\n\n\nDiagrams of NHDPlus value-added attributes. Illustrations: USGS (public domain).\nThings can get difficult quickly. What happens to a stream network’s attribute values when you split and merge? How does this affect your ability to use those topological relationships to initiate downstream splits and merges? What do you do if the segments that are created are too small to make a reasonable unit?\nThese are all incredibly important (and equally difficult) questions that require substantial critical thinking."
+    "objectID": "projects/arctic-urban-heat/index.html#my-role",
+    "href": "projects/arctic-urban-heat/index.html#my-role",
+    "title": "Micrometeorology and heat flux in USA’s northernmost town",
+    "section": "My role",
+    "text": "My role\nMy contributions started as simple, specific R-based visualization and data analysis tasks and progressed into assistance with more exploratory aspects of the research. Some things I did included:\n\nBuilding R pipelines that cleaned, aligned, and aggregated records from many stations and depths.\nMaking figures for exploring the data, such as ground-temperature series by station and depth, and wind roses.\nExploring statistical approaches that were new to me, including principal component analysis and linear mixed models, to see which variables move together.\nReviewing literature on Arctic urban heat islands and permafrost.\n\n\n\n\n\n\n\nPrincipal component analysis of daily averages: how solar radiation, wind speed and direction, air and ground temperature, and soil moisture load on the first two components.\n\n\n\n\n\n\n\nWind rose: how often the wind blew from each direction, by speed class.\n\n\n\n\n\n\n\n\nSpring 2023 daily ground temperatures at five depths, one line per station."
   },
   {
-    "objectID": "projects/stream-assessment-units/index.html#result",
-    "href": "projects/stream-assessment-units/index.html#result",
-    "title": "Splitting a stream network into assessable sub-units",
-    "section": "Result",
-    "text": "Result\nThe pilot produced draft assessment-unit layers and a documented pipeline that can be rerun step by step. The outputs aren’t mine to share, so they aren’t shown here."
+    "objectID": "projects/arctic-urban-heat/index.html#could-satellites-supplement-in-situ-sensor-arrays",
+    "href": "projects/arctic-urban-heat/index.html#could-satellites-supplement-in-situ-sensor-arrays",
+    "title": "Micrometeorology and heat flux in USA’s northernmost town",
+    "section": "Could satellites supplement in-situ sensor arrays?",
+    "text": "Could satellites supplement in-situ sensor arrays?\nWhile the sensor array provided high accuracy and high temporal frequency of observations, I wanted to explore how satellite products could be used to supplement this data.\n\n\n\nLand surface temperature from Landsat on 20 July 2023 (bottom), with a street map of the same area for comparison (top; Google Maps). The built-up areas of Utqiagvik and Browerville are among the warmest surfaces, and the airport shows up clearly; lakes, the creek, and the sea are much cooler.\n\n\nFor land surface temperatures, Landsat data could actually provide some valuable insights into hot spots and relative temperature differences when compared with surrounding tundra (the sensor array also had tundra controls); however, given how far north this region is, once the polar night came in for the colder seasons, Landsat, a passive sensor, stopped covering the area. The literature suggested that the heat islands would be strongest during winter months (due to large amounts of building heat relative to extremely low outside temperatures), making the lack of observations during this time of year quite unfortunate in this application. I tried looking into MODIS and VIIRS, which may have had observations in the Arctic at night, but the pixels became too coarse for a town of Utqiagvik’s size, making them less viable. I was still happy I looked into it.\nIn the future, it would be interesting to see how other satellite product proxies could supplement other variables measured by the sensors, such as solar irradiance and volumetric water content. Uneven land subsidence may also have some intriguing avenues through satellite analysis. The link between aerial remote sensing and in situ measurements has always been something that interests me—getting a better understanding of how they can be used in tandem to strengthen modeling approaches is something I would love to explore in a future project."
   },
   {
-    "objectID": "projects/stream-assessment-units/index.html#references",
-    "href": "projects/stream-assessment-units/index.html#references",
-    "title": "Splitting a stream network into assessable sub-units",
+    "objectID": "projects/arctic-urban-heat/index.html#a-side-project-how-does-wind-impact-heat-islands-at-depth",
+    "href": "projects/arctic-urban-heat/index.html#a-side-project-how-does-wind-impact-heat-islands-at-depth",
+    "title": "Micrometeorology and heat flux in USA’s northernmost town",
+    "section": "A side project: How does wind impact heat islands at depth?",
+    "text": "A side project: How does wind impact heat islands at depth?\nFor a class, I ran my own short exploratory analysis of the sensor data, separate from the research work. According to the literature, heat islands are strongest in calm (i.e., not so windy) winter weather (Hinkel and Nelson, 2007). Previous studies largely focused on surface temperatures in quantifying this pattern. With access to data from a sensor array that had depths going from 10 to 90 cm, I set off to explore how this dynamic worked at varying soil depths.\nThe question focused on a simple concept. Winter urban heat islands in small Arctic towns form largely due to internal building heat (e.g., natural gas heating) and the intensity of the cold outside. Wind helps dissipate these heat disparities via mixing. The wind affects the surface temperatures, which affects the upper soil temperatures, and so on, meaning we should see a decrease in the impact of wind on heat islands as we go deeper in the soil.\n\n\n\nThe poster: weekly UHIM by depth (left), daily UHIM against wind speed (top right), and mean UHIM by depth and wind speed (bottom right). Select it to enlarge.\n\n\nOpen the full-size poster (JPG)\n\nMethod: I calculated the heat island magnitude (UHIM = Turban − Trural) at each depth from June 2022 to November 2023, sorted days into wind-speed bins, and compared the bins.\nResults:\n\nThe heat island was strongest in winter weeks at 10 cm.\nStronger winds lowered it at every depth except 10 cm.\nAt the deepest sensors, the rural ground stayed warmer than the town for most of the year."
+  },
+  {
+    "objectID": "projects/arctic-urban-heat/index.html#references",
+    "href": "projects/arctic-urban-heat/index.html#references",
+    "title": "Micrometeorology and heat flux in USA’s northernmost town",
     "section": "References",
-    "text": "References\n\nU.S. Geological Survey. NHDPlus High Resolution. https://www.usgs.gov/national-hydrography/nhdplus-high-resolution\nU.S. Geological Survey. Value-Added Attributes (VAAs). https://www.usgs.gov/national-hydrography/value-added-attributes-vaas. Source of the card image and the figures on this page (USGS, public domain; the stream-level map is credited to Alan Rea, USGS).\nPebesma, E. (2018). Simple Features for R: standardized support for spatial vector data. The R Journal, 10(1), 439–446. https://doi.org/10.32614/RJ-2018-009\n\n\n← All projects"
+    "text": "References\n\nHinkel, K. M., and Nelson, F. E. (2007). Anthropogenic heat island at Barrow, Alaska, during winter: 2001–2005. Journal of Geophysical Research: Atmospheres, 112(D6).\nShaban, M., Nelson, M., Cho, L., Charoonsophonsak, C., Davis, G., Douglas, T., … and Epstein, H. E. (2022). Assessing micrometeorological differences related to the built environment in Utqiagvik, Alaska. AGU Fall Meeting Abstracts, GC55K-0346.\nU.S. Geological Survey. Landsat thermal data. https://www.usgs.gov/landsat-missions\nStreet map: Google Maps.\n\n\n← All projects"
+  },
+  {
+    "objectID": "index.html#about-title",
+    "href": "index.html#about-title",
+    "title": "Kiefer Fallin",
+    "section": "01About me",
+    "text": "01About me\n\nI’m passionate about generating meaningful environmental action by using remote sensing and data science to understand ecosystem dynamics at scale. To pursue this interest, I am currently a fully funded Erasmus Mundus scholar in the Copernicus Master in Digital Earth (GeoData Science / AI for Earth Observation track), bridging my ecological background with modern analytical methods.\nThrough the broad world of environmental science, my path has spanned several scales. I’ve been the guy in the field conducting vegetation and stream surveys; I’ve navigated environmental questions through the rigidity of regulatory frameworks; and I’ve zoomed out, analyzing landscapes through GIS, imagery, and statistical modelling. I believe this mosaic of experience has given me a unique, bottom-up perspective, creating an appreciation for the on-the-ground complexity that shapes large-scale patterns.\nAmidst an increasingly uncertain environmental reality, I want to be someone who reaches across disciplines—using rapidly evolving computational toolkits with the intention, responsibility, and ecological context needed to turn insights into real-world impact."
+  },
+  {
+    "objectID": "index.html#projects-title",
+    "href": "index.html#projects-title",
+    "title": "Kiefer Fallin",
+    "section": "02Projects",
+    "text": "02Projects\n\nSince starting the master’s\n\n\n\n\n\n\n\n\n\n\n\n\nAdvanced Remote Sensing · WS 2026/27\nMapping the Storm Daniel floods in Thessaly with Sentinel-1 radar\nRadar flood mapping of the September 2023 Storm Daniel floods in the Thessaly Region, Greece, using Sentinel-1 imagery in SNAP, compared with the Copernicus Emergency Management Service (CEMS) flood extent.\nSNAPSentinel-1 SARChange detectionArcGIS ProMap comparison\nView project →\n\n\n\n\n\n\nNo matching items\n\n\n\nBefore the master’s\n\nSelected professional, research, and coursework projects. Note that professional work is limited by disclosure restrictions and therefore only covers my general role and methods.\n\n\n\n\n\n\n\n\n\n\n\n\n\nProfessional work · ERG\nFinding wetlands the inventory misses\nA feasibility study: can a random forest model built on terrain, hydrological models, vegetation proxies, and climatological data flag likely wetlands that national inventories leave out?\nRandom forestRArcGIS ProLidar terrain analysisTechnical writing\nView project →\n\n\n\n\n\n\n\n\n\n\n\n\nProfessional work · ERG\nSplitting a stream network into assessable sub-units\nA pilot R workflow that turns a national stream and lake network into the units water-quality programs use to assess and report on their waters, using rule-based splits, complex topologies, and automated checks.\nR (sf)Network analysisHydrographyWorkflow automationQA/QC\nView project →\n\n\n\n\n\n\n\n\n\n\n\n\nProfessional work · ERG\nA land use for every parcel\nAn automated ArcPy workflow that cleaned county tax-parcel maps, filled their gaps with road rights-of-way, and built quality-control layers to catch likely errors in land-use assignment.\nPython (ArcPy)ArcGIS ProTopology cleaningParallel processingQA/QC\nView project →\n\n\n\n\n\n\n\n\n\n\n\n\nAdvanced GIS · University of Virginia\nHabitat suitability analysis of the endangered Carolina northern flying squirrel\nA GIS weighted-overlay model of habitat suitability for an endangered squirrel across Virginia, North Carolina, and Tennessee, compared with today’s protected areas.\nArcGIS ProModelBuilderWeighted overlayRaster analysisCartography\nView project →\n\n\n\n\n\n\n\n\n\n\n\n\nUndergraduate research · University of Virginia\nMicrometeorology and heat flux in USA's northernmost town\nFor two years during my undergraduate studies at the University of Virginia, I served as an Undergraduate Research Assistant, supporting a PhD candidate's research on how built and natural environments interact in Utqiagvik, Alaska.\nRData pipelinesPCALinear mixed modelsLandsat LST\nView project →\n\n\n\n\n\n\n\n\n\n\n\n\nField work · U.S. Forest Service\nGround data validation for a forest-wide vegetation map\nField vegetation surveys in Southeast Alaska for the Tongass National Forest Existing Vegetation map—understanding how a land-cover map looks from the ground it was trained on.\nVegetation surveysSpecies cover estimatesEcotype classificationGround truthing\nView project →\n\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "index.html#experience-title",
+    "href": "index.html#experience-title",
+    "title": "Kiefer Fallin",
+    "section": "03Experience",
+    "text": "03Experience\n\nA short summary on my experiences thus far. Feel free to reach out to request a CV with more details!\n\n\n  \n    \n      \n        \n        \n        \n        \n      \n      Base map: Natural Earth (public domain)\n    \n    \n    \n  \n\n  \n    \n    \n      2027 – 2028 · Planned\n      \n        \n          Education · Vannes, France\n          Copernicus Master in Digital Earth, Year 2\n          Université Bretagne Sud\n          GeoData Science / AI for Earth Observation track: machine learning and deep learning for EO, big data, and the master's thesis. MSc expected September 2028.\n        \n      \n    \n\n    \n      2026 – 2027 · Now\n      \n        \n          Education · Salzburg, Austria\n          Copernicus Master in Digital Earth, Year 1\n          University of Salzburg\n          Remote sensing, object-based image analysis, spatio-temporal analytics, Python for Earth observation, and machine learning.\n        \n      \n    \n\n    \n      Aug 2024 – Aug 2026\n      \n        \n          \n          \n          \n          \n          \n        \n        \n          Work · Golden, CO\n          Environmental Scientist\n          ERG (Eastern Research Group)\n          Built geospatial workflows, wetland mapping models, water-quality data pipelines, and web mapping tools for public-sector clients; led and supported ecological field monitoring efforts in freshwater and coastal environments.\n        \n      \n    \n\n    \n      Summer 2023\n      \n        \n          \n          \n          \n          \n        \n        \n          Work · Petersburg, AK\n          Student Trainee, Botany/Forest Ecology\n          U.S. Forest Service, Tongass National Forest\n          Collected forest field data to support remote-sensing calibration and land-cover mapping; monitored rare plant populations; researched methodologies for invasive species management.\n        \n      \n    \n\n    \n      Aug 2022 – Jul 2024\n      \n        \n          Research · University of Virginia\n          Undergraduate Research Assistant\n          Department of Environmental Sciences\n          Evaluated satellite land surface temperature products and modeled the drivers of ground-temperature variability in Utqiagvik, Alaska.\n        \n      \n    \n\n    \n      Summer 2022\n      \n        \n          \n          \n          \n        \n        \n          Work · Buffalo, WY\n          Environmental Protection Specialist (Intern)\n          Bureau of Land Management\n          Performed compliance monitoring and ecological analysis of reclaimed oil and gas sites in sagebrush ecosystems; drafted regulatory approval and enforcement action documents.\n        \n      \n    \n\n    \n      Aug 2020 – May 2024\n      \n        \n          \n          \n        \n        \n          Education · Charlottesville, VA\n          B.A., Environmental Sciences and Environmental Thought & Practice\n          University of Virginia\n          Double major with a concentration in Environmental and Biological Conservation. Graduated with Distinction."
+  },
+  {
+    "objectID": "index.html#skills-title",
+    "href": "index.html#skills-title",
+    "title": "Kiefer Fallin",
+    "section": "04Skills",
+    "text": "04Skills\n\n\n01\n\nRemote sensing\n\nESA SNAP\nENVI\neCognition\nGoogle Earth Engine\nLiDAR and DEM processing\nLand surface temperature products\nLand-cover analysis\n\n\n\n\n02\n\nGeospatial\n\nArcGIS Pro (ArcPy)\nQGIS\nPostGIS\nEsri Experience Builder\nArcGIS Survey123\n\n\n\n\n03\n\nProgramming and data\n\nR\nPython\nSQL (PostgreSQL)\nGit/GitHub\nJupyter\nPower BI\n\n\n\n\n04\n\nModeling and statistics\n\nRandom forest classification\nPrincipal component analysis\nLinear mixed-effects models\nAgent-based modeling (GAMA)\n\n\n\n\n05\n\nField methods\n\nWater, sediment, and benthic macroinvertebrate sampling\nSoil and vegetation assessment\nForest and surface-water ecology\nGPS/georeferencing"
+  },
+  {
+    "objectID": "index.html#contact-title",
+    "href": "index.html#contact-title",
+    "title": "Kiefer Fallin",
+    "section": "05Contact",
+    "text": "05Contact\n\n\nSend me a message with the form, and I’ll reply by email.\n\nLinkedIn GitHub\n\n\nCV available on request.\n\n\n\n  \n  \n  \n  \n  \n  \n    Name\n    Email\n  \n  Message\n  Send message →"
+  },
+  {
+    "objectID": "projects/erg-wetland-probability/index.html",
+    "href": "projects/erg-wetland-probability/index.html",
+    "title": "Finding wetlands the inventory misses",
+    "section": "",
+    "text": "Kiefer Fallin\n    Menu\n  \n  \n    \n      01About\n      02Projects\n      03Experience\n      04Skills\n      05Contact"
+  },
+  {
+    "objectID": "projects/erg-wetland-probability/index.html#overview",
+    "href": "projects/erg-wetland-probability/index.html#overview",
+    "title": "Finding wetlands the inventory misses",
+    "section": "Overview",
+    "text": "Overview\nTo protect something, you typically need to know where it is. National inventories such as the National Wetlands Inventory (NWI) are phenomenal tools to get us part of the way there for wetland protection; however, this paradigm of vectors that classify wetland types can struggle to capture areas that have some but not all characteristics of wetlands. This can lead to an under-inventorying, and thus, less protection of these highly valuable ecological systems.\nThis study sought to investigate an alternative paradigm—a wetland probability raster. By using relevant environmental parameters to build a data product that assesses the likelihood of a wetland in any given cell, rather than a vectorized, yes-no set of polygons, we may be able to provide helpful insights in desktop screening, particularly in capturing cryptic wetlands and transitional zones. The goal was not to replace field delineations, which are still a critical component of wetland inventorying; rather, it sought to provide another valuable information source to strengthen inventory accuracy."
+  },
+  {
+    "objectID": "projects/erg-wetland-probability/index.html#methods",
+    "href": "projects/erg-wetland-probability/index.html#methods",
+    "title": "Finding wetlands the inventory misses",
+    "section": "Methods",
+    "text": "Methods\n\nChose and adapted a published framework. I used the Wetland Intrinsic Potential (WIP) tool (see references), a random forest model that runs from ArcGIS Pro and R.\nBuilt the predictor stack:\n\na smoothed, high-resolution lidar elevation model;\nterrain metrics (gradient, curvature, local relief) at several neighborhood sizes;\ndepth-to-water and topographic wetness indices;\nNDVI from aerial imagery, canopy height, and seasonal rainfall.\n\nEvery layer was aligned to one common grid.\nDesigned the training data for wetland and upland areas.\nCompared model configurations by adding and removing predictor groups, and checked the outputs against the source inventories."
+  },
+  {
+    "objectID": "projects/erg-wetland-probability/index.html#results",
+    "href": "projects/erg-wetland-probability/index.html#results",
+    "title": "Finding wetlands the inventory misses",
+    "section": "Results",
+    "text": "Results\nThe study produced a continuous wetland-probability surface. Those outputs and their findings aren’t mine to share, so they aren’t shown here."
+  },
+  {
+    "objectID": "projects/erg-wetland-probability/index.html#future-intentions",
+    "href": "projects/erg-wetland-probability/index.html#future-intentions",
+    "title": "Finding wetlands the inventory misses",
+    "section": "Future intentions",
+    "text": "Future intentions\nMapping wetlands is something I would love to explore further as I improve my technical skillset. Applications of radar data for annual inundation patterns, use of Google DeepMind’s AlphaEarth Foundations (early scientific literature reports improvements in accuracy for wetland identification), and exploration of machine learning approaches to improving the approach all seem like potential next steps.\nBeyond this, furthering my domain knowledge in terms of how wetland changes can affect carbon storage and other biogeochemical processes is of great interest to me. Overall, there seems to be far more to explore here."
+  },
+  {
+    "objectID": "projects/erg-wetland-probability/index.html#references",
+    "href": "projects/erg-wetland-probability/index.html#references",
+    "title": "Finding wetlands the inventory misses",
+    "section": "References",
+    "text": "References\n\nHalabisky, M., Miller, D., Stewart, A. J., Yahnke, A., Lorigan, D., Brasel, T., and Moskal, L. M. (2023). The Wetland Intrinsic Potential tool: mapping wetland intrinsic potential through machine learning of multi-scale remote sensing proxies of wetland indicators. Hydrology and Earth System Sciences, 27, 3687–3699. https://doi.org/10.5194/hess-27-3687-2023\nBrown, C. F., Kazmierski, M. R., Pasquarella, V. J., Rucklidge, W. J., Samsikova, M., Zhang, C., Shelhamer, E., et al. (2025). AlphaEarth Foundations: an embedding field model for accurate and efficient global mapping from sparse label data. arXiv, 2507.22291. https://arxiv.org/abs/2507.22291\nU.S. Fish and Wildlife Service. National Wetlands Inventory. https://www.fws.gov/program/national-wetlands-inventory\nU.S. Geological Survey. 3D Elevation Program and NHDPlus High Resolution. https://www.usgs.gov\nUSDA. National Agriculture Imagery Program (NAIP) and NRCS gSSURGO.\nNOAA Office for Coastal Management. C-CAP Land Cover.\nHawaii Climate Data Portal. https://www.hawaii.edu/climate-data-portal/\n\n\n← All projects"
+  },
+  {
+    "objectID": "projects/parcel-land-use/index.html",
+    "href": "projects/parcel-land-use/index.html",
+    "title": "A land use for every parcel",
+    "section": "",
+    "text": "Kiefer Fallin\n    Menu\n  \n  \n    \n      01About\n      02Projects\n      03Experience\n      04Skills\n      05Contact"
+  },
+  {
+    "objectID": "projects/parcel-land-use/index.html#overview",
+    "href": "projects/parcel-land-use/index.html#overview",
+    "title": "A land use for every parcel",
+    "section": "Overview",
+    "text": "Overview\nA planning project I worked on for regulatory purposes needed one land-use class assigned to every tax parcel across several counties. This sounds simple at first glance, but once you jump into it, you quickly realize that things can get complicated.\nRaw county parcel maps have significantly different levels of quality depending on the responsible authorities. While some are easily accessible online with very few issues, others are littered with topological issues, including overlaps, slivers, duplicate geometries, gaps where rights-of-way are located, and multiple versions of the same area, all with slight differences. Take those issues and multiply them by the discrepancies between native parcel land-use classifications, ancillary zoning layers, and other information on dominant land-use types, and you have a full plate on your hands.\nMy role in this project was making the parcels clean enough to assign, creating an automated methodology to assign land uses based on a tiered approach, and making potential errors in land-use assignment easy to locate and manually correct."
+  },
+  {
+    "objectID": "projects/parcel-land-use/index.html#general-methods",
+    "href": "projects/parcel-land-use/index.html#general-methods",
+    "title": "A land use for every parcel",
+    "section": "General methods",
+    "text": "General methods\n\nCleaned each county’s parcels: repaired geometry, removed duplicate shapes, split multipart features, projected everything to one coordinate system, and clipped to the county boundary.\nFilled the gaps with rights-of-way: where a county had no right-of-way layer, I buffered road centerlines to fill the gaps between parcels and labeled them as roads. Each county’s data were different, so each got its own version of the script.\nAutomatically assigned land use based on a tiered sorting of potential sources. The most reliable and detailed sources had a higher priority for assignment, where data were available.\nBuilt a quality-control layer: for every parcel, the share of its area that overlaps each land-use source layer. The first assignment took whichever class covered the most area, which can go wrong when a parcel straddles two sources. With the overlap percentages next to each parcel, the team could scan quickly for assignments likely to be wrong.\nMade it fast enough for large datasets: parallel processing, spatial indexes, and temporary workspaces that clean up after themselves."
+  },
+  {
+    "objectID": "projects/parcel-land-use/index.html#result",
+    "href": "projects/parcel-land-use/index.html#result",
+    "title": "A land use for every parcel",
+    "section": "Result",
+    "text": "Result\nThe project got cleaned, gap-free parcel layers and a quality-control layer for each county, which fed the land-use assignment and its review. Keeping things automated for the most part, with a post-processing manual triage aided heavily by supplementary QA procedures, kept errors traceable and allowed for future scalability in similar applications.\nThe outputs aren’t mine to share, so they aren’t shown here."
+  },
+  {
+    "objectID": "projects/parcel-land-use/index.html#references",
+    "href": "projects/parcel-land-use/index.html#references",
+    "title": "A land use for every parcel",
+    "section": "References",
+    "text": "References\n\nEsri. ArcPy (ArcGIS Pro Python). https://pro.arcgis.com/en/pro-app/latest/arcpy/main/arcgis-pro-arcpy-reference.htm\nCard image: an example of public parcel data, not from this project. Hanover County, Virginia, Parcel Map, https://parcelmap.hanovercounty.gov/; base map: Esri and its data providers.\n\n\n← All projects"
+  },
+  {
+    "objectID": "projects/thessaly-flood-mapping/index.html",
+    "href": "projects/thessaly-flood-mapping/index.html",
+    "title": "Mapping the Storm Daniel floods in Thessaly with Sentinel-1 radar",
+    "section": "",
+    "text": "Kiefer Fallin\n    Menu\n  \n  \n    \n      01About\n      02Projects\n      03Experience\n      04Skills\n      05Contact"
+  },
+  {
+    "objectID": "projects/thessaly-flood-mapping/index.html#question",
+    "href": "projects/thessaly-flood-mapping/index.html#question",
+    "title": "Mapping the Storm Daniel floods in Thessaly with Sentinel-1 radar",
+    "section": "Question",
+    "text": "Question\nThe Thessaly Region, located in central Greece, was chosen as the study area. The region is a major agricultural lowland centered on the Pineios River basin and flanked by the Pindus mountains to the west.\nIn September of 2023, the region experienced major flooding due to four days of heavy rainfall from Storm Daniel, a Mediterranean cyclone that hit Greece from September 4th through September 7th. The floods had a catastrophic impact on Greece’s agricultural production, with economic losses estimated at approximately 2.5 billion euros; 17 deaths were also attributed to the flooding.12\nThis study area was chosen for several reasons. First, the Copernicus Emergency Management Service (CEMS) had already mapped the flooding extent, providing a valuable resource for post-processing validation and results comparisons.3 Additionally, unlike several other flooding events that were considered, preliminary investigation indicated that the flooded areas in Thessaly were located away from coasts and steep terrain, leaving inundation to predominantly occupy flat, open areas. It was assumed that such flood patterns would be more readily distinguishable since calm water over flat ground acts as a highly effective specular reflector that directs the radar signal away from the sensor, producing very low backscatter. While alternative satellite products, such as Sentinel-2, could also be used to detect a spectral signature of water, and therefore flood extents, such passive sensors, relying on shorter wavelengths of the electromagnetic spectrum, would be unable to penetrate clouds, should they obscure the area of interest (AOI). Given that flood events are most often caused by heavy rainfall from weather systems, heavy cloud coverage is more likely, making radar particularly suitable for mapping flood extent without waiting for clear skies, during which time the flood extent may change."
+  },
+  {
+    "objectID": "projects/thessaly-flood-mapping/index.html#methods",
+    "href": "projects/thessaly-flood-mapping/index.html#methods",
+    "title": "Mapping the Storm Daniel floods in Thessaly with Sentinel-1 radar",
+    "section": "Methods",
+    "text": "Methods\nFour Sentinel-1A Interferometric Wide-swath, Ground Range Detected High-resolution scenes in dual polarization (i.e., VV and VH) were obtained—two from before and two immediately after the storm event. Imagery from 26 August 2023 (pre-storm) and 7 September 2023 (post-storm) was selected, with both coming from ascending relative orbits at around 16:24 UTC, maintaining consistency in viewing geometries between observation dates. The intended area of interest crosses the boundary of two consecutive Sentinel-1 frames, hence why two images were downloaded for each date.\nThe reference dataset was also downloaded from the CEMS Rapid Mapping activation EMSR692. Specifically, the observed flood extent and AOI polygon were utilized during comparisons. The CEMS mapping products utilized the same post-event image in calculating the flood extent.\nThe workflow for pre-processing and change detection in SNAP follows the Valencia flood mapping practical with two small deviations: 1) an added slice-assembly step (due to AOI falling on edge of where two scenes meet), and 2) a rectangular subset instead of the vector land/sea mask from an AOI stored as a shapefile.\n\nSNAP\nTo begin, “S-1 Slice Assembly” was utilized to join the two consecutive slices from each date into one mosaic. Using the “Subset” function under the “Raster” dropdown, the assembled product for each date was then cropped to a rectangular subset that captured the full extent of the AOI (i.e., where flooding occurred in the agricultural plains). Orbit corrections were applied to both images using “Apply Orbit File” in the “Radar” dropdown in order to update the radar product’s metadata with more accurate satellite positioning information. Both images were radiometrically calibrated via the “Radar” → “Radiometric” → “Calibrate” tool in SNAP with sigma0_VV and sigma0_VH, converting digital numbers (DNs) into standardized backscatter coefficients. Speckle filtering was then applied using the “Radar” → “Speckle Filtering” → “Single Product Speckle Filter” SNAP tool with the Lee Sigma filter in order to reduce noise (i.e., salt-and-pepper effect) from random destructive and constructive interference from elementary scatterers reflected by a cell.\nNext, the “DEM-Assisted Coregistration” tool was utilized for the working image product from previous upstream steps alongside the Copernicus 30-meter Global DEM in order to “stack” imagery from both dates onto a common grid. The “Band Maths” tool was then used to calculate the before/after ratio for both polarizations whereby the post-event (7th of September) cell values were divided by the pre-event (26th of August) cell values. The histograms of both ratio products were then inspected in the “Color Manipulation” tab and different visualization thresholds were viewed. A threshold of 0.4 was utilized to calculate flood masks for VV and VH by once again using “Band Maths” and employing the expression of ‘255 * (“ratio value” &lt; 0.4)’. To complete SNAP processing steps, the “Range-Doppler Terrain Correction” tool was used for orthorectification, once again with the Copernicus 30-meter Global DEM, and the Coordinate Reference System (CRS) was set to Auto UTM, which became WGS 84 / UTM zone 34N. The finalized flood mask product from both VV and VH polarizations were inspected and the VV mask was exported as a GeoTIFF for downstream processing in ArcGIS Pro.\n\n\nArcGIS Pro\nThe “Raster Calculator” tool was utilized to restore the imported VV flood mask to binary integers rather than floating point values. Some artifacts were removed using the “Majority Filter” tool with eight neighbors, leaving larger areas unaffected. The “Raster to Polygon” (without simplification) tool converted the VV flood mask into polygons for use in maps and area calculations given that the CEMS EMSR692 flood extent product was also a polygon vector layer.\n“Pairwise Intersect” and “Pairwise Erase” tools were utilized to compare areas captured from the SNAP processing workflow and the automated CEMS flood mapping algorithm. “Calculate Geometry” was then used to compute geodesic areas for each layer. The following calculations were used:\n\nShare of CEMS flooding detected = both / (both + CEMS only)\nShare of SNAP-estimated flooding confirmed by CEMS = both / (both + SNAP only)\nAgreement = both / (both + SNAP only + CEMS only)"
+  },
+  {
+    "objectID": "projects/thessaly-flood-mapping/index.html#results",
+    "href": "projects/thessaly-flood-mapping/index.html#results",
+    "title": "Mapping the Storm Daniel floods in Thessaly with Sentinel-1 radar",
+    "section": "Results",
+    "text": "Results\nThe VV flood mask product detected 595.07 km² of flooding on 7 September 2023. Qualitatively, the largest, mostly continuous flood area covers the western portion of the Thessaly Region, between Karditsa, Palamas, and Sofades. A narrower inundation area appears to follow the Pineios River from this area, moving east towards Larissa. Several patches form a second large, but less coherent (relative to the western flooding) flooded area southeast of Platykampos.\n\nFlood extent areas and agreement between SNAP Workflow VV result and CEMS EMSR692 result.\n\n\n\n\n\n\nMeasure\nValue\n\n\n\n\nSNAP workflow flood extent, within CEMS area of interest\n582.11 km²\n\n\nCEMS EMSR692 flood extent\n521.88 km²\n\n\nDetected by both\n474.15 km²\n\n\nDetected by SNAP workflow only\n107.96 km²\n\n\nDetected by CEMS EMSR692 only\n47.73 km²\n\n\nShare of CEMS flooding detected by SNAP workflow\n90.9%\n\n\nShare of SNAP workflow flooding confirmed by CEMS\n81.5%\n\n\nAgreement\n0.753\n\n\n\n\n\n\nComparison of SNAP workflow VV flood mask with the CEMS EMSR692 flood delineation. [1] strip fragment gap from CEMS EMSR692. [2] example of CEMS-only flooding near Techniti Limni Karla. Map: Kiefer Fallin, December 2026. Contains modified Copernicus Sentinel data (2023); flood reference © European Union, Copernicus Emergency Management Service (EMSR692); base map: Esri.\n\n\nOverlap between the SNAP workflow Sentinel-1 VV flood mask and the CEMS EMSR692 operationally generated flood extent was fairly high. The SNAP workflow captured 90.9% of the CEMS flood area and CEMS confirmed 81.5% of the SNAP flood area. The qualitative inspection of the overlaps, and, similarly, the differences between the two extents, supports the quantitative results. It was noted that the CEMS EMSR692 output had a strip artifact where no flooding was mapped where the two Sentinel-1 scenes were mended together (inset [1]). Generally, the SNAP workflow delineated a greater flooding extent with the primary novel CEMS EMSR692 extent coming from an area close to Techniti Limni Karla (inset [2])."
+  },
+  {
+    "objectID": "projects/thessaly-flood-mapping/index.html#lessons-learned",
+    "href": "projects/thessaly-flood-mapping/index.html#lessons-learned",
+    "title": "Mapping the Storm Daniel floods in Thessaly with Sentinel-1 radar",
+    "section": "Lessons Learned",
+    "text": "Lessons Learned\nWhile carrying out the SNAP workflow, it was hypothesized that the processing could be easily automated via a script; nevertheless, by carrying out each individual step manually, greater knowledge of intermediate steps was developed, demystifying how operationally generated outputs like the CEMS EMSR692 take shape. The mosaic artifact of the EMSR692 product observed in the results section (inset [1]) also indicated that such operational reference products can still contain errors, and thus do not necessarily present a more accurate “ground-truth.”\nThe flood mapping process also elucidated several interesting spatial patterns that may be considered for both the Thessaly study and flood applications beyond. Notably, in the Thessaly Region, flooding extent was predominantly confined to agricultural fields, likely due to the low-lying nature of these areas. Similarly, flooding extent was negligible in urban village areas interspersed within the agricultural areas. While this may reflect on-the-ground flood conditions (urban areas might be expected to have stormwater infrastructure to reduce flooding relative to crop fields), it could also be hypothesized that the geometric properties of urban areas may complicate the backscatter patterns that inform clear flood mapping via radar techniques when compared to the flat, open areas of crop fields. For example, floodwater between buildings could theoretically create a double bounce (i.e., from the water surface to a built structure, then to the sensor) which would increase backscatter rather than decrease it, complicating the ratio threshold for identification; this hypothesized phenomenon is also described in the literature.4\nIn addition to considerations of land cover, in this application, qualitative comparisons between VV and VH flood mask products seemed to indicate that VV polarization provided cleaner delineations of flood areas; however, this does not necessarily mean that the VV polarization was more accurate. Information from several sources suggests mixed results in terms of the relative respective accuracy of VH- or VV-only methods for flood mapping. One study found that VV provided a broader flood detection, but lower overall accuracy.5 Other studies suggest that methods that utilize both polarizations may have higher accuracy, providing potential avenues for improving this study in the future.67\nOverall, it can be seen how free Sentinel-1 data can be used alongside open tools (e.g., SNAP) for rapid, and likely automatable, flood extent processing, which may aid in applications such as damage estimations and targeting immediate relief without requiring cloud-free imagery. Future investigations of flood mapping, however, may benefit greatly from a more defensible thresholding approach, use of both polarizations in the final output, supplementation from high-resolution DEM hydrologic models and related products (e.g., Height Above Nearest Drainage (HAND)), use of optical imagery (if clear days emerge surrounding flooding event), and/or machine learning methods."
+  },
+  {
+    "objectID": "projects/thessaly-flood-mapping/index.html#references",
+    "href": "projects/thessaly-flood-mapping/index.html#references",
+    "title": "Mapping the Storm Daniel floods in Thessaly with Sentinel-1 radar",
+    "section": "References",
+    "text": "References\n\nEuropean Space Agency. Copernicus Sentinel-1 data (2023), via the Copernicus Browser. https://browser.dataspace.copernicus.eu/\nEuropean Space Agency. SNAP (Sentinel Application Platform). https://step.esa.int/main/download/snap-download/\nCopernicus Emergency Management Service (2023). Rapid mapping activation EMSR692. © European Union. https://mapping.emergency.copernicus.eu/activations/EMSR692/\nBase maps: Esri and its data providers, as credited on each map.\n\n\n← All projects"
+  },
+  {
+    "objectID": "projects/thessaly-flood-mapping/index.html#footnotes",
+    "href": "projects/thessaly-flood-mapping/index.html#footnotes",
+    "title": "Mapping the Storm Daniel floods in Thessaly with Sentinel-1 radar",
+    "section": "Footnotes",
+    "text": "Footnotes\n\n\nChina-CEE Institute (2023, 27 October). Greece economy briefing: The economic impact of the recent devastating floods in Greece. https://china-cee.eu/2023/10/27/greece-economy-briefing-the-economic-impact-of-the-recent-devastating-floods-in-greece/↩︎\nArcGIS Online dashboard. https://www.arcgis.com/apps/dashboards/758d1746f7e04754b95cbfb6da79669d↩︎\nCopernicus Emergency Management Service, EMSR692. https://mapping.emergency.copernicus.eu/activations/EMSR692/↩︎\nSoudagar, R., and Bhardwaj, A. (2025). Urban flood extent mapping by integrating SAR intensity and coherence within a Gaussian mixture model framework. ISPRS Annals of the Photogrammetry, Remote Sensing and Spatial Information Sciences, X-G-2025, 847–853. https://doi.org/10.5194/isprs-annals-X-G-2025-847-2025↩︎\nAshilah, H., and Lasminto, U. (2025). Enhancing flood detection in Surabaya: A comparative study of VV and VH polarizations with Sentinel-1 data. Journal of Civil Engineering, 40(1), 89. https://doi.org/10.12962/j20861206.v40i1.7272↩︎\nRoth et al. (2025). Science of Remote Sensing. https://repositum.tuwien.at/bitstream/20.500.12708/213649/1/Roth-2025-Science%20of%20Remote%20Sensing-vor.pdf↩︎\nJournal of Hydrology (2024). https://www.sciencedirect.com/science/article/abs/pii/S0022169424017220↩︎"
   }
 ]

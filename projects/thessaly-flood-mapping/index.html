@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="dcterms.date" content="2026-12-11">
+<meta name="description" content="Radar flood mapping of the September 2023 Storm Daniel floods in the Thessaly Region, Greece, using Sentinel-1 imagery in SNAP, compared with the Copernicus Emergency Management Service (CEMS) flood extent.">
+
+<title>Mapping the Storm Daniel floods in Thessaly with Sentinel-1 radar – Kiefer Fallin</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<link href="../../assets/img/favicon.svg" rel="icon" type="image/svg+xml">
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-061c4b646e8116ed2081afd30138456f.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-f2cd9c97ffbb8a1c89f9dea260b3e672.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+<meta property="og:title" content="Mapping the Storm Daniel floods in Thessaly with Sentinel-1 radar – Kiefer Fallin">
+<meta property="og:description" content="Radar flood mapping of the September 2023 Storm Daniel floods in the Thessaly Region, Greece, using Sentinel-1 imagery in SNAP, compared with the Copernicus Emergency Management Service (CEMS) flood extent.">
+<meta property="og:image" content="https://kiefer-f.github.io/projects/thessaly-flood-mapping/thumbnail.jpg">
+<meta property="og:site_name" content="Kiefer Fallin">
+<meta property="og:image:height" content="750">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:alt" content="Satellite map of the Thessaly plain in Greece with flooded farmland in bright blue around Palamas and Karditsa, and a narrower band of flooding running east toward Larissa.">
+</head>
+
+<body class="quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+
+
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul class="collapse">
+  <li><a href="#question" id="toc-question" class="nav-link active" data-scroll-target="#question">Question</a></li>
+  <li><a href="#methods" id="toc-methods" class="nav-link" data-scroll-target="#methods">Methods</a></li>
+  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">Results</a></li>
+  <li><a href="#lessons-learned" id="toc-lessons-learned" class="nav-link" data-scroll-target="#lessons-learned">Lessons Learned</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  </ul>
+</nav>
+    </div>
+
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<nav class="rail" aria-label="Sections">
+  <div class="rail-top">
+    <a class="rail-name" href="../../">Kiefer Fallin</a>
+    <button class="rail-toggle" type="button" aria-expanded="false" aria-controls="rail-menu">Menu</button>
+  </div>
+  <div class="rail-menu" id="rail-menu">
+    <ol class="rail-links">
+      <li><a href="../../#about"><span class="n">01</span>About</a></li>
+      <li><a href="../../#projects"><span class="n">02</span>Projects</a></li>
+      <li><a href="../../#experience"><span class="n">03</span>Experience</a></li>
+      <li><a href="../../#skills"><span class="n">04</span>Skills</a></li>
+      <li><a href="../../#contact"><span class="n">05</span>Contact</a></li>
+    </ol>
+    <div class="rail-social">
+      <a href="https://github.com/kiefer-f" aria-label="GitHub" class="no-external-icon"><i class="bi bi-github" aria-hidden="true"></i></a>
+      <a href="https://www.linkedin.com/in/kieferfallin" aria-label="LinkedIn" class="no-external-icon"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
+      <a href="https://www.inaturalist.org/people/5429515" aria-label="iNaturalist" title="iNaturalist" class="no-external-icon"><span class="icon-inat" aria-hidden="true"></span></a>
+    </div>
+  </div>
+</nav>
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<p class="eyebrow">Advanced Remote Sensing · WS 2026/27</p>
+<h1 class="title">Mapping the Storm Daniel floods in Thessaly with Sentinel-1 radar</h1>
+</div>
+
+<div>
+  <div class="description">
+    Radar flood mapping of the September 2023 Storm Daniel floods in the Thessaly Region, Greece, using Sentinel-1 imagery in SNAP, compared with the Copernicus Emergency Management Service (CEMS) flood extent.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 11, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="fig-flood-extent.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Flood extent over the Thessaly Region on 7 September 2023 (with pre-flooding baseline imagery from 26 August 2023). Sentinel-1 VV imagery used with SNAP processing. Map: Kiefer Fallin, December 2026. Contains modified Copernicus Sentinel data (2023); base map: Esri World Imagery."><img src="fig-flood-extent.jpg" class="img-fluid figure-img" alt="Satellite map of the Thessaly plain. Bright blue flooding covers a large area of farmland in the west between Karditsa, Palamas, and Sofades, follows the Pineios River east toward Larissa, and forms patchier areas southeast of Platykampos near the coast."></a></p>
+<figcaption>Flood extent over the Thessaly Region on 7 September 2023 (with pre-flooding baseline imagery from 26 August 2023). Sentinel-1 VV imagery used with SNAP processing. Map: Kiefer Fallin, December 2026. Contains modified Copernicus Sentinel data (2023); base map: Esri World Imagery.</figcaption>
+</figure>
+</div>
+<section id="question" class="level2">
+<h2 data-anchor-id="question">Question</h2>
+<p>The Thessaly Region, located in central Greece, was chosen as the study area. The region is a major agricultural lowland centered on the Pineios River basin and flanked by the Pindus mountains to the west.</p>
+<p>In September of 2023, the region experienced major flooding due to four days of heavy rainfall from Storm Daniel, a Mediterranean cyclone that hit Greece from September 4th through September 7th. The floods had a catastrophic impact on Greece’s agricultural production, with economic losses estimated at approximately 2.5 billion euros; 17 deaths were also attributed to the flooding.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a><a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+<p>This study area was chosen for several reasons. First, the Copernicus Emergency Management Service (CEMS) had already mapped the flooding extent, providing a valuable resource for post-processing validation and results comparisons.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> Additionally, unlike several other flooding events that were considered, preliminary investigation indicated that the flooded areas in Thessaly were located away from coasts and steep terrain, leaving inundation to predominantly occupy flat, open areas. It was assumed that such flood patterns would be more readily distinguishable since calm water over flat ground acts as a highly effective specular reflector that directs the radar signal away from the sensor, producing very low backscatter. While alternative satellite products, such as Sentinel-2, could also be used to detect a spectral signature of water, and therefore flood extents, such passive sensors, relying on shorter wavelengths of the electromagnetic spectrum, would be unable to penetrate clouds, should they obscure the area of interest (AOI). Given that flood events are most often caused by heavy rainfall from weather systems, heavy cloud coverage is more likely, making radar particularly suitable for mapping flood extent without waiting for clear skies, during which time the flood extent may change.</p>
+</section>
+<section id="methods" class="level2">
+<h2 data-anchor-id="methods">Methods</h2>
+<p>Four Sentinel-1A Interferometric Wide-swath, Ground Range Detected High-resolution scenes in dual polarization (i.e., VV and VH) were obtained—two from before and two immediately after the storm event. Imagery from 26 August 2023 (pre-storm) and 7 September 2023 (post-storm) was selected, with both coming from ascending relative orbits at around 16:24 UTC, maintaining consistency in viewing geometries between observation dates. The intended area of interest crosses the boundary of two consecutive Sentinel-1 frames, hence why two images were downloaded for each date.</p>
+<p>The reference dataset was also downloaded from the CEMS Rapid Mapping activation EMSR692. Specifically, the observed flood extent and AOI polygon were utilized during comparisons. The CEMS mapping products utilized the same post-event image in calculating the flood extent.</p>
+<p>The workflow for pre-processing and change detection in SNAP follows the Valencia flood mapping practical with two small deviations: 1) an added slice-assembly step (due to AOI falling on edge of where two scenes meet), and 2) a rectangular subset instead of the vector land/sea mask from an AOI stored as a shapefile.</p>
+<section id="snap" class="level3">
+<h3 data-anchor-id="snap">SNAP</h3>
+<p>To begin, “S-1 Slice Assembly” was utilized to join the two consecutive slices from each date into one mosaic. Using the “Subset” function under the “Raster” dropdown, the assembled product for each date was then cropped to a rectangular subset that captured the full extent of the AOI (i.e., where flooding occurred in the agricultural plains). Orbit corrections were applied to both images using “Apply Orbit File” in the “Radar” dropdown in order to update the radar product’s metadata with more accurate satellite positioning information. Both images were radiometrically calibrated via the “Radar” → “Radiometric” → “Calibrate” tool in SNAP with sigma0_VV and sigma0_VH, converting digital numbers (DNs) into standardized backscatter coefficients. Speckle filtering was then applied using the “Radar” → “Speckle Filtering” → “Single Product Speckle Filter” SNAP tool with the Lee Sigma filter in order to reduce noise (i.e., salt-and-pepper effect) from random destructive and constructive interference from elementary scatterers reflected by a cell.</p>
+<p>Next, the “DEM-Assisted Coregistration” tool was utilized for the working image product from previous upstream steps alongside the Copernicus 30-meter Global DEM in order to “stack” imagery from both dates onto a common grid. The “Band Maths” tool was then used to calculate the before/after ratio for both polarizations whereby the post-event (7th of September) cell values were divided by the pre-event (26th of August) cell values. The histograms of both ratio products were then inspected in the “Color Manipulation” tab and different visualization thresholds were viewed. A threshold of 0.4 was utilized to calculate flood masks for VV and VH by once again using “Band Maths” and employing the expression of ‘255 * (“ratio value” &lt; 0.4)’. To complete SNAP processing steps, the “Range-Doppler Terrain Correction” tool was used for orthorectification, once again with the Copernicus 30-meter Global DEM, and the Coordinate Reference System (CRS) was set to Auto UTM, which became WGS 84 / UTM zone 34N. The finalized flood mask product from both VV and VH polarizations were inspected and the VV mask was exported as a GeoTIFF for downstream processing in ArcGIS Pro.</p>
+</section>
+<section id="arcgis-pro" class="level3">
+<h3 data-anchor-id="arcgis-pro">ArcGIS Pro</h3>
+<p>The “Raster Calculator” tool was utilized to restore the imported VV flood mask to binary integers rather than floating point values. Some artifacts were removed using the “Majority Filter” tool with eight neighbors, leaving larger areas unaffected. The “Raster to Polygon” (without simplification) tool converted the VV flood mask into polygons for use in maps and area calculations given that the CEMS EMSR692 flood extent product was also a polygon vector layer.</p>
+<p>“Pairwise Intersect” and “Pairwise Erase” tools were utilized to compare areas captured from the SNAP processing workflow and the automated CEMS flood mapping algorithm. “Calculate Geometry” was then used to compute geodesic areas for each layer. The following calculations were used:</p>
+<ol type="a">
+<li><strong>Share of CEMS flooding detected</strong> = both / (both + CEMS only)</li>
+<li><strong>Share of SNAP-estimated flooding confirmed by CEMS</strong> = both / (both + SNAP only)</li>
+<li><strong>Agreement</strong> = both / (both + SNAP only + CEMS only)</li>
+</ol>
+</section>
+</section>
+<section id="results" class="level2">
+<h2 data-anchor-id="results">Results</h2>
+<p>The VV flood mask product detected 595.07 km² of flooding on 7 September 2023. Qualitatively, the largest, mostly continuous flood area covers the western portion of the Thessaly Region, between Karditsa, Palamas, and Sofades. A narrower inundation area appears to follow the Pineios River from this area, moving east towards Larissa. Several patches form a second large, but less coherent (relative to the western flooding) flooded area southeast of Platykampos.</p>
+<table class="caption-top table">
+<caption>Flood extent areas and agreement between SNAP Workflow VV result and CEMS EMSR692 result.</caption>
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Measure</th>
+<th style="text-align: right;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">SNAP workflow flood extent, within CEMS area of interest</td>
+<td style="text-align: right;">582.11 km²</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">CEMS EMSR692 flood extent</td>
+<td style="text-align: right;">521.88 km²</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Detected by both</td>
+<td style="text-align: right;">474.15 km²</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Detected by SNAP workflow only</td>
+<td style="text-align: right;">107.96 km²</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Detected by CEMS EMSR692 only</td>
+<td style="text-align: right;">47.73 km²</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Share of CEMS flooding detected by SNAP workflow</td>
+<td style="text-align: right;">90.9%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Share of SNAP workflow flooding confirmed by CEMS</td>
+<td style="text-align: right;">81.5%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Agreement</td>
+<td style="text-align: right;">0.753</td>
+</tr>
+</tbody>
+</table>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="fig-comparison.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Comparison of SNAP workflow VV flood mask with the CEMS EMSR692 flood delineation. [1] strip fragment gap from CEMS EMSR692. [2] example of CEMS-only flooding near Techniti Limni Karla. Map: Kiefer Fallin, December 2026. Contains modified Copernicus Sentinel data (2023); flood reference © European Union, Copernicus Emergency Management Service (EMSR692); base map: Esri."><img src="fig-comparison.jpg" class="img-fluid figure-img" alt="Map of the same area on a light gray base. Most flooding is dark blue, meaning both maps found it. Light blue marks areas only this study found, and orange marks areas only CEMS found. Inset 1 zooms in near Palamas, where a straight light-blue strip crosses the flood. Inset 2 zooms in near Lake Karla in the east, where much of the flooding is orange."></a></p>
+<figcaption>Comparison of SNAP workflow VV flood mask with the CEMS EMSR692 flood delineation. [1] strip fragment gap from CEMS EMSR692. [2] example of CEMS-only flooding near Techniti Limni Karla. Map: Kiefer Fallin, December 2026. Contains modified Copernicus Sentinel data (2023); flood reference © European Union, Copernicus Emergency Management Service (EMSR692); base map: Esri.</figcaption>
+</figure>
+</div>
+<p>Overlap between the SNAP workflow Sentinel-1 VV flood mask and the CEMS EMSR692 operationally generated flood extent was fairly high. The SNAP workflow captured 90.9% of the CEMS flood area and CEMS confirmed 81.5% of the SNAP flood area. The qualitative inspection of the overlaps, and, similarly, the differences between the two extents, supports the quantitative results. It was noted that the CEMS EMSR692 output had a strip artifact where no flooding was mapped where the two Sentinel-1 scenes were mended together (inset [1]). Generally, the SNAP workflow delineated a greater flooding extent with the primary novel CEMS EMSR692 extent coming from an area close to Techniti Limni Karla (inset [2]).</p>
+</section>
+<section id="lessons-learned" class="level2">
+<h2 data-anchor-id="lessons-learned">Lessons Learned</h2>
+<p>While carrying out the SNAP workflow, it was hypothesized that the processing could be easily automated via a script; nevertheless, by carrying out each individual step manually, greater knowledge of intermediate steps was developed, demystifying how operationally generated outputs like the CEMS EMSR692 take shape. The mosaic artifact of the EMSR692 product observed in the results section (inset [1]) also indicated that such operational reference products can still contain errors, and thus do not necessarily present a more accurate “ground-truth.”</p>
+<p>The flood mapping process also elucidated several interesting spatial patterns that may be considered for both the Thessaly study and flood applications beyond. Notably, in the Thessaly Region, flooding extent was predominantly confined to agricultural fields, likely due to the low-lying nature of these areas. Similarly, flooding extent was negligible in urban village areas interspersed within the agricultural areas. While this may reflect on-the-ground flood conditions (urban areas might be expected to have stormwater infrastructure to reduce flooding relative to crop fields), it could also be hypothesized that the geometric properties of urban areas may complicate the backscatter patterns that inform clear flood mapping via radar techniques when compared to the flat, open areas of crop fields. For example, floodwater between buildings could theoretically create a double bounce (i.e., from the water surface to a built structure, then to the sensor) which would increase backscatter rather than decrease it, complicating the ratio threshold for identification; this hypothesized phenomenon is also described in the literature.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a></p>
+<p>In addition to considerations of land cover, in this application, qualitative comparisons between VV and VH flood mask products seemed to indicate that VV polarization provided cleaner delineations of flood areas; however, this does not necessarily mean that the VV polarization was more accurate. Information from several sources suggests mixed results in terms of the relative respective accuracy of VH- or VV-only methods for flood mapping. One study found that VV provided a broader flood detection, but lower overall accuracy.<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a> Other studies suggest that methods that utilize both polarizations may have higher accuracy, providing potential avenues for improving this study in the future.<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a><a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a></p>
+<p>Overall, it can be seen how free Sentinel-1 data can be used alongside open tools (e.g., SNAP) for rapid, and likely automatable, flood extent processing, which may aid in applications such as damage estimations and targeting immediate relief without requiring cloud-free imagery. Future investigations of flood mapping, however, may benefit greatly from a more defensible thresholding approach, use of both polarizations in the final output, supplementation from high-resolution DEM hydrologic models and related products (e.g., Height Above Nearest Drainage (HAND)), use of optical imagery (if clear days emerge surrounding flooding event), and/or machine learning methods.</p>
+</section>
+<section id="references" class="level2">
+<h2 data-anchor-id="references">References</h2>
+<ul>
+<li>European Space Agency. <em>Copernicus Sentinel-1</em> data (2023), via the Copernicus Browser. <a href="https://browser.dataspace.copernicus.eu/" class="uri">https://browser.dataspace.copernicus.eu/</a></li>
+<li>European Space Agency. <em>SNAP</em> (Sentinel Application Platform). <a href="https://step.esa.int/main/download/snap-download/" class="uri">https://step.esa.int/main/download/snap-download/</a></li>
+<li>Copernicus Emergency Management Service (2023). <em>Rapid mapping activation EMSR692.</em> © European Union. <a href="https://mapping.emergency.copernicus.eu/activations/EMSR692/" class="uri">https://mapping.emergency.copernicus.eu/activations/EMSR692/</a></li>
+<li>Base maps: Esri and its data providers, as credited on each map.</li>
+</ul>
+<div class="back-links">
+<p><a href="../../index.html#projects" class="text-link">← All projects</a></p>
+</div>
+
+
+</section>
+
+
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a><div id="quarto-appendix" class="default"><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><h2 class="anchored quarto-appendix-heading">Footnotes</h2>
+
+<ol>
+<li id="fn1"><p>China-CEE Institute (2023, 27 October). Greece economy briefing: The economic impact of the recent devastating floods in Greece. <a href="https://china-cee.eu/2023/10/27/greece-economy-briefing-the-economic-impact-of-the-recent-devastating-floods-in-greece/" class="uri">https://china-cee.eu/2023/10/27/greece-economy-briefing-the-economic-impact-of-the-recent-devastating-floods-in-greece/</a><a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>ArcGIS Online dashboard. <a href="https://www.arcgis.com/apps/dashboards/758d1746f7e04754b95cbfb6da79669d" class="uri">https://www.arcgis.com/apps/dashboards/758d1746f7e04754b95cbfb6da79669d</a><a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>Copernicus Emergency Management Service, EMSR692. <a href="https://mapping.emergency.copernicus.eu/activations/EMSR692/" class="uri">https://mapping.emergency.copernicus.eu/activations/EMSR692/</a><a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>Soudagar, R., and Bhardwaj, A. (2025). Urban flood extent mapping by integrating SAR intensity and coherence within a Gaussian mixture model framework. <em>ISPRS Annals of the Photogrammetry, Remote Sensing and Spatial Information Sciences</em>, X-G-2025, 847–853. <a href="https://doi.org/10.5194/isprs-annals-X-G-2025-847-2025" class="uri">https://doi.org/10.5194/isprs-annals-X-G-2025-847-2025</a><a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p>Ashilah, H., and Lasminto, U. (2025). Enhancing flood detection in Surabaya: A comparative study of VV and VH polarizations with Sentinel-1 data. <em>Journal of Civil Engineering</em>, 40(1), 89. <a href="https://doi.org/10.12962/j20861206.v40i1.7272" class="uri">https://doi.org/10.12962/j20861206.v40i1.7272</a><a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p>Roth et al.&nbsp;(2025). <em>Science of Remote Sensing.</em> <a href="https://repositum.tuwien.at/bitstream/20.500.12708/213649/1/Roth-2025-Science%20of%20Remote%20Sensing-vor.pdf" class="uri">https://repositum.tuwien.at/bitstream/20.500.12708/213649/1/Roth-2025-Science%20of%20Remote%20Sensing-vor.pdf</a><a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p><em>Journal of Hydrology</em> (2024). <a href="https://www.sciencedirect.com/science/article/abs/pii/S0022169424017220" class="uri">https://www.sciencedirect.com/science/article/abs/pii/S0022169424017220</a><a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section></div></main> 
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/kiefer-f\.github\.io");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+            // default icon
+            link.classList.add("external");
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> 
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 Kiefer Fallin · Text and figures <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> unless noted · Built with <a href="https://quarto.org">Quarto</a></p>
+</div>   
+    <div class="nav-footer-center">
+<div class="funding">
+<div class="funding-logos">
+<img src="../../assets/logos/eu-cofunded.jpg" alt="Co-funded by the European Union" class="funding-logo"><img src="../../assets/logos/plus.png" alt="Paris Lodron University of Salzburg" class="funding-logo funding-logo-plus"><img src="../../assets/logos/ubs.png" alt="Université Bretagne Sud" class="funding-logo">
+</div>
+<p>
+Co-funded by the European Union. Erasmus Mundus Joint Master (EMJM) “Copernicus Master in Digital Earth”: <a href="https://www.master-cde.eu">www.master-cde.eu</a>
+</p>
+<p class="partners">
+Partner universities: <a href="https://www.plus.ac.at/geoinformatik/?lang=en">Paris Lodron University of Salzburg</a> · <a href="https://www.univ-ubs.fr/en/">Université Bretagne Sud</a> · <a href="https://www.geoinformatics.upol.cz/en/">Palacký University Olomouc</a>
+</p>
+<p class="disclaimer">
+Views and opinions expressed on this site are those of the author only and do not necessarily reflect those of the European Union or the European Education and Culture Executive Agency (EACEA). Neither the European Union nor the granting authority can be held responsible for them.
+</p>
+</div>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+<script src="../../assets/js/site.js?v=5" defer=""></script>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+<script src="../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
