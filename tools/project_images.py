@@ -307,7 +307,7 @@ if __name__ == "__main__":
     for sid, name in [(163, "dem"), (166, "forest-type"), (165, "canopy-cover"), (164, "canopy-height")]:
         save(deck_image(7, sid), sq / f"fig-input-{name}.jpg", width=900)
     save(deck_image(7, 167), sq / "fig-model.png", width=1400)
-    thumb(fig3, (0.33, 0.30, 0.98), sq / "thumbnail.jpg")
+    thumb(fig3, (0.1028, 0.1852, 0.4694), sq / "thumbnail.jpg")   # inside the enlarged inset, below its legend
 
     # Arctic urban heat (UVA undergraduate research)
     uhi = P / "arctic-urban-heat"

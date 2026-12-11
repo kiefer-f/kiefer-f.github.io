@@ -8,7 +8,7 @@ categories: [Advanced GIS, Habitat suitability, Conservation, Poster]
 skills: ["ArcGIS Pro", "ModelBuilder", "Habitat suitability modeling"]   # tags on the home page card
 period: earlier
 image: thumbnail.jpg
-image-alt: "Map of habitat suitability across Virginia, North Carolina, and Tennessee in blue-green to yellow, with the brightest cells along the North Carolina–Tennessee border."
+image-alt: "Close-up map of habitat suitability in the southern Appalachians, shaded from dark blue to yellow, with the brightest yellow cells along the North Carolina–Tennessee border."
 status: complete
 lightbox: true
 draft: false
