@@ -5,7 +5,7 @@ date: 2026-08-01                  # only orders the cards; not shown (hide-date)
 hide-date: true
 course: "Professional work · ERG"
 categories: [Professional, Wetlands, Machine learning]
-skills: ["Random forest", "R", "ArcGIS Pro", "Lidar terrain analysis", "Technical writing"]   # tags on the home page card
+skills: ["R", "ArcGIS Pro", "Random forest", "Lidar"]   # tags on the home page card
 period: earlier                   # listed under "Before the master's"
 image: thumbnail.jpg
 image-alt: "Four stacked raster layers (an embedding composite, a similarity map, a wetness index, and height above drainage) with an arrow pointing to a blue wetland-probability map. Screenshots from a personal Earth Engine tool, not from the study."

@@ -5,7 +5,7 @@ date: 2026-06-30                  # only orders the cards; not shown (hide-date)
 hide-date: true
 course: "Professional work · ERG"
 categories: [Professional, Hydrology, R, Automation]
-skills: ["R (sf)", "Network analysis", "Hydrography", "Workflow automation", "QA/QC"]   # tags on the home page card
+skills: ["R (sf)", "NHDPlus HR", "Network analysis"]   # tags on the home page card
 period: earlier
 image: thumbnail.jpg
 image-alt: "A river basin's stream network drawn in green, with one river's main path from mouth to headwater picked out in cyan. USGS illustration of the NHDPlus stream-level attribute, not project data."

@@ -5,7 +5,7 @@ date: 2026-06-01                  # only orders the cards; not shown (hide-date)
 hide-date: true
 course: "Professional work · ERG"
 categories: [Professional, Land use, Python, Automation]
-skills: ["Python (ArcPy)", "ArcGIS Pro", "Topology cleaning", "Parallel processing", "QA/QC"]   # tags on the home page card
+skills: ["Python (ArcPy)", "ArcGIS Pro"]   # tags on the home page card
 period: earlier
 image: thumbnail.jpg
 image-alt: "Example tax-parcel map: parcel outlines in brown over a gray hillshade base map, with one subdivision's parcels highlighted in orange. Public parcel data from Hanover County, Virginia, not from the project."

@@ -5,7 +5,7 @@ date: 2023-12-15                  # only orders the cards; not shown (hide-date)
 hide-date: true
 course: "Undergraduate research · University of Virginia"
 categories: [Research, Arctic, Urban heat island, R, Remote sensing]
-skills: ["R", "Data pipelines", "PCA", "Linear mixed models", "Landsat LST"]   # tags on the home page card
+skills: ["R", "Landsat LST", "PCA", "Linear mixed models"]   # tags on the home page card
 period: earlier
 image: thumbnail.jpg
 image-alt: "Landsat land surface temperature over Utqiagvik, Alaska, in an inferno color ramp: the town and dry ground glow yellow, lakes and a creek are dark magenta, and the sea is deep purple."

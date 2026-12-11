@@ -4,7 +4,7 @@ description: "Radar flood mapping of the September 2023 Storm Daniel floods in t
 date: 2026-12-11
 course: "Advanced Remote Sensing · WS 2026/27"
 categories: [Advanced Remote Sensing, Radar, Floods, Sentinel-1]
-skills: ["SNAP", "Sentinel-1 SAR", "Change detection", "ArcGIS Pro", "Map comparison"]   # tags on the home page card
+skills: ["SNAP", "Sentinel-1 SAR", "ArcGIS Pro", "Change detection"]   # tags on the home page card
 period: masters                   # card group on the home page: masters | earlier
 image: thumbnail.jpg
 image-alt: "Satellite map of the Thessaly plain in Greece with flooded farmland in bright blue around Palamas and Karditsa, and a narrower band of flooding running east toward Larissa."

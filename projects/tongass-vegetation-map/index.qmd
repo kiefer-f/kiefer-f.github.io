@@ -5,7 +5,7 @@ date: 2023-08-31                  # only orders the cards; not shown (hide-date)
 hide-date: true
 course: "Field work · U.S. Forest Service"
 categories: [Field work, Vegetation mapping, Remote sensing, Forest ecology]
-skills: ["Vegetation surveys", "Species cover estimates", "Ecotype classification", "Ground truthing"]   # tags on the home page card
+skills: ["Vegetation surveys", "Ecotype classification", "Ground truthing"]   # tags on the home page card
 period: earlier
 image: thumbnail.jpg
 image-alt: "A grassy wetland and a still pond edged by conifer forest, below snow-patched mountains under a gray sky in Southeast Alaska."

@@ -5,7 +5,7 @@ date: 2024-04-30                  # only orders the cards; not shown (hide-date)
 hide-date: true
 course: "Advanced GIS · University of Virginia"
 categories: [Advanced GIS, Habitat suitability, Conservation, Poster]
-skills: ["ArcGIS Pro", "ModelBuilder", "Weighted overlay", "Raster analysis", "Cartography"]   # tags on the home page card
+skills: ["ArcGIS Pro", "ModelBuilder", "Habitat suitability modeling"]   # tags on the home page card
 period: earlier
 image: thumbnail.jpg
 image-alt: "Map of habitat suitability across Virginia, North Carolina, and Tennessee in blue-green to yellow, with the brightest cells along the North Carolina–Tennessee border."
