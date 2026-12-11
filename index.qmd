@@ -38,10 +38,10 @@ listing:
     <div>
       <h1 id="hero-name">Kiefer Fallin</h1>
       <ul class="hero-tags">
-        <li>MSc Copernicus Master in Digital Earth</li>
-        <li>Erasmus Mundus scholarship recipient</li>
-        <li>GeoData Science</li>
-        <li>AI for Earth Observation</li>
+        <li>MSc Copernicus Master in Digital Earth (AI for Earth Observation)</li>
+        <li>Erasmus Mundus scholar, fully funded</li>
+        <li>2 years as an environmental scientist</li>
+        <li>B.A. University of Virginia, with Distinction</li>
       </ul>
       <div class="hero-actions">
         <a class="btn-mono btn-accent" href="#projects">See my work →</a>
